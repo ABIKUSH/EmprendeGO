@@ -108,8 +108,8 @@ comprobar('no tiene ni un emoji',
 // Decir que hay prueba gratis y que despues se paga es una decision, no un
 // descuido: esconderlo hasta el final del embudo es lo que hace que la gente
 // se de de baja de TODO.
-comprobar('dice que la prueba es de 15 dias sin tarjeta',
-  /15 d[ií]as de prueba, sin tarjeta/.test(cuerpoNegocios));
+comprobar('dice que la prueba es de 7 dias sin tarjeta',
+  /7 d[ií]as de prueba, sin tarjeta/.test(cuerpoNegocios));
 comprobar('y no esconde que despues se paga',
   /ah[ií] hablamos de cu[aá]nto sale/.test(cuerpoNegocios));
 

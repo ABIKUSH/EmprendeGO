@@ -800,7 +800,7 @@ function plantillaAnuncioNegocios(nombreCrudo, unsubUrl) {
     '- Cuentas corrientes: quien le debe, cuanto y desde cuando.',
     '- Mercado Libre y Tienda Nube: si vende ahi, conecta las cuentas y el stock se actualiza solo en los dos lados. Deja de vender algo que ya no tiene.',
     '',
-    'Son 15 dias de prueba, sin tarjeta. Si al final no le sirve, no hace nada y listo. Si le sirve, ahi hablamos de cuanto sale.',
+    'Son 7 dias de prueba, sin tarjeta. Si al final no le sirve, no hace nada y listo. Si le sirve, ahi hablamos de cuanto sale.',
     '',
     `Probarlo: ${cta}`,
     '',
