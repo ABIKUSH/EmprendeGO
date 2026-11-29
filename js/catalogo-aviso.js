@@ -190,7 +190,7 @@
           '<li><span class="ca-tilde"></span>Sus clientes le piden por WhatsApp</li>' +
           '<li><span class="ca-tilde"></span>Sube todos sus productos de una vez desde un Excel</li>' +
         '</ul>' +
-        '<div class="ca-precio"><b>$15.000</b><span>por mes · los primeros 15 días, gratis</span></div>' +
+        '<div class="ca-precio"><b>$15.000</b><span>por mes · los primeros 7 días, gratis</span></div>' +
         '<button type="button" class="ca-cta" data-ca="armar">Armar mi catálogo<span class="ca-flecha"></span></button>' +
         '<button type="button" class="ca-ahora" data-ca="cerrar">Ahora no</button>' +
       '</section>';
