@@ -1017,6 +1017,19 @@ document.addEventListener('DOMContentLoaded', () => {
     // resumen, que es lo que promete la ultima linea de la plantilla de Meta.
     history.replaceState({}, '', window.location.pathname);
     setTimeout(() => { try { goTo('perfil'); } catch (e) { } }, 600);
+  } else if (irParam === 'mercado') {
+    // Deep-link a la seccion Mercado (lo usa /que-es). emprendedor.js se carga
+    // despues que app.js: se reintenta hasta que registre su entrada global.
+    history.replaceState({}, '', window.location.pathname);
+    let intentosMercado = 0;
+    const abrirMercado = () => {
+      if (typeof window.abrirEmprendedor === 'function') {
+        try { window.abrirEmprendedor(); } catch (e) { }
+        return;
+      }
+      if (++intentosMercado < 10) setTimeout(abrirMercado, 300);
+    };
+    setTimeout(abrirMercado, 600);
   } else if (irParam === 'cargar') {
     // Deep-link a "cargar producto". Lo usa el aviso que se le manda al
     // proveedor con catalogo vacio: al 01-09-2026 hay 121 perfiles sin un solo
@@ -1027,6 +1040,17 @@ document.addEventListener('DOMContentLoaded', () => {
     history.replaceState({}, '', window.location.pathname);
     _egCargaPendiente = true;
     egAbrirCargaPendiente();
+  }
+
+  // ?buscar=texto: abre Buscar con el texto ya escrito (el buscador y los
+  // rubros de /que-es). Sale de `params`, leido arriba de todo: aca
+  // window.location.search ya viene vacio. Se aplica dos veces porque el
+  // catalogo se carga aparte y puede llegar despues del primer intento.
+  const buscarParam = (params.get('buscar') || '').trim().slice(0, 60);
+  if (buscarParam && !irParam) {
+    history.replaceState({}, '', window.location.pathname);
+    _deepLinkBuscar = buscarParam;
+    setTimeout(aplicarDeepLinkBuscar, 500);
   }
 });
 
@@ -5470,6 +5494,26 @@ async function cargarProductosReales() {
   renderHomeGrid();
   renderProdBuscar();
   abrirDeepLinkProd();
+  aplicarDeepLinkBuscar();
+}
+
+// ?buscar=texto (lo manda /que-es): deja Buscar abierto con el texto escrito.
+// Se llama al abrir la pagina y otra vez cuando termina de cargar el catalogo,
+// porque esa carga redibuja la lista sin filtro. Se olvida recien cuando se
+// aplico con el catalogo ya cargado, asi no vuelve a pisar lo que la persona
+// escriba despues.
+let _deepLinkBuscar = null;
+function aplicarDeepLinkBuscar() {
+  if (!_deepLinkBuscar) return;
+  try {
+    goTo('buscar');
+    const inp = document.getElementById('searchInput');
+    if (!inp) return;
+    inp.value = _deepLinkBuscar;
+    applySearchInput();
+    inp.blur();
+    if (productosReales.length) _deepLinkBuscar = null;
+  } catch (e) { }
 }
 
 // Abre el producto indicado por ?p=<id> una sola vez, ya cargado el catálogo.
