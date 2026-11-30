@@ -822,7 +822,7 @@ function plantillaAnuncioNegocios(nombreCrudo, unsubUrl) {
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${escHtml(asunto)}</title></head>
 <body style="margin:0;padding:0;background:#f4f5f3;">
-  <div style="display:none;max-height:0;overflow:hidden;opacity:0;">Stock, ventas, compras y cuentas corrientes en un solo lugar. 15 días de prueba, sin tarjeta.</div>
+  <div style="display:none;max-height:0;overflow:hidden;opacity:0;">Stock, ventas, compras y cuentas corrientes en un solo lugar. 7 días de prueba, sin tarjeta.</div>
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f5f3;padding:24px 12px;">
     <tr><td align="center">
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:14px;overflow:hidden;">
@@ -845,7 +845,7 @@ function plantillaAnuncioNegocios(nombreCrudo, unsubUrl) {
             ${fila('Mercado Libre y Tienda Nube', 'Si vende ahí, conecta las cuentas y el stock se actualiza solo en los dos lados. Deja de vender algo que ya no tiene.')}
           </table>
 
-          <p style="margin:0 0 26px;">Son <strong>15 días de prueba, sin tarjeta</strong>. Si al final no le sirve, no hace nada y listo. Si le sirve, ahí hablamos de cuánto sale.</p>
+          <p style="margin:0 0 26px;">Son <strong>7 días de prueba, sin tarjeta</strong>. Si al final no le sirve, no hace nada y listo. Si le sirve, ahí hablamos de cuánto sale.</p>
 
           <table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 auto 26px;"><tr><td align="center" style="background:#006039;border-radius:10px;">
             <a href="${cta}" style="display:inline-block;padding:14px 30px;color:#ffffff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,sans-serif;font-size:15px;font-weight:700;text-decoration:none;">Probar EmprendeGO Negocios</a>
