@@ -3,26 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EmprendeGO — Comprá por mayor. Vendé. Ganá.</title>
+<title>EmprendeGO — Todo lo que necesita un emprendedor</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://emprendego.com.ar/que-es">
-<meta name="description" content="Encontrá proveedores mayoristas verificados de toda Argentina, vendé con tu propio catálogo y sabé cuánto ganás en cada venta. Todo en EmprendeGO.">
+<meta name="description" content="Todo lo que necesita un emprendedor, en un solo lugar: proveedores mayoristas verificados, cotizaciones, tu catálogo con link y un sistema para llevar el negocio.">
 <meta name="theme-color" content="#04281d">
 <!-- ⚠️ LA VISTA PREVIA IMPORTA MAS QUE LA PAGINA. Este link se manda por
-     WhatsApp: si no tiene og:title, og:description y og:image, llega como una
-     URL pelada y casi nadie la abre. -->
+     WhatsApp: sin og:title, og:description y og:image llega como una URL
+     pelada y casi nadie la abre. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="EmprendeGO">
-<meta property="og:title" content="EmprendeGO — Comprá por mayor. Vendé. Ganá.">
-<meta property="og:description" content="Proveedores mayoristas verificados de Argentina, y un sistema para llevar tu stock, tus ventas y tu caja.">
+<meta property="og:title" content="EmprendeGO — Todo lo que necesita un emprendedor, en un solo lugar">
+<meta property="og:description" content="Proveedores mayoristas verificados, cotizaciones, tu catálogo con link y un sistema para llevar el negocio.">
 <meta property="og:image" content="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1200&q=80">
 <meta property="og:url" content="https://emprendego.com.ar/que-es">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="EmprendeGO — Comprá por mayor. Vendé. Ganá.">
-<meta name="twitter:description" content="Proveedores mayoristas verificados, y un sistema para llevar el negocio.">
+<meta name="twitter:title" content="EmprendeGO — Todo lo que necesita un emprendedor, en un solo lugar">
+<meta name="twitter:description" content="Proveedores mayoristas verificados, cotizaciones, tu catálogo y tu negocio.">
 <meta name="twitter:image" content="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1200&q=80">
-<!-- GOOGLE ANALYTICS: el mismo de la app. Los botones de esta pagina mandan
-     eventos con nombre propio (que_es_*) para poder contarlos sin registrar
+<!-- GOOGLE ANALYTICS: el mismo de la app. Cada boton con data-ga manda un
+     evento con nombre propio (que_es_*), que se cuenta sin registrar
      dimensiones nuevas en GA4. -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-V1NNMEPBJ3"></script>
 <script>
@@ -30,1534 +30,371 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'G-V1NNMEPBJ3');
+  document.documentElement.classList.add('js');
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Poppins:wght@400;500;600&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
 <style>
-/* PORTADA DE EMPRENDEGO.
-   - Fondo y aire: el mismo sistema que la portada de EmprendeGO Negocios.
-   - Tipografia: Manrope + Poppins (la misma pareja que usa Binculo).
-   - El telefono: tamano y forma de iPhone con muesca, como el de Binculo.
-   - Lo que se ve ADENTRO del telefono es la pantalla real de la aplicacion,
-     con sus colores, sus textos y sus botones. No es una maqueta inventada:
-     si la aplicacion cambia, esto se actualiza. */
+/* /que-es — "TODO LO QUE NECESITA UN EMPRENDEDOR, EN UN SOLO LUGAR".
+   ⚠️ REGLA DE ESTA PAGINA: TODO LO QUE SE VE ADENTRO DE UN TELEFONO ES UNA
+   CAPTURA DE LA APLICACION REAL (img/que-es/). Nada de pantallas dibujadas a
+   mano: la version anterior inventaba productos y numeros, y quien entraba
+   despues a la app no reconocia nada. Si la app cambia mucho, se vuelven a
+   sacar las capturas.
+   ⚠️ UNA FRASE POR PANTALLA. La version anterior tenia ~40 bloques de texto
+   y no se entendia. Antes de agregar un parrafo, preguntarse si la captura ya
+   lo dice. */
 :root{
-  --max:1120px;
-  --brand:#006039; --brand-mid:#047857; --menta:#5fd39d; --accent:#FF6B00;
-  /* Los de la aplicacion real */
-  --app-verde:#0a5c3c; --app-verde-2:#074a30; --app-verde-3:#053521;
-  --app-dorado:#f6b877; --app-chip:#b9d4c6; --app-oscuro:#065F46;
-  --ink:#141917; --muted:#6B7472; --faint:#98A19E;
-  --line:#E4E9E7; --line-soft:#EFF3F1; --surface:#FFFFFF; --canvas:#F1F7F3;
-  --sombra:0 30px 70px -30px rgba(2,18,12,.7);
-  --sombra-sm:0 18px 44px -22px rgba(2,18,12,.55);
-  --r:28px; --r-card:16px;
-  --display:"Manrope",system-ui,sans-serif;
-  --texto:"Manrope","Poppins",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
-    --app-texto:"Poppins","Manrope",system-ui,sans-serif;
-  /* Las de EmprendeGO Negocios, para la notebook */
-  --app2-display:"Fraunces",Georgia,serif;
-  --app2-texto:"Inter",system-ui,sans-serif;
-  --green-800:#005c37;
+  --verde:#006039; --verde-osc:#04281d; --verde-noche:#021a12; --menta:#5fd39d;
+  --naranja:#FF6B00; --naranja-claro:#ff8a33;
+  --blanco:#ffffff; --texto-2:rgba(255,255,255,.74); --texto-3:rgba(255,255,255,.55);
+  --linea:rgba(255,255,255,.12);
+  --fuente:"Manrope",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --ease:cubic-bezier(.23,1,.32,1);
 }
 *{box-sizing:border-box}
-html{background:#04281d;scroll-behavior:smooth}
-body{
-  margin:0;color:#fff;font-family:var(--texto);font-size:15px;line-height:1.6;
-  overflow-x:hidden;
-  background:
-    radial-gradient(58% 40% at 88% 0%,rgba(104,206,158,.26) 0%,rgba(104,206,158,0) 60%),
-    radial-gradient(52% 38% at 2% 30%,rgba(0,140,82,.34) 0%,rgba(0,140,82,0) 64%),
-    radial-gradient(64% 34% at 78% 92%,rgba(0,120,70,.3) 0%,rgba(0,120,70,0) 62%),
-    linear-gradient(168deg,#04281d 0%,#05341f 34%,#04291e 68%,#062e22 100%);
-  background-attachment:fixed;
-}
-h1,h2,h3{font-family:var(--display);margin:0;font-weight:800;letter-spacing:-.03em;text-wrap:balance}
-p{margin:0}
-.envoltura{width:min(var(--max),100% - 32px);margin:0 auto}
-.rotulo{font-size:11.5px;font-weight:700;letter-spacing:.16em;color:rgba(255,255,255,.55);text-transform:uppercase}
-.tag{font-family:var(--display);font-weight:800;
-  background:linear-gradient(94deg,var(--menta) 6%,#b8f3d6 52%,#ffd9b5 100%);
-  -webkit-background-clip:text;background-clip:text;color:transparent}
-
-/* La app todavia no existe y el boton lo dice: la chapita "Proximamente"
-   convierte una promesa en un anuncio. Va como <span> y no como <a> porque no
-   lleva a ningun lado; un enlace que no enlaza es peor que un cartel. */
-.nav-app{position:relative;flex:none}
-.nav-pronto{position:absolute;z-index:2;left:50%;top:-11px;transform:translateX(-50%);
-  border-radius:999px;padding:3px 11px;background:var(--menta);color:#04281d;
-  font-size:10px;font-weight:800;letter-spacing:.01em;white-space:nowrap;
-  box-shadow:0 6px 16px -8px rgba(2,18,12,.9)}
-.app-btn{cursor:default;opacity:.92}
-.app-btn svg{width:15px;height:15px;flex:none}
-/* Barra */
-.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:66px;padding-top:10px}
-.marca{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15.5px;font-family:var(--display)}
-.logo{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;flex:none;
-  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);
-  font-family:var(--display);font-weight:800;font-size:12px}
-.nav-links{display:flex;gap:4px;margin-left:auto;margin-right:6px}
-.nav-links a{color:rgba(255,255,255,.72);text-decoration:none;font-size:14px;padding:8px 12px;border-radius:999px}
-.nav-links a:hover{color:#fff;background:rgba(255,255,255,.08)}
-.cta{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:999px;
-  padding:11px 20px;font-family:var(--texto);font-size:14px;font-weight:700;text-decoration:none;cursor:pointer;
-  transition:background .16s,transform .16s}
-.cta--claro{background:#fff;color:#04281d;box-shadow:0 12px 28px -12px rgba(0,0,0,.55)}
-.cta--claro:hover{background:#eaf4ef}
-.cta--borde{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.26)}
-.cta--borde:hover{background:rgba(255,255,255,.08)}
-.cta--grande{padding:15px 30px;font-size:16px}
-.cta:active{transform:translateY(1px)}
-
-/* Encabezado */
-.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:46px;align-items:center;padding:44px 0 70px}
-.hero-texto{display:grid;gap:24px}
-.hero h1{font-size:clamp(38px,5.4vw,60px);line-height:1.04}
-.hero .bajada{font-size:17px;color:rgba(255,255,255,.8);max-width:44ch}
-.hero-acc{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.enlace-secundario{display:inline-flex;align-items:center;gap:7px;width:fit-content;
-  color:rgba(255,255,255,.76);text-decoration:none;font-size:15px;font-weight:600;
-  padding:4px 0;border-bottom:1px solid rgba(255,255,255,.26)}
-.enlace-secundario:hover{color:#fff;border-bottom-color:#fff}
-.pastilla{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:8px 15px;
-  background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);
-  font-size:12.5px;color:rgba(255,255,255,.82);width:fit-content}
-.punto{width:8px;height:8px;border-radius:50%;background:var(--menta);flex:none;box-shadow:0 0 0 4px rgba(95,211,157,.18)}
-
-/* ---- EL TELEFONO ---- */
-.tel-zona{position:relative;justify-self:center;padding-left:46px}
-.tel{position:relative;width:330px;height:678px;border-radius:52px;padding:11px;
-  background:linear-gradient(160deg,#1b2a24,#0a1512);
-  box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.18),0 44px 90px -34px rgba(2,18,12,.85)}
-.tel::after{content:"";position:absolute;left:50%;top:22px;transform:translateX(-50%);
-  width:104px;height:28px;border-radius:99px;background:#0a1512;z-index:3}
-.tel-pantalla{position:relative;height:100%;border-radius:42px;overflow:hidden;
-  background:#F4F8F6;color:var(--ink);font-family:var(--app-texto);font-size:13px}
-.app{position:absolute;inset:0;display:flex;flex-direction:column}
-
-/* Barra superior real de la app */
-.app-top{display:flex;align-items:center;gap:10px;padding:40px 16px 12px;background:#fff;flex:none}
-.app-top .ham{display:grid;gap:3.5px;flex:none}
-.app-top .ham i{display:block;width:17px;height:2px;border-radius:2px;background:#23312c}
-.app-top b{font-family:var(--display);font-size:15px;font-weight:800;color:var(--app-oscuro);letter-spacing:-.02em}
-.app-top .der{margin-left:auto;display:flex;align-items:center;gap:8px}
-.app-ingresar{border:1px solid #d8e5de;border-radius:999px;padding:5px 11px;font-size:10.5px;font-weight:600;color:#23312c}
-
-/* Pantalla 1: el inicio real */
-.app-hero{position:relative;padding:20px 18px 18px;border-radius:0 0 26px 26px;color:#fff;
-  background:radial-gradient(120% 78% at 84% 4%,rgba(224,123,46,.2),transparent 46%),
-    linear-gradient(168deg,var(--app-verde) 0%,var(--app-verde-2) 58%,var(--app-verde-3) 100%)}
-.app-prueba{display:flex;align-items:center;gap:9px;margin-bottom:18px}
-.app-caras{display:flex;flex:none}
-.app-caras i{width:24px;height:24px;border-radius:50%;border:2px solid var(--app-verde);display:block}
-.app-caras i:nth-child(1){background:linear-gradient(140deg,#cdd6ce,#8fa89a);margin-right:-8px}
-.app-caras i:nth-child(2){background:linear-gradient(140deg,#d8cbb8,#b09a7d);margin-right:-8px}
-.app-caras i:nth-child(3){background:linear-gradient(140deg,#b7c6d1,#8098a8)}
-.app-prueba span{font-size:10px;font-weight:600;color:rgba(255,255,255,.85);line-height:1.3}
-.app-titulo{font-family:var(--display);font-size:30px;font-weight:800;line-height:1.02;
-  letter-spacing:-.035em;margin-bottom:18px}
-.app-titulo em{font-style:normal;color:var(--app-dorado)}
-.app-cta{display:flex;align-items:center;gap:10px;width:100%;background:#fff;border-radius:13px;
-  padding:11px 12px;text-align:left;color:var(--ink);margin-bottom:9px}
-.app-cta>i{width:30px;height:30px;border-radius:9px;flex:none;background:#E9F4EE;
-  display:grid;place-items:center}
-.app-cta>i::before{content:"";width:13px;height:15px;border-radius:2px;
-  box-shadow:inset 0 0 0 1.6px var(--app-oscuro)}
-.app-cta b{display:block;font-size:12px;font-weight:700}
-.app-cta small{display:block;font-size:9.5px;color:var(--muted);margin-top:2px;line-height:1.3}
-.app-cta .chev{margin-left:auto;color:var(--muted);font-size:14px;flex:none}
-.app-publicar{display:block;width:100%;text-align:center;border:1px solid rgba(255,255,255,.28);
-  background:rgba(255,255,255,.06);border-radius:11px;padding:10px;color:#fff;
-  font-size:10.5px;font-weight:700}
-.app-testimonio{display:flex;align-items:center;gap:10px;margin:16px 16px 0;padding:11px 12px;
-  border-radius:13px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16)}
-.app-testimonio i{width:32px;height:32px;border-radius:10px;flex:none;display:grid;place-items:center;
-  background:linear-gradient(140deg,#cdd6ce,#93a89a);color:#0a3a28;font-weight:800;font-size:10px;
-  font-family:var(--display)}
-.app-testimonio b{display:block;font-size:10.5px;color:#fff}
-.app-testimonio small{display:block;font-size:9.5px;color:rgba(255,255,255,.72);margin-top:2px}
-
-/* Pantalla 2: buscar */
-.app-buscar{padding:14px 16px 0;background:#F4F8F6;height:100%}
-.app-buscar h3{font-family:var(--display);font-size:17px;font-weight:800;letter-spacing:-.02em}
-.app-buscar>p{color:var(--muted);font-size:10.5px;margin-top:3px}
-.app-caja{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #DCE8E2;
-  border-radius:13px;padding:10px 12px;margin-top:11px;font-size:11.5px}
-.lupa{width:12px;height:12px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1.5px #999}
-.tecleo{display:inline-block;overflow:hidden;white-space:nowrap;vertical-align:bottom;
-  border-right:1.5px solid var(--app-oscuro);width:0;
-  animation:teclear 15s steps(16,end) infinite,cursor .8s step-end infinite}
-@keyframes teclear{0%,50%{width:0}60%{width:11.2ch}92%{width:11.2ch}96%,100%{width:0}}
-@keyframes cursor{50%{border-color:transparent}}
-.app-chips{display:flex;gap:6px;margin-top:11px;overflow:hidden}
-.app-chip{border:1px solid #DCE8E2;border-radius:999px;padding:5px 10px;font-size:10px;
-  color:#4a5a54;background:#fff;white-space:nowrap;flex:none}
-.app-chip.on{background:var(--app-oscuro);border-color:var(--app-oscuro);color:#fff;font-weight:600}
-.app-grilla{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
-.app-prod{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.06);
-  opacity:0;transform:translateY(9px);animation:entrar 15s ease-out infinite}
-.app-prod:nth-child(2){animation-delay:.2s}
-.app-prod:nth-child(3){animation-delay:.4s}
-.app-prod:nth-child(4){animation-delay:.6s}
-.app-prod .foto{height:66px;background:linear-gradient(135deg,#e8f2ec,#f6faf8)}
-.app-prod .foto.b{background:linear-gradient(135deg,#efeae2,#faf7f3)}
-.app-prod .foto.c{background:linear-gradient(135deg,#e6edf3,#f5f8fb)}
-.app-prod .foto.d{background:linear-gradient(135deg,#eceae6,#f8f6f3)}
-.app-prod div{padding:8px 9px}
-.app-prod b{display:block;font-size:10.5px;font-weight:600}
-.app-prod small{display:block;color:var(--muted);font-size:9px;margin-top:2px}
-.app-prod span{display:inline-flex;align-items:center;gap:4px;margin-top:5px;font-size:8.5px;
-  font-weight:700;color:var(--app-oscuro)}
-.app-prod span::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--app-oscuro);flex:none}
-@keyframes entrar{0%,52%{opacity:0;transform:translateY(9px)}62%,92%{opacity:1;transform:none}
-  97%,100%{opacity:0;transform:translateY(9px)}}
-
-/* Las dos pantallas se turnan */
-.capa{position:absolute;inset:0;display:flex;flex-direction:column;background:#F4F8F6}
-.capa--inicio{animation:capaInicio 15s ease-in-out infinite}
-.capa--buscar{animation:capaBuscar 15s ease-in-out infinite}
-@keyframes capaInicio{0%,42%{opacity:1;transform:none}48%,96%{opacity:0;transform:translateX(-22px)}
-  100%{opacity:1;transform:none}}
-@keyframes capaBuscar{0%,44%{opacity:0;transform:translateX(22px)}50%,94%{opacity:1;transform:none}
-  99%,100%{opacity:0;transform:translateX(22px)}}
-
-/* La tarjeta que flota al costado, como la de Binculo */
-.flotante{position:absolute;left:0;top:168px;width:212px;border-radius:16px;overflow:hidden;
-  background:#fff;color:var(--ink);box-shadow:0 26px 54px -22px rgba(2,18,12,.8);z-index:4;
-  animation:flotar 15s ease-out infinite}
-.flotante .foto{height:104px;background:linear-gradient(135deg,#e8f2ec,#cfe4d8)}
-.flotante>div{padding:11px 12px}
-.flotante b{display:block;font-size:12px;font-weight:700}
-.flotante small{display:block;font-size:10px;color:var(--muted);margin-top:3px}
-.flotante span{display:inline-flex;align-items:center;gap:5px;margin-top:8px;font-size:9.5px;
-  font-weight:700;color:var(--app-oscuro)}
-.flotante span::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--app-oscuro);flex:none}
-@keyframes flotar{0%,56%{opacity:0;transform:translate(-10px,14px) scale(.96)}
-  66%,92%{opacity:1;transform:none}98%,100%{opacity:0;transform:translate(-10px,14px) scale(.96)}}
-.globo{position:absolute;right:-18px;bottom:96px;z-index:4;display:flex;align-items:center;gap:9px;
-  border-radius:999px;padding:11px 16px;background:#fff;color:#0a3a28;font-size:12px;font-weight:700;
-  box-shadow:0 20px 40px -18px rgba(2,18,12,.8);animation:flotar 15s ease-out infinite;animation-delay:.5s}
-.globo i{width:9px;height:9px;border-radius:50%;background:#25D366;flex:none}
-
-/* Carrusel */
-.como{background:rgba(255,255,255,.055);border-radius:var(--r);padding:34px;
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),var(--sombra-sm)}
-.como-cabeza{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;justify-content:space-between;margin-bottom:26px}
-.como-cabeza h2{font-size:clamp(25px,3.4vw,36px);line-height:1.1;max-width:16ch}
-.flechas{display:flex;align-items:center;gap:10px}
-.flecha{width:42px;height:42px;border-radius:50%;border:0;cursor:pointer;flex:none;
-  background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);
-  color:#fff;font-size:17px;line-height:1;transition:background .16s}
-.flecha:hover{background:rgba(255,255,255,.2)}
-.puntos{display:flex;gap:6px;align-items:center}
-.puntos button{height:6px;width:6px;border:0;border-radius:99px;cursor:pointer;padding:0;
-  background:rgba(255,255,255,.3);transition:width .24s,background .24s}
-.puntos button[aria-current="true"]{width:26px;background:var(--menta)}
-.escenas{display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);gap:34px;align-items:center}
-.escena-texto{display:grid;gap:13px;align-content:start}
-.escena-texto h3{font-size:clamp(20px,2.5vw,27px);line-height:1.18}
-.escena-texto p{color:rgba(255,255,255,.76);font-size:15.5px;max-width:40ch}
-.paso-n{font-family:var(--display);font-size:12.5px;font-weight:700;color:var(--menta);letter-spacing:.06em}
-.carta{perspective:1600px}
-.carta-cara{transition:transform .52s cubic-bezier(.3,.8,.3,1),opacity .3s}
-.carta.gira .carta-cara{transform:rotateY(88deg);opacity:.25}
-
-.pantalla{background:var(--surface);color:var(--ink);border-radius:var(--r-card);overflow:hidden;
-  box-shadow:var(--sombra);font-size:13px}
-.pantalla-barra{display:flex;align-items:center;gap:8px;padding:11px 14px;background:var(--canvas);
-  border-bottom:1px solid var(--line)}
-.pantalla-barra i{width:9px;height:9px;border-radius:50%;background:#d8e2dd;flex:none}
-.pantalla-barra span{margin-left:6px;font-size:11px;color:var(--muted);font-weight:600}
-.pantalla-cuerpo{padding:16px;min-height:252px}
-.buscador{display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:9px;
-  padding:11px 13px;color:var(--faint);font-size:13.5px;background:#fff}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.chip{border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:11.5px;color:var(--muted)}
-.chip.on{background:var(--app-oscuro);border-color:var(--app-oscuro);color:#fff;font-weight:650}
-.grilla{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:13px}
-.tarjeta{border:1px solid var(--line);border-radius:11px;overflow:hidden;background:#fff}
-.foto{height:70px;background:linear-gradient(135deg,#e8f2ec,#f6faf8)}
-.foto.b{background:linear-gradient(135deg,#efeae2,#faf7f3)}
-.foto.c{background:linear-gradient(135deg,#e6edf3,#f5f8fb)}
-.tarjeta div{padding:9px 10px}
-.tarjeta b{display:block;font-size:12px;font-weight:650}
-.tarjeta small{display:block;color:var(--muted);font-size:10.5px;margin-top:3px}
-.verificado{display:inline-flex;align-items:center;gap:5px;margin-top:7px;font-size:10px;
-  font-weight:700;color:var(--brand-mid)}
-.verificado::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--brand-mid);flex:none}
-.chat{display:grid;gap:9px}
-.burbuja{max-width:76%;border-radius:13px;padding:10px 12px;font-size:12.5px;line-height:1.45}
-.burbuja.mia{justify-self:end;background:var(--brand);color:#fff;border-bottom-right-radius:4px}
-.burbuja.suya{background:var(--canvas);color:var(--ink);border-bottom-left-radius:4px}
-.burbuja small{display:block;margin-top:4px;font-size:10px;opacity:.72}
-.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.kpi{border:1px solid var(--line);border-radius:11px;padding:13px}
-.kpi span{display:block;font-size:10.5px;color:var(--muted)}
-.kpi strong{display:block;font-family:var(--display);font-size:19px;margin-top:6px;
-  font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-.kpi em{font-style:normal;font-size:11px;font-weight:700;color:var(--brand-mid)}
-.lineas{display:grid;gap:7px;margin-top:11px}
-.linea{display:grid;grid-template-columns:minmax(0,1fr) 92px auto;gap:11px;align-items:center;
-  border-bottom:1px solid var(--line-soft);padding-bottom:7px;font-size:12px}
-.linea:last-child{border-bottom:0;padding-bottom:0}
-.barra{height:6px;border-radius:99px;background:var(--line-soft);overflow:hidden}
-.barra i{display:block;height:100%;background:var(--brand-mid);border-radius:99px}
-.linea b{font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
-
-/* EmprendeGO Negocios: que lo entienda mirando, no leyendo */
-.negocios{margin-top:22px;padding:36px;border-radius:var(--r);
-  background:linear-gradient(150deg,rgba(255,255,255,.1),rgba(255,255,255,.045));
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),var(--sombra-sm)}
-.negocios-cabeza{display:grid;gap:12px;max-width:62ch;margin-bottom:26px}
-.negocios-cabeza h2{font-size:clamp(25px,3.4vw,36px);line-height:1.1}
-.negocios-cabeza p{color:rgba(255,255,255,.76);font-size:16px}
-/* ⚠️ ACA HABIA CUATRO COLUMNAS DE TEXTO Y NADIE LAS IBA A LEER. El problema no
-   era el diseño de las columnas: era pedirle a alguien que lea cuatro parrafos
-   para enterarse de algo que se puede MOSTRAR. Las dos cosas que de verdad
-   diferencian a Negocios -que los canales comparten un stock, y que hay una IA
-   que contesta con los numeros del negocio- ahora se ven, y el texto quedo como
-   pie de lo que ya se entendio mirando. */
-.pruebas{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.prueba{display:grid;gap:12px;align-content:start;padding:22px;border-radius:var(--r-card);
-  background:rgba(255,255,255,.055);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
-.prueba b{font-family:var(--display);font-size:17px;font-weight:800;letter-spacing:-.02em}
-.prueba p{color:rgba(255,255,255,.7);font-size:14px;line-height:1.55}
-
-/* Los tres canales entrando a un mismo stock */
-.canales{display:grid;gap:9px;background:var(--surface);border-radius:12px;padding:14px;
-  color:var(--ink);font-family:var(--app2-texto);box-shadow:var(--sombra-sm)}
-/* ⚠️ SON EXACTAMENTE LOS MISMOS ARCHIVOS QUE USA LA SECCION VENTAS DE
-   EMPRENDEGO NEGOCIOS, copiados de ahi: el favicon cuadrado de cada
-   plataforma, sin el nombre al lado. Primero se habian puesto los logotipos
-   largos -con la palabra "mercado libre" y "tiendanube" adentro- y quedaban
-   pesados y desprolijos en una fila de 19px. El cuadradito se reconoce igual y
-   ocupa lo que tiene que ocupar.
-     img/canal-mercado-libre.svg  <- favicon de mlstatic
-     img/canal-tienda-nube.png    <- favicon de tiendanube, 48px a PNG
-   No se les cambia el color ni se los estira. Si hace falta otro tamano, se
-   toca el CSS y no el archivo. */
-.canal-fila{display:flex;align-items:center;gap:10px;font-size:12px}
-.canal-fila svg{flex:none}
-.canal-fila span{color:var(--muted);font-size:11px}
-.canal-fila b{margin-left:auto}
-.marca-logo{width:22px;height:22px;flex:none;display:block;border-radius:5px}
-.canal .marca-logo{width:17px;height:17px;border-radius:4px}
-.canal-fila b{font-family:var(--app2-texto);font-size:11px;font-weight:650;color:var(--brand-mid);
-  white-space:nowrap}
-.canales-junta{display:flex;align-items:center;gap:10px;margin-top:3px;padding-top:11px;
-  border-top:1px solid var(--line)}
-.canales-junta i{width:26px;height:26px;border-radius:8px;flex:none;display:grid;place-items:center;
-  background:var(--brand-soft)}
-.canales-junta i::before{content:"";width:11px;height:11px;border-radius:3px;
-  box-shadow:inset 0 0 0 1.8px var(--brand)}
-.canales-junta strong{font-family:var(--app2-texto);font-size:12px;font-weight:700}
-.canales-junta small{display:block;color:var(--muted);font-size:10.5px;margin-top:2px;font-weight:400}
-
-/* ZEUS contestando, con una pregunta y una respuesta de verdad */
-.zeus{display:grid;gap:8px;background:var(--surface);border-radius:12px;padding:14px;
-  color:var(--ink);font-family:var(--app2-texto);box-shadow:var(--sombra-sm)}
-.zeus-pregunta{justify-self:end;max-width:86%;border-radius:12px;border-bottom-right-radius:4px;
-  padding:9px 11px;background:var(--brand);color:#fff;font-size:11.5px}
-.zeus-respuesta{max-width:94%;border-radius:12px;border-bottom-left-radius:4px;padding:10px 11px;
-  background:var(--canvas);font-size:11.5px;line-height:1.5}
-.zeus-respuesta b{font-family:var(--app2-texto);font-size:11.5px;font-weight:700}
-.zeus-sello{display:inline-flex;align-items:center;gap:5px;margin-bottom:6px;border-radius:5px;
-  padding:2px 6px;background:var(--brand-soft);color:var(--brand);font-size:8.5px;font-weight:700;
-  letter-spacing:.06em}
-.zeus-ir{display:inline-flex;align-items:center;gap:5px;margin-top:8px;color:var(--brand-mid);
-  font-size:10.5px;font-weight:700}
-
-/* Lo que queda, en una linea cada cosa */
-.tildes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;list-style:none;
-  margin:14px 0 0;padding:0}
-.tildes li{display:flex;align-items:flex-start;gap:9px;color:rgba(255,255,255,.78);font-size:13.5px;
-  line-height:1.45}
-/* El tilde va como SVG y no dibujado con degrades: un tilde hecho con fondos
-   cruzados se desarma en cuanto cambia el tamano de la letra. */
-.tildes svg{flex:none;width:17px;height:17px;margin-top:2px;color:var(--menta);
-  border-radius:50%;background:rgba(95,211,157,.16);padding:3px}
-
-@media(max-width:860px){
-  .pruebas{grid-template-columns:1fr}
-  .tildes{grid-template-columns:1fr;gap:9px}
-}
-.negocios-pie{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:22px}
-.negocios-pie small{color:rgba(255,255,255,.52);font-size:12.5px}
-
-/* ---- LA NOTEBOOK: EmprendeGO Negocios, tal cual es ----
-   ⚠️ ESTO NO ES UNA MAQUETA LIBRE. Los valores salen del CSS de la aplicacion
-   (app/globals.css de atom-emprendego) y estan copiados a proposito:
-     · la barra lateral oscura con el resplandor naranja arriba a la derecha,
-     · el acento naranja de 3px a la izquierda del item activo,
-     · Fraunces para los titulos e Inter para el texto,
-     · los paneles blancos de radio 9 con su sombra,
-     · las cabeceras de tabla en mayusculas, 9.5px, color --faint sobre --canvas.
-   El motivo es de negocio, no de prolijidad: si la portada muestra algo mas
-   lindo que el producto, el que entra se decepciona; si muestra algo mas feo,
-   no entra. La unica forma de que no pase ninguna de las dos es mostrar el
-   producto. Cuando la aplicacion cambie, esto se actualiza. */
-.note-zona{margin:30px 0 4px;display:grid;justify-items:center;gap:14px}
-.note{width:min(900px,100%)}
-.note-tapa{position:relative;border-radius:14px 14px 5px 5px;padding:11px 11px 13px;
-  background:linear-gradient(160deg,#1b2a24,#0a1512);
-  box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.16),0 42px 80px -36px rgba(2,18,12,.9)}
-.note-cam{position:absolute;left:50%;top:4px;transform:translateX(-50%);width:5px;height:5px;
-  border-radius:50%;background:#3a4a43}
-.note-pantalla{position:relative;min-height:438px;border-radius:6px;overflow:hidden;
-  display:grid;grid-template-columns:198px minmax(0,1fr);
-  /* El fondo de la aplicacion: verde muy lavado, no blanco. */
-  background:var(--canvas);color:var(--ink);
-  font-family:var(--app2-texto);font-size:11.5px;line-height:1.5}
-.note-base{height:10px;margin:0 auto;width:104%;border-radius:0 0 11px 11px;
-  background:linear-gradient(180deg,#22312b,#0f1b17);
-  box-shadow:0 18px 30px -18px rgba(2,18,12,.9)}
-.note-base::after{content:"";display:block;width:84px;height:4px;margin:3px auto;
-  border-radius:0 0 6px 6px;background:rgba(255,255,255,.14)}
-.note-pie{color:rgba(255,255,255,.5);font-size:12.5px;text-align:center}
-/* ⚠️ DICE QUE ES UNA ILUSTRACION, Y VA ARRIBA, NO AL PIE. Las pantallas estan
-   dibujadas con los colores, la letra y la estructura reales del sistema, pero
-   los numeros y los productos son de ejemplo. Aclararlo cuesta una linea; que
-   alguien se sienta enganado cuesta el cliente. */
-.note-rotulo{display:inline-flex;align-items:center;gap:8px;border-radius:999px;
-  padding:6px 13px;background:rgba(255,255,255,.08);
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);
-  color:rgba(255,255,255,.72);font-size:11px;font-weight:600;letter-spacing:.02em}
-.note-rotulo i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.42);flex:none}
-.note-pie b{color:rgba(255,255,255,.8);font-weight:700}
-
-/* La barra lateral, con los mismos degrades que la aplicacion */
-.lat{display:flex;flex-direction:column;padding:15px 9px;color:#F3F9F5;
-  border-right:1px solid rgba(255,255,255,.06);
-  background-color:#004D2E;
-  background-image:
-    radial-gradient(300px 230px at -8% -10%,rgba(255,255,255,.09),transparent 60%),
-    radial-gradient(260px 230px at 108% 16%,rgba(255,107,0,.16),transparent 62%),
-    linear-gradient(165deg,#004D2E 0%,#04241B 55%,#021712 100%);
-  background-repeat:no-repeat}
-.lat-marca{display:flex;align-items:center;gap:10px;padding:2px 7px 22px}
-.lat-marca i{width:30px;height:30px;border-radius:8px;flex:none;display:grid;place-items:center;
-  background:rgba(255,255,255,.14);color:#fff;font-family:var(--app2-display);
-  font-weight:700;font-size:11px}
-.lat-marca b{display:block;color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.11em}
-.lat-marca small{display:block;font-size:9px;color:rgba(243,249,245,.5);margin-top:3px}
-.lat-nav{display:grid;gap:2px}
-.lat-item{display:flex;align-items:center;gap:10px;width:100%;border:0;cursor:pointer;
-  min-height:32px;border-radius:8px;padding:7px 11px;text-align:left;
-  font-family:var(--app2-texto);font-size:11.5px;font-weight:500;
-  background:transparent;color:rgba(243,249,245,.82);transition:background .12s,color .12s}
-.lat-item:hover{background:rgba(255,255,255,.07);color:#fff}
-.lat-item svg{width:15px;height:15px;flex:none;color:rgba(243,249,245,.55);transition:color .12s}
-.lat-item:hover svg{color:#fff}
-/* El acento naranja de 3px a la izquierda: es la firma de la barra. */
-.lat-item[aria-current="true"]{background:rgba(255,255,255,.13);color:#fff;font-weight:650;
-  box-shadow:inset 3px 0 var(--accent)}
-.lat-item[aria-current="true"] svg{color:#fff}
-.lat-item.quieta{cursor:default}
-.lat-item.quieta:hover{background:transparent;color:rgba(243,249,245,.82)}
-.lat-item.quieta:hover svg{color:rgba(243,249,245,.55)}
-.lat-pie{margin-top:auto;display:grid;gap:2px}
-.lat-sep{margin-top:8px;padding-top:9px;border-top:1px solid rgba(255,255,255,.1)}
-.lat-user{display:grid;grid-template-columns:28px minmax(0,1fr);align-items:center;gap:8px;
-  margin-top:10px;padding-top:12px;border-top:1px solid rgba(255,255,255,.1)}
-.lat-user i{width:28px;height:28px;border-radius:7px;display:grid;place-items:center;
-  background:rgba(255,255,255,.14);color:#fff;font-weight:800;font-size:10px}
-.lat-user strong{display:block;color:#fff;font-size:9.5px;white-space:nowrap;overflow:hidden;
-  text-overflow:ellipsis;font-weight:600}
-.lat-user small{display:block;color:rgba(243,249,245,.5);font-size:8.5px;margin-top:2px}
-
-/* El contenido */
-.note-cuerpo{position:relative;padding:20px 24px 24px;overflow:hidden}
-.note-vista{display:grid;align-content:start;gap:14px;animation:vistaEntra .3s ease-out}
-.note-vista[hidden]{display:none}
-@keyframes vistaEntra{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:none}}
-/* La cabecera de pantalla: rotulo verde, titulo en Fraunces, bajada y raya. */
-.app2-top{padding-bottom:14px;border-bottom:1px solid var(--line)}
-.app2-top .eyebrow{display:block;color:var(--brand);font-size:8.5px;font-weight:700;
-  letter-spacing:1.6px;text-transform:uppercase;margin-bottom:5px}
-.app2-top h4{margin:0;font-family:var(--app2-display);font-size:19px;font-weight:700;
-  letter-spacing:-.6px}
-.app2-top p{color:var(--muted);font-size:10.5px;margin-top:3px}
-
-.panel2{background:var(--surface);border:1px solid var(--line);border-radius:9px;
-  box-shadow:0 1px 2px rgba(20,25,23,.05),0 6px 16px -12px rgba(20,25,23,.2);overflow:hidden}
-.panel2-head{display:flex;align-items:center;justify-content:space-between;gap:14px;
-  padding:12px 15px;border-bottom:1px solid var(--line)}
-.panel2-head h5{margin:0;font-family:var(--app2-display);font-size:12.5px;font-weight:700;
-  letter-spacing:-.2px}
-.panel2-head span{font-size:9px;color:var(--muted);background:var(--canvas);
-  padding:4px 8px;border-radius:6px}
-
-/* Accesos rapidos del tablero */
-.rapidas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.rapidas>div{position:relative;display:grid;gap:3px;min-height:72px;padding:12px 13px;
-  border:1px solid var(--line);border-radius:9px;background:#fff;
-  box-shadow:0 1px 2px rgba(20,25,23,.05)}
-.rapidas em{position:absolute;right:11px;top:10px;font-style:normal;color:#9ba0a5;font-size:8.5px;
-  font-variant-numeric:tabular-nums}
-.rapidas strong{font-size:11px;margin-top:14px}
-.rapidas small{color:var(--muted);font-size:9px}
-
-/* El vidrio del tablero: una sola superficie por pantalla, como manda la casa */
-.vidrio{border-radius:12px;padding:15px 17px;
-  background-color:rgba(255,255,255,.58);
-  background-image:radial-gradient(125% 95% at 14% -12%,rgba(255,255,255,.62),rgba(255,255,255,0) 58%);
-  -webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);
-  border:1px solid rgba(255,255,255,.7);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 10px 28px -18px rgba(20,25,23,.3)}
-.vidrio-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.vidrio-grid>div{display:grid;gap:4px}
-.vidrio span{font-size:9px;color:var(--muted)}
-.vidrio strong{font-family:var(--app2-display);font-size:19px;font-weight:700;letter-spacing:-.5px;
-  font-variant-numeric:tabular-nums}
-.vidrio em{font-style:normal;font-size:9px;font-weight:700;color:var(--brand-mid)}
-
-/* Tablas, con la cabecera tal como la pinta la aplicacion */
-.tabla2{width:100%;border-collapse:collapse;font-size:10.5px}
-.tabla2 th{text-align:left;padding:8px 13px;background:var(--canvas);color:var(--faint);
-  text-transform:uppercase;letter-spacing:.075em;font-size:8.5px;font-weight:700;
-  border-bottom:1px solid var(--line-soft);white-space:nowrap}
-.tabla2 td{padding:9px 13px;border-bottom:1px solid var(--line-soft);vertical-align:middle;
-  white-space:nowrap;animation:filaEntra .4s ease-out backwards}
-.tabla2 tr:nth-child(2) td{animation-delay:.05s}
-.tabla2 tr:nth-child(3) td{animation-delay:.11s}
-.tabla2 tr:last-child td{border-bottom:0}
-@keyframes filaEntra{from{opacity:0;transform:translateY(6px)}}
-.tabla2 td b{font-weight:650;font-variant-numeric:tabular-nums}
-.der{text-align:right}
-.plus{color:var(--brand-mid);font-weight:650}
-.minus{color:#B4472C;font-weight:650}
-/* El canal, con su marca. ⚠️ Son marcas DIBUJADAS a mano: antes de publicar
-   hay que reemplazarlas por el logo oficial de cada plataforma. */
-.canal{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:9.5px}
-.canal svg{flex:none}
-.pastilla2{display:inline-flex;border-radius:6px;padding:3px 7px;font-size:8.5px;font-weight:650;
-  white-space:nowrap}
-.pastilla2.ok{background:var(--brand-soft);color:var(--brand)}
-.pastilla2.alerta{background:#FDEEE8;color:#B4472C}
-.mini-barra{display:block;width:72px;height:5px;border-radius:99px;background:var(--line-soft);
-  overflow:hidden}
-.mini-barra i{display:block;height:100%;border-radius:99px;background:var(--brand-mid)}
-.mini-barra i.poco{background:var(--accent)}
-/* El mismo cartel verde que muestra la aplicacion cuando una compra impacta. */
-.note-aviso{display:flex;flex-wrap:wrap;gap:6px;background:var(--brand-soft);
-  border:1px solid #d9eae3;border-radius:8px;padding:10px 12px;font-size:10px;
-  color:var(--green-800,#005c37)}
-.note-aviso b{font-weight:700}
-
-.note-velo{display:none}
-.note-menu{display:none}
-/* Numeros */
-
-
-.numeros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:38px;margin:22px 0;
-  border-radius:var(--r);background:rgba(255,255,255,.055);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
-.numeros>div{display:grid;gap:6px}
-.numeros strong{font-family:var(--display);font-size:clamp(28px,4.2vw,40px);letter-spacing:-.035em;line-height:1}
-.numeros span{color:rgba(255,255,255,.68);font-size:14px}
-
-/* Proveedores */
-.proveedores{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:center;padding:32px;
-  border-radius:var(--r);background:rgba(255,255,255,.055);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
-.proveedores h2{font-size:clamp(21px,2.6vw,27px);margin-bottom:9px}
-.proveedores p{color:rgba(255,255,255,.76);max-width:52ch}
-
-/* Cierre */
-.cierre{text-align:center;display:grid;gap:20px;justify-items:center;padding:76px 0 56px}
-.cierre h2{font-size:clamp(30px,5vw,50px);line-height:1.08;max-width:15ch}
-.cierre p{color:rgba(255,255,255,.72);max-width:46ch}
-/* El pie es una tarjeta oscura y no una linea de texto: es lo ultimo que se ve
-   y es donde la gente busca si esto lo maneja alguien de verdad. */
-.pie{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px 30px;
-  margin:10px 0 34px;padding:28px 30px;border-radius:var(--r);
-  background:rgba(0,0,0,.26);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);
-  color:rgba(255,255,255,.52);font-size:13px}
-.pie-marca{display:grid;gap:11px;max-width:52ch}
-.pie-marca .marca{font-size:15px;color:#fff}
-.pie-marca p{line-height:1.55}
-.pie-links{color:rgba(255,255,255,.62)}
-.pie a{color:rgba(255,255,255,.72);text-decoration:none}
-.pie a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
-.pie-social{display:flex;gap:9px;align-self:start}
-.pie-social a{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;
-  background:rgba(255,255,255,.09);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);
-  color:#fff;transition:background .15s,transform .15s}
-.pie-social a:hover{background:rgba(255,255,255,.18);transform:translateY(-2px);text-decoration:none}
-.pie-social svg{width:19px;height:19px}
-.pie-legal{grid-column:1/-1;padding-top:18px;border-top:1px solid rgba(255,255,255,.1);
-  font-size:12px;color:rgba(255,255,255,.4)}
-@media(max-width:700px){
-  .pie{grid-template-columns:1fr;padding:24px 20px;gap:18px}
-  .pie-social{justify-content:flex-start}
-}
-a:focus-visible,button:focus-visible{outline:2px solid var(--menta);outline-offset:3px;border-radius:999px}
-
-@media(max-width:1040px){
-  .hero{grid-template-columns:1fr;gap:40px;padding:34px 0 50px;justify-items:center;text-align:left}
-  .tel-zona{padding-left:0}
-  .flotante{left:-14px}
-}
-@media(max-width:900px){
-  .escenas{grid-template-columns:1fr;gap:24px}
-  /* La barra lateral se achica pero NO se saca: es la que hace entender que
-     esto es un sistema y no una pantalla suelta. */
-  .note-pantalla{grid-template-columns:104px minmax(0,1fr)}
-  .lat-item{font-size:9px;padding:6px}
-  .lat-marca small{display:none}
-  .note-vista{padding:11px}
-  .note-kpis{gap:6px}
-  .note-kpi strong{font-size:13px}
-  .note-pantalla{grid-template-columns:138px minmax(0,1fr);min-height:0}
-  .lat{padding:11px 6px}
-  .lat-item{font-size:9.5px;padding:6px 8px;gap:7px}
-  .lat-marca small,.lat-user small,.lat-sep{display:none}
-  .note-cuerpo{padding:14px}
-  .app2-top h4{font-size:15px}
-  .rapidas{grid-template-columns:1fr 1fr}
-  .vidrio-grid{grid-template-columns:1fr}
-  .tabla2{font-size:9px}
-  .tabla2 th,.tabla2 td{padding:7px 8px}
-  /* ⚠️ EN PANTALLA CHICA SE SACAN COLUMNAS, Y SE ELIGE CUAL. En Ventas se va
-     la fecha, NO el canal: el canal con su logo es justamente lo que hay que
-     mostrar. En Stock se van costo y venta, que son dos numeros al lado de
-     otro numero. */
-  [data-vista="ventas"] th:first-child,[data-vista="ventas"] td:first-child,
-  [data-vista="caja"] th:first-child,[data-vista="caja"] td:first-child,
-  [data-vista="compras"] th:nth-child(3),[data-vista="compras"] td:nth-child(3),
-  [data-vista="compras"] th:nth-child(4),[data-vista="compras"] td:nth-child(4),
-  [data-vista="stock"] th:nth-child(3),[data-vista="stock"] td:nth-child(3),
-  [data-vista="stock"] th:nth-child(4),[data-vista="stock"] td:nth-child(4){display:none}
-  .canal{font-size:0;gap:0}
-  .numeros,.proveedores{grid-template-columns:1fr}
-  /* ⚠️ APILADAS SE VEIAN COMO CUATRO CAJAS FLOTANDO, cada una con su borde y su
-     sombra sobre un fondo que ya es verde: mucho recuadro para cuatro frases.
-     En el telefono van como una lista con separadores, que es lo que son. */
-  .como,.negocios{padding:24px}
-  .grilla{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .kpis{grid-template-columns:1fr 1fr}
-  /* ⚠️ EL BOTON BLANCO SE SALIA DE LA PANTALLA. Con el logo, dos enlaces y dos
-     botones no entra nada en 390px: arriba queda la marca y el boton de la
-     app, y las acciones viven en el encabezado, que es donde se miran. */
-  .nav-links{display:none}
-  .nav{gap:10px}
-  .app-btn{padding:9px 14px;font-size:13px}
-  .nav-pronto{font-size:9px;padding:2px 9px;top:-10px}
-}
-@media(max-width:400px){
-  /* ⚠️ width:min(300px,100%) dentro de un item centrado se calculaba sobre si
-     mismo y el telefono quedaba como una raya (pasaba en la version publicada). */
-  .tel-zona{width:100%;display:grid;justify-items:center}
-  .tel{width:min(300px,calc(100vw - 40px));height:620px}
-  .flotante{display:none}
-  .globo{right:-6px}
-}
-/* ⚠️ EN EL TELEFONO NO VA LA NOTEBOOK: VA EL TELEFONO. Una pantalla de 880px
-   metida en una de 390 deja la barra lateral comiendose la mitad del ancho, el
-   nombre cortado y la tabla sin lugar. Pero sacarle el marco tampoco servia:
-   el marco es lo que hace entender que eso es una aplicacion.
-   La respuesta es mostrar EmprendeGO Negocios como se ve de verdad en un
-   celular: el boton de menu flotando arriba a la izquierda y la barra lateral
-   como cajon que entra desde el costado. Son las mismas reglas que tiene la
-   aplicacion en su @media(max-width:900px); no hay nada inventado aca. */
-@media(max-width:760px){
-  .note{width:min(330px,100%)}
-  .note-tapa{border-radius:46px;padding:10px}
-  .note-cam{display:none}
-  .note-tapa::after{content:"";position:absolute;left:50%;top:20px;
-    transform:translateX(-50%);width:98px;height:26px;border-radius:99px;
-    background:#0a1512;z-index:4}
-  .note-base{display:none}
-  .note-pantalla{display:block;min-height:600px;border-radius:38px}
-  /* El cajon: cerrado por defecto, igual que en la aplicacion. */
-  .lat{position:absolute;z-index:6;inset:0 auto 0 0;width:228px;
-    transform:translateX(-100%);transition:transform .2s ease;
-    padding-top:52px;border-right:0}
-  .lat.abierto{transform:none}
-  .lat-item.quieta{display:flex}
-  .note-velo{display:block;position:absolute;z-index:5;inset:0;border:0;
-    background:rgba(10,31,25,.45);opacity:0;pointer-events:none;transition:opacity .2s}
-  .lat.abierto~.note-velo{opacity:1;pointer-events:auto}
-  .note-menu{display:grid;place-items:center;position:absolute;z-index:7;top:46px;left:14px;
-    width:38px;height:38px;border:1px solid var(--line);border-radius:8px;background:#fff;
-    color:var(--brand);box-shadow:0 1px 2px rgba(20,25,23,.08);cursor:pointer}
-  .note-menu span{display:block;width:16px;height:2px;border-radius:2px;background:currentColor;
-    box-shadow:0 -5px 0 currentColor,0 5px 0 currentColor}
-  .note-cuerpo{padding:96px 16px 26px}
-  .app2-top h4{font-size:19px}
-  .app2-top p{font-size:11px}
-  .rapidas{grid-template-columns:1fr;gap:7px}
-  .rapidas>div{min-height:0;padding:11px 12px}
-  .rapidas strong{margin-top:0}
-  .rapidas em{top:12px}
-  .vidrio-grid{grid-template-columns:1fr;gap:11px}
-  .tabla2{font-size:10px}
-  .tabla2 th,.tabla2 td{padding:8px 9px}
-  .note-rotulo{font-size:10.5px;padding:6px 11px}
-}
-@media(prefers-reduced-motion:reduce){
-
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  .tecleo{width:11.2ch!important;border-right:0}
-  .capa--inicio{opacity:0}
-  .note-fila{opacity:1!important}
-  .note-grafico i{transform:scaleY(var(--h))!important}
-  .capa--buscar,.app-prod,.flotante,.globo{opacity:1!important;transform:none!important}
-}
-
-/* =====================================================================
-   V2 (2026-11-30): la pagina cuenta TODO EmprendeGO al estilo de una
-   portada de marca: titulos enormes con UNA palabra marcada a mano, una
-   franja de rubros que se mueve, y una historia que se cuenta sola al bajar
-   (la ganancia). Todo lo que se promete aca existe hoy en el producto.
-   ===================================================================== */
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--fuente);color:var(--blanco);background:var(--verde-noche);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
 .oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.cta--naranja{background:var(--accent);color:#fff;box-shadow:0 14px 30px -14px rgba(255,107,0,.75)}
-.cta--naranja:hover{background:#ff7d1f}
-.nav-cta{padding:10px 18px;font-size:13.5px;flex:none}
+.envoltura{width:min(1180px,100% - 32px);margin-inline:auto}
 
-/* Titulos: grandes, gruesos y apretados. La palabra marcada lleva un trazo a mano debajo. */
-.hero .h1-grande,.h1-grande{font-size:clamp(46px,7.2vw,92px);line-height:.96;letter-spacing:-.04em;font-weight:800}
-.h2-grande{font-size:clamp(34px,5vw,62px);line-height:1;letter-spacing:-.04em;font-weight:800}
-.gana{position:relative;display:inline-block;color:var(--accent)}
-.trazo{position:absolute;left:-2%;bottom:-.16em;width:104%;height:.3em;overflow:visible}
-.trazo path{fill:none;stroke:var(--accent);stroke-width:7;stroke-linecap:round;
-  stroke-dasharray:340;stroke-dashoffset:340;animation:dibujar .9s .35s cubic-bezier(.65,0,.35,1) forwards}
-@keyframes dibujar{to{stroke-dashoffset:0}}
-.marcado{color:var(--menta);padding-bottom:.1em;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 20' preserveAspectRatio='none'%3E%3Cpath d='M3 13 C 60 4, 110 19, 160 10 S 250 4, 297 11' fill='none' stroke='%235fd39d' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") left bottom/100% .26em no-repeat}
-.marcado--naranja{color:var(--accent);
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 20' preserveAspectRatio='none'%3E%3Cpath d='M3 13 C 60 4, 110 19, 160 10 S 250 4, 297 11' fill='none' stroke='%23FF6B00' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E")}
-.seccion-cabeza{display:grid;gap:12px;margin-bottom:30px;max-width:820px}
-.seccion-cabeza--fila{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;max-width:none}
+/* ---------- Botones ---------- */
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;
+  font:800 1rem/1 var(--fuente);text-decoration:none;border-radius:999px;padding:16px 26px;
+  transition:transform 160ms var(--ease),background-color 200ms ease}
+.cta:active{transform:scale(.97)}
+.cta--naranja{background:var(--naranja);color:#fff}
+.cta--naranja:hover{background:#ff7a1a}
+.cta--claro{background:#fff;color:var(--verde-osc)}
+.cta--borde{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4)}
+.cta--borde:hover{box-shadow:inset 0 0 0 1.5px #fff}
 
-/* Portada: buscador de verdad y rubros */
-.hero-texto{gap:22px}
-.buscador-hero{display:flex;align-items:center;gap:10px;max-width:560px;padding:7px 7px 7px 18px;
-  border-radius:999px;background:#fff;box-shadow:0 22px 50px -22px rgba(0,0,0,.6)}
-.buscador-hero svg{width:20px;height:20px;color:#6B7472;flex:none}
-.buscador-hero input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#141917;
-  font:600 16px var(--texto);padding:10px 0}
-.buscador-hero input::placeholder{color:#7d8784;font-weight:500}
-.buscador-hero .cta{padding:12px 22px;font-size:15px}
-.rubros-hero{display:flex;flex-wrap:wrap;gap:8px}
-.rubros-hero a{color:#fff;text-decoration:none;font-size:13.5px;font-weight:700;padding:8px 14px;border-radius:999px;
-  background:rgba(255,255,255,.09);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);transition:background .15s,transform .15s}
-.rubros-hero a:hover{background:rgba(255,255,255,.18);transform:translateY(-1px)}
-.prueba-social{color:rgba(255,255,255,.62);font-size:13px;font-weight:600}
-.hero-acc{gap:22px}
+/* ---------- Encabezado ---------- */
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
+.marca{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.1rem;text-decoration:none}
+.logo{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--verde);
+  color:#fff;font-size:.8rem;font-weight:800;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.nav .cta{padding:12px 18px;font-size:.9rem}
 
-/* Franja naranja de rubros: atraviesa la pagina, un poco inclinada, y avanza sola. */
-.franja{width:100vw;margin-left:calc(50% - 50vw);background:var(--accent);transform:rotate(-1.6deg);
-  padding:15px 0;overflow:hidden;margin-top:10px;margin-bottom:70px;box-shadow:0 20px 40px -24px rgba(0,0,0,.7)}
-.franja-pista{display:flex;align-items:center;gap:26px;width:max-content;animation:correr 42s linear infinite}
-.franja span{font-family:var(--display);font-weight:800;font-size:clamp(18px,2.2vw,26px);color:#04281d;letter-spacing:-.02em;white-space:nowrap}
-.franja i{width:14px;height:14px;background:#04281d;flex:none;
-  clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
-@keyframes correr{to{transform:translateX(-50%)}}
+/* ---------- Portada ---------- */
+.portada{position:relative;isolation:isolate;
+  background:radial-gradient(120% 80% at 50% 0%,#0b5a3c 0%,var(--verde-osc) 55%,var(--verde-noche) 100%)}
+.portada::after{content:"";position:absolute;inset:auto 0 0 0;height:120px;z-index:-1;
+  background:linear-gradient(to bottom,transparent,var(--verde-noche))}
+.hero{text-align:center;padding:clamp(40px,9vh,96px) 0 clamp(56px,10vh,110px)}
+.h1{font-weight:800;font-size:clamp(2.5rem,6.4vw,5.4rem);line-height:1.02;letter-spacing:-.035em;
+  margin:0 auto;max-width:15ch;text-wrap:balance}
+.h1 em{font-style:normal;color:var(--naranja);position:relative;white-space:nowrap}
+.trazo{position:absolute;left:0;right:0;bottom:-.12em;width:100%;height:.26em;overflow:visible}
+.trazo path{fill:none;stroke:var(--naranja);stroke-width:5;stroke-linecap:round;
+  stroke-dasharray:420;stroke-dashoffset:420;animation:trazar 1.1s .5s var(--ease) forwards}
+@keyframes trazar{to{stroke-dashoffset:0}}
+.bajada{margin:26px auto 0;max-width:34ch;font-size:clamp(1.05rem,1.6vw,1.25rem);line-height:1.5;color:var(--texto-2)}
 
-/* Todo EmprendeGO: seis cosas, todas existen hoy */
-.todo{padding-block:10px 80px}
-.todo-grilla{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.todo-item{position:relative;display:grid;align-content:start;gap:8px;padding:24px;border-radius:24px;
-  color:#fff;text-decoration:none;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);
-  transition:transform .2s cubic-bezier(.22,1,.36,1),background .2s}
-.todo-item:hover{transform:translateY(-4px);background:rgba(255,255,255,.1)}
-.todo-item i{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;margin-bottom:8px;
-  background:rgba(95,211,157,.16);color:var(--menta)}
-.todo-item i svg{width:22px;height:22px}
-.todo-item b{font-family:var(--display);font-size:20px;letter-spacing:-.02em;line-height:1.15}
-.todo-item p{color:rgba(255,255,255,.7);font-size:14.5px;line-height:1.5}
-.todo-precio{position:absolute;top:22px;right:20px;font-size:11.5px;font-weight:800;padding:5px 10px;border-radius:999px;
-  background:var(--menta);color:#04281d}
-.todo-precio--prueba{background:rgba(255,255,255,.14);color:#fff}
+.buscador{margin:34px auto 0;display:flex;align-items:center;gap:8px;max-width:560px;
+  background:#fff;border-radius:999px;padding:7px 7px 7px 20px;box-shadow:0 24px 60px -24px rgba(0,0,0,.6)}
+.buscador svg{width:20px;height:20px;color:#5b6b64;flex:none}
+.buscador input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:600 1rem var(--fuente);color:#14211b;padding:10px 2px}
+.buscador input::placeholder{color:#5f6d67}
+.buscador .cta{padding:14px 22px}
 
-/* Productos reales */
-.productos{padding-block:80px 90px}
-.prod-pista{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 18px;scrollbar-width:none}
-.prod-pista::-webkit-scrollbar{display:none}
-.prod{flex:0 0 250px;scroll-snap-align:start;display:grid;gap:4px;padding:12px 12px 16px;border-radius:22px;
-  background:#fff;color:#141917;text-decoration:none;box-shadow:0 24px 50px -30px rgba(0,0,0,.8);
-  transition:transform .2s cubic-bezier(.22,1,.36,1)}
-.prod:hover{transform:translateY(-5px)}
-.prod-foto{display:block;aspect-ratio:1;border-radius:14px;overflow:hidden;background:#eef3f0;margin-bottom:8px}
-.prod-foto img{width:100%;height:100%;object-fit:cover;display:block}
-.prod-rubro{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--brand-mid)}
-.prod b{font-size:15.5px;line-height:1.25}
-.prod-prov{font-size:12.5px;color:#6B7472}
-.prod strong{font-family:var(--display);font-size:20px;letter-spacing:-.02em;margin-top:4px}
+/* Los cuatro accesos: cada uno baja al paso de la historia que lo muestra. */
+.accesos{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:26px auto 0;padding:0;list-style:none}
+.accesos button{font:700 .95rem var(--fuente);color:#fff;background:rgba(255,255,255,.08);
+  border:1px solid var(--linea);border-radius:999px;padding:11px 16px;cursor:pointer;
+  display:inline-flex;align-items:center;gap:8px;transition:background-color 200ms ease,transform 160ms var(--ease)}
+.accesos button:hover{background:rgba(255,255,255,.14)}
+.accesos button:active{transform:scale(.97)}
+.accesos svg{width:17px;height:17px;color:var(--menta)}
+.nota{margin:22px 0 0;font-size:.9rem;color:var(--texto-3)}
 
-/* LA HISTORIA DE LA GANANCIA: queda fija mientras se baja y se cuenta sola. */
-.historia{position:relative;height:320vh;margin-bottom:40px}
-.historia-pin{position:sticky;top:0;height:100vh;height:100svh;display:grid;
-  grid-template-columns:minmax(0,1fr) auto minmax(0,.9fr);gap:44px;align-items:center}
-.historia-texto{display:grid;gap:18px}
-.historia-texto p{color:rgba(255,255,255,.76);font-size:16px;max-width:38ch}
-.historia-aviso{font-size:12.5px!important;color:rgba(255,255,255,.5)!important}
-.htel{width:300px;height:600px;border-radius:50px;padding:10px;background:linear-gradient(160deg,#1b2a24,#0a1512);
-  box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.16),var(--sombra)}
-.htel-pantalla{position:relative;height:100%;border-radius:41px;overflow:hidden;background:#F1F7F3;color:#141917;
-  padding:44px 16px 16px;display:flex;flex-direction:column;gap:12px;font-family:var(--app-texto)}
-.htel-pantalla::before{content:"";position:absolute;left:50%;top:12px;transform:translateX(-50%);width:92px;height:24px;border-radius:99px;background:#0a1512}
-.htel-top{display:flex;justify-content:space-between;align-items:baseline}
-.htel-top b{font-family:var(--app2-display);font-size:20px;letter-spacing:-.5px}
-.htel-top span{font-size:11px;color:#6B7472;font-weight:600}
-.htel-prod{display:flex;gap:11px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:9px}
-.htel-prod img{width:58px;height:58px;border-radius:10px;object-fit:cover;flex:none}
-.htel-prod b{display:block;font-size:13px}
-.htel-prod small{display:block;font-size:11px;color:#6B7472}
-.htel-meta{display:grid;gap:2px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px}
-.htel-meta span{font-size:11.5px;color:#6B7472;font-weight:600}
-.htel-meta strong{font-family:var(--display);font-size:34px;letter-spacing:-.04em;line-height:1.05;color:#141917;font-variant-numeric:tabular-nums}
-.htel-meta small{font-size:11px;color:#6B7472}
-.htel-barra{height:12px;border-radius:99px;background:#E4E9E7;overflow:hidden;margin-top:10px}
-.htel-barra i{display:block;height:100%;width:100%;border-radius:99px;background:var(--brand-mid);
-  transform-origin:left;transform:scaleX(0);transition:transform .25s ease-out,background .3s}
-.historia.recuperado .htel-barra i{background:var(--accent)}
-.historia.recuperado .htel-meta strong{color:var(--accent)}
-.htel-sello{display:flex;gap:10px;align-items:center;padding:11px 12px;border-radius:14px;background:var(--accent);color:#fff;
-  font-weight:800;font-size:13.5px;line-height:1.2;opacity:0;transform:translateY(10px) scale(.96);
-  transition:opacity .35s,transform .45s cubic-bezier(.22,1,.36,1)}
-.htel-sello svg{width:22px;height:22px;flex:none}
-.htel-sello small{display:block;font-weight:600;font-size:11.5px;opacity:.9}
-.historia.recuperado .htel-sello{opacity:1;transform:none}
-.htel-datos{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.htel-datos div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 11px}
-.htel-datos b{display:block;font-family:var(--display);font-size:22px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.htel-datos span{font-size:11px;color:#6B7472}
-.htel-ultima{margin-top:auto;font-size:11.5px;font-weight:700;color:var(--brand);background:#E3F2EA;border-radius:10px;padding:9px 11px}
-.historia-lista{border-radius:24px;padding:20px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
-.hl-cabeza{display:flex;justify-content:space-between;gap:10px;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:10px}
-.historia-lista ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}
-.historia-lista li{display:grid;grid-template-columns:76px 1fr auto;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;
-  font-size:14px;color:rgba(255,255,255,.78);opacity:.22;transform:translateX(8px);transition:opacity .3s,transform .4s cubic-bezier(.22,1,.36,1),background .3s}
-.historia-lista li b{color:var(--menta);font-variant-numeric:tabular-nums}
-.historia-lista li.on{opacity:1;transform:none}
-.historia-lista li.actual{background:rgba(255,255,255,.1)}
-.hl-total{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.14)}
-.hl-total span{font-size:14px;color:rgba(255,255,255,.7)}
-.hl-total strong{font-family:var(--display);font-size:30px;letter-spacing:-.03em;color:var(--accent);font-variant-numeric:tabular-nums}
+/* ---------- El telefono (marco comun) ---------- */
+.tel{position:relative;aspect-ratio:390/844;border-radius:clamp(30px,4.2vh,46px);
+  background:#0b0f0d;padding:clamp(7px,1vh,11px);
+  box-shadow:0 0 0 1.5px rgba(255,255,255,.14),0 40px 90px -30px rgba(0,0,0,.85)}
+.tel::before{content:"";position:absolute;z-index:3;top:clamp(14px,1.9vh,20px);left:50%;transform:translateX(-50%);
+  width:30%;height:clamp(18px,2.6vh,26px);border-radius:999px;background:#0b0f0d}
+.pantalla{position:relative;height:100%;border-radius:clamp(23px,3.3vh,36px);overflow:hidden;background:#f4f6f5;
+  container-type:inline-size}
 
-/* Catalogo con link: se arma con el nombre que escribe la persona */
-.catalogo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:56px;align-items:center;padding:56px;margin:70px 0;border-radius:var(--r);
-  background:linear-gradient(150deg,#047857 0%,#006039 55%,#004D2E 100%);box-shadow:var(--sombra)}
-.catalogo-texto{display:grid;gap:14px;justify-items:start}
-.catalogo-texto>p:not(.rotulo){color:rgba(255,255,255,.82);max-width:42ch}
-.catalogo .marcado--naranja{color:#ffb27a}
-.campo{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.7);margin-top:6px}
-.campo-input{width:min(380px,100%);border:0;border-radius:14px;padding:14px 16px;font:700 17px var(--texto);color:#141917;background:#fff}
-.colores{display:flex;gap:10px;margin-bottom:10px}
-.colores button{width:34px;height:34px;border-radius:50%;border:3px solid rgba(255,255,255,.3);background:var(--c);cursor:pointer;transition:transform .15s}
-.colores button[aria-checked="true"]{border-color:#fff;transform:scale(1.12)}
-.cat-pantalla{--cat:#006039;padding-top:40px;gap:10px}
-.cat-cabeza{display:grid;justify-items:center;gap:4px;text-align:center;padding:18px 10px 14px;margin:0 -16px;background:var(--cat);color:#fff;transition:background .3s}
-.cat-logo{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--cat);font-weight:800;font-size:15px;transition:color .3s}
-.cat-cabeza b{font-family:var(--app2-display);font-size:20px;letter-spacing:-.4px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cat-cabeza small{font-size:10.5px;opacity:.85}
-.cat-grilla{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.cat-grilla div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px;display:grid;gap:2px}
-.cat-grilla img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}
-.cat-grilla b{font-size:11px;line-height:1.2}
-.cat-grilla span{font-size:12.5px;font-weight:800;color:var(--cat);transition:color .3s}
-.cat-pedir{margin-top:auto;text-align:center;font-size:13px;font-weight:800;color:#fff;background:var(--cat);border-radius:12px;padding:11px;transition:background .3s}
+/* ---------- La historia: un telefono fijo y la pantalla real que cambia ---------- */
+.historia{position:relative}
+.escena{display:grid;gap:clamp(20px,4vw,72px);align-items:center;padding:56px 0}
+.textos{display:grid}
+.paso{max-width:560px}
+.paso-num{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:.85rem;color:var(--menta);margin:0 0 14px}
+.paso-num i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;
+  background:rgba(95,211,157,.14);font-style:normal;font-size:.8rem}
+.paso h2{margin:0;max-width:13ch;font-weight:800;font-size:clamp(2rem,4.4vw,3.9rem);line-height:1.04;letter-spacing:-.03em;text-wrap:balance}
+.paso h2 em{font-style:normal;color:var(--naranja)}
+.paso p{margin:16px 0 0;font-size:clamp(1rem,1.4vw,1.2rem);line-height:1.5;color:var(--texto-2);max-width:30ch}
+.paso .cta{margin-top:22px}
+.capa{position:absolute;inset:0 0 auto 0;width:100%;height:auto;will-change:transform}
+.capa--ejemplo{position:absolute;z-index:2;left:50%;bottom:14px;transform:translateX(-50%);
+  background:rgba(4,40,29,.88);color:#fff;font-size:11px;font-weight:700;padding:6px 10px;border-radius:999px;white-space:nowrap}
+.toque{position:absolute;z-index:2;left:50%;width:18cqw;height:18cqw;margin:-9cqw 0 0 -9cqw;border-radius:50%;
+  top:calc(396 * 100cqw / 390);pointer-events:none;opacity:0}
+.toque::before,.toque::after{content:"";position:absolute;inset:0;border-radius:50%}
+.toque::before{background:rgba(255,255,255,.55);box-shadow:0 0 0 2px rgba(4,40,29,.35);transform:scale(.45)}
+.toque::after{border:2px solid #fff}
 
-/* No es otra app aburrida: tarjetas de color, cada una con su dibujo */
-.aburrida{padding-block:30px 70px}
-.bento{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.bento-item{display:grid;gap:14px;align-content:start;padding:24px;border-radius:26px;min-height:250px;box-shadow:0 26px 50px -32px rgba(0,0,0,.8)}
-.bento--oscuro{background:#0B1F18;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 26px 50px -32px rgba(0,0,0,.8)}
-.bento--naranja{background:var(--accent);color:#2a1300}
-.bento--menta{background:#D9F5E6;color:#0B2A1E}
-.bento--verde{background:#006039}
-.bento-mini{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;border-radius:16px;
-  background:rgba(255,255,255,.92);color:#141917;font-size:13px;box-shadow:0 12px 26px -18px rgba(0,0,0,.6)}
-.bento-mini b{font-weight:800}
-.bento-mini small{color:#6B7472;font-size:12px}
-.bento-mini strong{margin-left:auto;font-family:var(--display);font-size:20px;color:var(--brand-mid);letter-spacing:-.02em}
-.verif{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--brand-mid);color:#fff;font-size:12px;font-weight:800}
-.antes{font-size:14px;opacity:.72;line-height:1.45}
-.ahora{font-family:var(--display);font-size:clamp(20px,2.2vw,25px);font-weight:800;letter-spacing:-.025em;line-height:1.15}
-.antes span,.ahora span{display:block;font-family:var(--texto);font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;opacity:.7;margin-bottom:4px}
+/* Sin JavaScript: los pasos quedan uno debajo del otro con su captura. */
+html:not(.js) .escena{grid-template-columns:1fr}
+html:not(.js) .tel-historia{display:none}
+html:not(.js) .textos{gap:48px}
 
-/* Demo y pie */
-.demo{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:36px 40px;margin:22px 0;border-radius:var(--r);
-  background:linear-gradient(120deg,#006039,#047857);box-shadow:var(--sombra-sm)}
-.demo h2{font-size:clamp(28px,3.6vw,42px);letter-spacing:-.035em;margin-bottom:8px}
-.demo .marcado--naranja{color:#ffb27a}
-.demo p{color:rgba(255,255,255,.82);max-width:46ch}
-.logo-gigante{margin:0;font-family:var(--app2-display);font-weight:700;font-size:16.5vw;line-height:.74;letter-spacing:-.05em;
-  text-align:center;color:#fff;height:.62em;overflow:hidden;white-space:nowrap;
-  width:100vw;margin-left:calc(50% - 50vw)}
+/* Con JavaScript: la escena queda fija y el scroll cambia de paso. */
+.js .historia{height:calc(var(--n) * 90svh + 100svh)}
+.js .escena{position:sticky;top:0;height:100svh;padding:0}
+.js .paso{grid-area:1/1;opacity:0;transform:translateY(18px);filter:blur(4px);pointer-events:none;
+  transition:opacity 420ms var(--ease),transform 520ms var(--ease),filter 420ms var(--ease)}
+.js .paso.activo{opacity:1;transform:none;filter:none;pointer-events:auto}
+.js .capa{opacity:0;transition:opacity 380ms ease}
+.js .capa.activa{opacity:1}
+.js .historia.con-toque .toque{animation:tocar 1.6s 400ms var(--ease) infinite}
+.js .historia.con-toque .toque::after{animation:onda 1.6s 400ms var(--ease) infinite}
+@keyframes tocar{0%{opacity:0;transform:scale(1.2)}18%{opacity:1;transform:scale(1)}30%{transform:scale(.88)}60%,100%{opacity:0;transform:scale(1)}}
+@keyframes onda{0%,25%{transform:scale(.6);opacity:0}35%{opacity:.9}100%{transform:scale(1.7);opacity:0}}
 
-/* Aparecer al bajar: el estado normal es VISIBLE; solo se esconde si el script arranco. */
-.js-aparece .aparece{opacity:0;transform:translateY(26px);transition:opacity .6s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
-.js-aparece .aparece.visto{opacity:1;transform:none}
+.puntos{display:flex;gap:8px;list-style:none;margin:0;padding:0}
+.puntos button{width:9px;height:9px;padding:0;border:0;border-radius:999px;background:rgba(255,255,255,.28);cursor:pointer;
+  transition:width 300ms var(--ease),background-color 300ms ease}
+.puntos button[aria-current="true"]{width:28px;background:var(--menta)}
+html:not(.js) .puntos{display:none}
 
-@media(max-width:1040px){
-  .historia-pin{grid-template-columns:minmax(0,1fr) auto;gap:30px}
-  .historia-lista{display:none}
-  .todo-grilla{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* Escritorio: texto a la izquierda, telefono a la derecha. */
+@media (min-width:900px){
+  .escena{grid-template-columns:1fr auto;width:min(1060px,100% - 64px)}
+  .tel-historia{height:min(82svh,780px)}
+  .puntos{position:absolute;left:0;bottom:7svh}
 }
-@media(max-width:760px){
-  .hero .h1-grande{font-size:clamp(42px,12.5vw,60px)}
-  .nav-cta{padding:9px 14px;font-size:12.5px}
-  .buscador-hero{padding-left:14px}
-  .buscador-hero .cta{padding:11px 16px}
-  .franja{margin-bottom:50px}
-  .todo-grilla{grid-template-columns:1fr}
-  .seccion-cabeza--fila .flechas{display:none}
-  .prod{flex-basis:200px}
-  .historia{height:260vh}
-  .historia-pin{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:12px;align-content:start;padding-top:18px}
-  .historia-texto{gap:8px}
-  .historia-texto>p:not(.rotulo):not(.historia-aviso){display:none}
-  .historia-texto .h2-grande{font-size:clamp(30px,9vw,40px)}
-  .historia-tel{justify-self:center;align-self:start}
-  .historia-tel .htel{width:min(280px,76vw);height:min(560px,70svh)}
-  .htel-pantalla{gap:9px;padding-top:40px}
-  .htel-meta strong{font-size:28px}
-  .catalogo{grid-template-columns:1fr;padding:28px 22px;gap:30px}
-  .cat-tel{justify-self:center}
-  .cat-tel .htel{width:min(280px,80vw);height:540px}
-  .bento{grid-template-columns:1fr}
-  .bento-item{min-height:0}
-  .demo{flex-direction:column;align-items:flex-start;padding:28px 22px}
+/* Celular: telefono arriba, la frase abajo, todo en una pantalla. */
+@media (max-width:899px){
+  .js .escena{grid-template-rows:1fr auto auto;justify-items:center;text-align:center;gap:14px;padding:16px 0 22px}
+  .tel-historia{height:min(58svh,560px);align-self:end}
+  .js .tel-historia{order:-1}
+  .paso{max-width:none}
+  .paso h2{max-width:none}
+  .paso p{margin:10px auto 0;max-width:34ch;font-size:1rem}
+  .paso-num{margin-bottom:8px}
+  .paso .cta{margin-top:14px;padding:13px 20px;font-size:.92rem}
+  .js .textos{min-height:9.5rem;align-items:start}
+  html:not(.js) .escena{text-align:left}
 }
-@media(prefers-reduced-motion:reduce){
-  .trazo path{stroke-dashoffset:0}
-  .franja-pista{animation:none}
-  .historia{height:auto}
-  .historia-pin{position:static;height:auto;padding-block:30px}
-  .js-aparece .aparece{opacity:1;transform:none}
+
+/* ---------- Tu catalogo con link (configurador) ---------- */
+.catalogo{display:grid;gap:clamp(28px,5vw,80px);align-items:center;padding:clamp(72px,12vh,140px) 0}
+@media (min-width:900px){.catalogo{grid-template-columns:1fr auto}}
+.catalogo h2{margin:0;font-weight:800;font-size:clamp(2rem,4.4vw,3.9rem);line-height:1.04;letter-spacing:-.03em;text-wrap:balance}
+.catalogo h2 em{font-style:normal;color:var(--naranja)}
+.catalogo .bajada-izq{margin:16px 0 0;font-size:clamp(1rem,1.4vw,1.2rem);line-height:1.5;color:var(--texto-2);max-width:34ch}
+.campo{display:block;margin:28px 0 10px;font-size:.85rem;font-weight:700;color:var(--texto-2)}
+.campo-input{width:100%;max-width:420px;font:700 1.1rem var(--fuente);color:#14211b;background:#fff;border:0;border-radius:14px;padding:16px 18px;outline:0}
+.campo-input:focus-visible{box-shadow:0 0 0 3px var(--menta)}
+.colores{display:flex;gap:12px}
+.colores button{width:40px;height:40px;border-radius:50%;border:0;cursor:pointer;background:var(--c);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);transition:transform 160ms var(--ease)}
+.colores button:active{transform:scale(.92)}
+.colores button[aria-checked="true"]{box-shadow:0 0 0 3px var(--verde-noche),0 0 0 5px #fff}
+.catalogo .cta{margin-top:30px}
+.tel-cat{height:min(74svh,640px);justify-self:center}
+.cat{--cat:#006039;height:100%;display:flex;flex-direction:column;background:#f4f6f5;color:#14211b}
+.cat-cabeza{background:var(--cat);color:#fff;text-align:center;padding:16cqw 6cqw 6cqw;transition:background-color 300ms ease}
+.cat-logo{display:grid;place-items:center;margin:0 auto 3cqw;width:16cqw;height:16cqw;border-radius:50%;background:#fff;color:var(--cat);
+  font-weight:800;font-size:5cqw;transition:color 300ms ease}
+.cat-cabeza b{display:block;font-size:6.4cqw;line-height:1.1;overflow-wrap:anywhere}
+.cat-cabeza small{display:block;margin-top:2cqw;font-size:3.4cqw;opacity:.85;overflow-wrap:anywhere}
+.cat-grilla{display:grid;grid-template-columns:1fr 1fr;gap:3cqw;padding:4cqw;flex:1;overflow:hidden}
+.cat-grilla div{background:#fff;border-radius:3.5cqw;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.cat-grilla img{width:100%;aspect-ratio:1;object-fit:cover}
+.cat-grilla b{display:block;font-size:3.4cqw;line-height:1.2;padding:2.4cqw 2.6cqw 0}
+.cat-grilla span{display:block;font-size:3.8cqw;font-weight:800;color:var(--cat);padding:1cqw 2.6cqw 2.6cqw;transition:color 300ms ease}
+.cat-pedir{margin:0 4cqw 5cqw;background:#25d366;color:#fff;text-align:center;font-weight:800;font-size:4cqw;padding:3.6cqw;border-radius:999px}
+
+/* ---------- Cierre ---------- */
+.cierre{text-align:center;padding:clamp(80px,14vh,150px) 0;
+  background:radial-gradient(90% 70% at 50% 100%,#0b5a3c 0%,var(--verde-noche) 70%)}
+.cierre h2{margin:0 auto;font-weight:800;font-size:clamp(2.4rem,6vw,5rem);line-height:1.02;letter-spacing:-.035em;max-width:14ch;text-wrap:balance}
+.cierre h2 em{font-style:normal;color:var(--naranja)}
+.cierre-botones{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:34px}
+.cierre .nota a{color:#fff;font-weight:700}
+
+/* ---------- Pie ---------- */
+footer{border-top:1px solid var(--linea);padding:40px 0 0;overflow:hidden}
+.pie{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:center}
+.pie-links{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.92rem;color:var(--texto-2)}
+.pie-links a{text-decoration:none}
+.pie-links a:hover{color:#fff}
+.pie-social{display:flex;gap:10px}
+.pie-social a{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.08)}
+.pie-social svg{width:19px;height:19px}
+.pie-legal{width:100%;margin:0;font-size:.85rem;color:var(--texto-3)}
+.logo-gigante{margin:28px 0 -0.2em;font-weight:800;font-size:16.5vw;line-height:1;letter-spacing:-.05em;text-align:center;color:#fff;opacity:.95}
+
+:focus-visible{outline:3px solid var(--menta);outline-offset:3px}
+
+@media (prefers-reduced-motion:reduce){
+  .trazo path{animation:none;stroke-dashoffset:0}
+  .js .paso,.js .capa{transition:none;filter:none;transform:none}
+  .js .historia.con-toque .toque{animation:none;opacity:1}
+  .js .historia.con-toque .toque::after{animation:none;opacity:0}
 }
 </style>
 </head>
 <body>
 
-<header class="envoltura">
-  <nav class="nav">
-    <div class="marca"><span class="logo">EG</span><span>EmprendeGO</span></div>
-    <div class="nav-links">
-      <a href="#todo">Qué ofrecemos</a>
-      <a href="#ganancia">Tu ganancia</a>
-      <a href="#negocios">Gestión</a>
-      <a href="#proveedores">Soy mayorista</a>
-    </div>
-    <a class="cta cta--claro nav-cta" href="/" data-ga="que_es_nav_buscar">Buscar proveedores</a>
-  </nav>
-</header>
+<div class="portada">
+  <header class="envoltura">
+    <nav class="nav" aria-label="Principal">
+      <a class="marca" href="/"><span class="logo">EG</span><span>EmprendeGO</span></a>
+      <a class="cta cta--claro" href="/" data-ga="que_es_nav_buscar">Entrar</a>
+    </nav>
+  </header>
 
-<main class="envoltura">
+  <main>
+    <section class="hero envoltura">
+      <h1 class="h1">Todo lo que necesita un emprendedor, <em>en un solo lugar.<svg class="trazo" viewBox="0 0 300 26" preserveAspectRatio="none" aria-hidden="true"><path d="M4 17 C 60 6, 110 24, 160 13 S 250 6, 296 15"/></svg></em></h1>
+      <p class="bajada">Mayoristas verificados, cotizaciones, tu catálogo con link y un sistema para llevar el negocio.</p>
 
-  <section class="hero">
-    <div class="hero-texto">
-      <p class="pastilla"><span class="punto"></span>Cada proveedor, aprobado uno por uno</p>
-      <h1 class="h1-grande">Comprá por mayor.<br>Vendé. <span class="gana">Ganá.<svg class="trazo" viewBox="0 0 300 26" preserveAspectRatio="none" aria-hidden="true"><path d="M4 17 C 60 6, 110 24, 160 13 S 250 6, 296 15"/></svg></span></h1>
-      <p class="bajada">Encontrá proveedores verificados de toda Argentina, vendé con tu
-        propio catálogo y sabé cuánto ganás en cada venta. Todo en EmprendeGO.</p>
       <!-- ⚠️ EL BUSCADOR BUSCA DE VERDAD: manda a /?buscar=, que la app lee y
-           escribe en su buscador. Un buscador decorativo en una portada es una
-           promesa rota en el primer toque. -->
-      <form class="buscador-hero" id="buscador-hero" role="search" action="/" method="get">
+           escribe en su buscador (js/app.js, aplicarDeepLinkBuscar). -->
+      <form class="buscador" id="buscador-hero" role="search" action="/" method="get">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="m20.5 20.5-4.2-4.2"/></svg>
         <label class="oculto" for="buscar-q">¿Qué querés vender?</label>
-        <input id="buscar-q" name="buscar" type="search" autocomplete="off" placeholder="¿Qué querés vender? Perfumes, ropa, calzado…">
+        <input id="buscar-q" name="buscar" type="search" autocomplete="off" placeholder="¿Qué querés vender?">
         <button type="submit" class="cta cta--naranja">Buscar</button>
       </form>
-      <div class="rubros-hero" aria-label="Rubros más buscados">
-        <a href="/?buscar=perfumes" data-ga="que_es_rubro">Perfumes</a>
-        <a href="/?buscar=zapatillas" data-ga="que_es_rubro">Zapatillas</a>
-        <a href="/?buscar=ropa" data-ga="que_es_rubro">Ropa</a>
-        <a href="/?buscar=mates" data-ga="que_es_rubro">Mates</a>
-        <a href="/?buscar=bazar" data-ga="que_es_rubro">Bazar</a>
-        <a href="/?buscar=accesorios" data-ga="que_es_rubro">Accesorios</a>
+
+      <ul class="accesos" aria-label="Lo que ofrecemos">
+        <li><button type="button" data-ir="0" data-ga="que_es_acceso_proveedores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5 12 4l9 5.5V20H3z"/><path d="M9 20v-6h6v6"/></svg>Proveedores</button></li>
+        <li><button type="button" data-ir="3" data-ga="que_es_acceso_cotizar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/></svg>Cotizaciones</button></li>
+        <li><button type="button" data-ir="catalogo" data-ga="que_es_acceso_catalogo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Tu catálogo</button></li>
+        <li><button type="button" data-ir="4" data-ga="que_es_acceso_negocio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Tu negocio</button></li>
+      </ul>
+      <p class="nota">Gratis · Más de 170 mayoristas de todo el país</p>
+    </section>
+  </main>
+</div>
+
+<!-- LA HISTORIA. Cada paso es una frase y una captura real de la app.
+     data-desde / data-hasta: cuanto baja la pantalla adentro del telefono
+     mientras dura el paso, en px de la captura (que mide 390 de ancho). -->
+<section class="historia" id="historia" style="--n:5" aria-label="Cómo funciona EmprendeGO">
+  <div class="escena envoltura">
+    <div class="textos">
+      <div class="paso activo" data-i="0">
+        <p class="paso-num"><i>1</i>Proveedores</p>
+        <h2>Buscá lo que <em>querés vender.</em></h2>
+        <p>Productos reales de mayoristas aprobados uno por uno.</p>
       </div>
-      <p class="prueba-social">Gratis · Sin tarjeta · Más de 170 mayoristas de todo el país</p>
-      <!-- ⚠️ LOS BOTONES DICEN LO QUE LA PERSONA QUIERE HACER, NO COMO SE LLAMA EL
-           PRODUCTO. "Ver EmprendeGO" y "Ver EmprendeGO Negocios" obligaban a saber
-           de antemano cual es cual: el que recien llega no lo sabe, y ahi es donde
-           se va. "Ver como funciona" baja a secundario porque es para el que duda,
-           no para el que ya sabe a que vino. -->
-      <div class="hero-acc">
-        <a class="enlace-secundario" href="https://negocios.emprendego.com.ar" target="_blank" rel="noopener" data-ga="que_es_hero_gestion">Gestionar mi negocio<span aria-hidden="true">›</span></a>
-        <a class="enlace-secundario" href="#todo">Ver todo lo que ofrecemos<span aria-hidden="true">›</span></a>
+      <div class="paso" data-i="1">
+        <p class="paso-num"><i>2</i>Proveedores</p>
+        <h2>Mirá su catálogo <em>completo.</em></h2>
+        <p>Precios, mínimo de compra y si envía a todo el país.</p>
+      </div>
+      <div class="paso" data-i="2" data-toque>
+        <p class="paso-num"><i>3</i>Proveedores</p>
+        <h2>Hablale directo <em>por WhatsApp.</em></h2>
+        <p>Sin intermediarios: arreglás con el mayorista.</p>
+        <a class="cta cta--naranja" href="/" data-ga="que_es_paso_buscar">Buscar proveedores</a>
+      </div>
+      <div class="paso" data-i="3">
+        <p class="paso-num"><i>4</i>Cotizaciones</p>
+        <h2>¿No lo encontrás? <em>Pedí que te coticen.</em></h2>
+        <p>Publicás una vez y los mayoristas te mandan su precio.</p>
+        <a class="cta cta--naranja" href="/?ir=cotizaciones" data-ga="que_es_paso_cotizar">Pedir cotización</a>
+      </div>
+      <div class="paso" data-i="4">
+        <p class="paso-num"><i>5</i>Tu negocio</p>
+        <h2>Y llevá tu negocio <em>en el celu.</em></h2>
+        <p>Ventas, stock, caja, Mercado Libre y Tienda Nube, todo junto.</p>
+        <a class="cta cta--naranja" href="https://negocios.emprendego.com.ar/ejemplo" target="_blank" rel="noopener" data-ga="que_es_paso_demo">Ver un negocio de ejemplo</a>
       </div>
     </div>
 
-    <div class="tel-zona" aria-hidden="true">
-      <div class="tel">
-        <div class="tel-pantalla">
+    <div class="tel tel-historia" aria-hidden="true">
+      <div class="pantalla">
+        <img class="capa activa" data-i="0" data-desde="0" data-hasta="480" src="img/que-es/buscar.jpg" width="780" height="2700" alt="">
+        <img class="capa" data-i="1" data-desde="380" data-hasta="0" src="img/que-es/proveedor.jpg" width="780" height="2500" alt="">
+        <img class="capa" data-i="2" data-desde="0" data-hasta="0" src="img/que-es/proveedor.jpg" width="780" height="2500" alt="">
+        <img class="capa" data-i="3" data-desde="0" data-hasta="0" src="img/que-es/cotizar.jpg" width="780" height="1688" alt="" loading="lazy">
+        <img class="capa" data-i="4" data-desde="0" data-hasta="1150" src="img/que-es/negocio.jpg" width="780" height="4308" alt="" loading="lazy">
+        <span class="toque"></span>
+      </div>
+    </div>
 
-          <!-- Pantalla real: INICIO -->
-          <div class="capa capa--inicio">
-            <div class="app-top"><span class="ham"><i></i><i></i><i></i></span><b>EmprendeGo</b>
-              <span class="der"><span class="app-ingresar">Ingresar</span></span></div>
-            <div class="app-hero">
-              <div class="app-prueba"><span class="app-caras"><i></i><i></i><i></i></span>
-                <span>Proveedores verificados en toda Argentina</span></div>
-              <p class="app-titulo">Encontrá el<br><em>proveedor</em><br>que tu negocio<br>necesita.</p>
-              <div class="app-cta"><i></i><span><b>Pedí que te coticen</b>
-                <small>Varios mayoristas te pasan precio, mínimo y envío.</small></span>
-                <span class="chev">›</span></div>
-              <span class="app-publicar">Publicar mi negocio · gratis</span>
-              <!-- ⚠️ ACA HABIA UN TESTIMONIO INVENTADO ("Sofia R., Indumentaria") y estuvo
-                   publicado. Una resena falsa en una pagina comercial no es un
-                   recurso de diseno: es una mentira con la firma de una persona que
-                   no existe. Se saca y no vuelve hasta que haya una real, con nombre
-                   y permiso del comercio. -->
-            </div>
-          </div>
+    <ol class="puntos" aria-label="Pasos">
+      <li><button type="button" data-ir="0" aria-label="Paso 1" aria-current="true"></button></li>
+      <li><button type="button" data-ir="1" aria-label="Paso 2"></button></li>
+      <li><button type="button" data-ir="2" aria-label="Paso 3"></button></li>
+      <li><button type="button" data-ir="3" aria-label="Paso 4"></button></li>
+      <li><button type="button" data-ir="4" aria-label="Paso 5"></button></li>
+    </ol>
+  </div>
+</section>
 
-          <!-- Pantalla real: BUSCAR -->
-          <div class="capa capa--buscar">
-            <div class="app-top"><span class="ham"><i></i><i></i><i></i></span><b>Buscar</b></div>
-            <div class="app-buscar">
-              <h3>Encontrá qué vender</h3>
-              <p>Buscá productos para empezar y proveedores reales.</p>
-              <div class="app-caja"><i class="lupa"></i><span class="tecleo">buzos oversize</span></div>
-              <div class="app-chips">
-                <span class="app-chip on">Todas</span><span class="app-chip">Indumentaria</span>
-                <span class="app-chip">Blanquería</span><span class="app-chip">Calzado</span>
-              </div>
-              <div class="app-grilla">
-                <div class="app-prod"><div class="foto"></div><div><b>Buzo oversize frisa</b><small>Textil Avellaneda · CABA</small><span>Verificado</span></div></div>
-                <div class="app-prod"><div class="foto b"></div><div><b>Campera puffer</b><small>Distribuidora Norte · BA</small><span>Verificado</span></div></div>
-                <div class="app-prod"><div class="foto c"></div><div><b>Jogger algodón</b><small>Mayorista Once · CABA</small><span>Verificado</span></div></div>
-                <div class="app-prod"><div class="foto d"></div><div><b>Remera algodón peinado</b><small>Textil Sur · CABA</small><span>Verificado</span></div></div>
-              </div>
-            </div>
-          </div>
-
+<!-- TU CATALOGO CON LINK. Lo unico interactivo de la pagina, y fue lo que mas
+     gusto: la persona escribe su nombre y lo ve armado. Las fotos son productos
+     reales de Aroma de Palmera; los precios son un ejemplo de reventa. -->
+<section class="catalogo envoltura" id="catalogo">
+  <div>
+    <h2>Armá tu catálogo <em>con link.</em></h2>
+    <p class="bajada-izq">Escribí el nombre de tu emprendimiento y mirá cómo lo ven tus clientes.</p>
+    <label class="campo" for="cat-nombre">El nombre de tu emprendimiento</label>
+    <input class="campo-input" id="cat-nombre" type="text" maxlength="26" value="Sofi Perfumes" autocomplete="off">
+    <p class="campo">Color</p>
+    <div class="colores" role="radiogroup" aria-label="Color del catálogo">
+      <button type="button" role="radio" aria-checked="true" data-color="#006039" style="--c:#006039" aria-label="Verde"></button>
+      <button type="button" role="radio" aria-checked="false" data-color="#1F2A26" style="--c:#1F2A26" aria-label="Grafito"></button>
+      <button type="button" role="radio" aria-checked="false" data-color="#B4472C" style="--c:#B4472C" aria-label="Terracota"></button>
+      <button type="button" role="radio" aria-checked="false" data-color="#0E5A6B" style="--c:#0E5A6B" aria-label="Petróleo"></button>
+      <button type="button" role="radio" aria-checked="false" data-color="#7A1F3D" style="--c:#7A1F3D" aria-label="Bordó"></button>
+    </div>
+    <a class="cta cta--naranja" href="https://negocios.emprendego.com.ar/?plan=catalogo" target="_blank" rel="noopener" data-ga="que_es_catalogo">Crear mi catálogo · 7 días gratis</a>
+  </div>
+  <div class="tel tel-cat" aria-hidden="true">
+    <div class="pantalla">
+      <div class="cat" id="cat-pantalla">
+        <div class="cat-cabeza"><span class="cat-logo" id="cat-ini">SP</span><b id="cat-titulo">Sofi Perfumes</b><small id="cat-link">emprendego.com.ar/sofi-perfumes</small></div>
+        <div class="cat-grilla">
+          <div><img src="https://seubtijmyoahnyspvidq.supabase.co/storage/v1/object/public/productos/870bd264-c99a-42aa-908f-339c1476241f/jr7wyc5e4f_1785700837392.jpg" alt="" loading="lazy"><b>Qaed al Fursan 100 ml</b><span>$ 42.000</span></div>
+          <div><img src="https://seubtijmyoahnyspvidq.supabase.co/storage/v1/object/public/productos/870bd264-c99a-42aa-908f-339c1476241f/sd058gjd1n_1791113972574.jpg" alt="" loading="lazy"><b>Testers 60 ml</b><span>$ 26.000</span></div>
+          <div><img src="https://seubtijmyoahnyspvidq.supabase.co/storage/v1/object/public/productos/870bd264-c99a-42aa-908f-339c1476241f/r5tnij7dsa8_1791113280525.jpg" alt="" loading="lazy"><b>Perfume + crema</b><span>$ 8.900</span></div>
+          <div><img src="https://seubtijmyoahnyspvidq.supabase.co/storage/v1/object/public/productos/870bd264-c99a-42aa-908f-339c1476241f/hwlzqq4dnvu_1789310479532.jpg" alt="" loading="lazy"><b>Billetera premium</b><span>$ 24.000</span></div>
         </div>
+        <div class="cat-pedir">Pedir por WhatsApp</div>
       </div>
-
-      <div class="flotante">
-        <div class="foto"></div>
-        <div><b>Textil Avellaneda</b><small>Indumentaria · Desde 12 unidades</small>
-          <span>Proveedor verificado</span></div>
-      </div>
-      <div class="globo"><i></i>Le escribiste por WhatsApp</div>
-    </div>
-  </section>
-
-  <!-- FRANJA DE RUBROS: sale del ancho de la pagina y se mueve sola. Son los
-       rubros con mas busquedas reales del ultimo mes. -->
-  <div class="franja" aria-hidden="true">
-    <div class="franja-pista">
-      <span>Perfumes</span><i></i><span>Zapatillas</span><i></i><span>Ropa</span><i></i><span>Mates</span><i></i><span>Auriculares</span><i></i><span>Gorras</span><i></i><span>Bazar</span><i></i><span>Blanquería</span><i></i><span>Herramientas</span><i></i><span>Accesorios</span><i></i>
-      <span>Perfumes</span><i></i><span>Zapatillas</span><i></i><span>Ropa</span><i></i><span>Mates</span><i></i><span>Auriculares</span><i></i><span>Gorras</span><i></i><span>Bazar</span><i></i><span>Blanquería</span><i></i><span>Herramientas</span><i></i><span>Accesorios</span><i></i>
     </div>
   </div>
+</section>
 
-  <!-- TODO EMPRENDEGO EN UNA PANTALLA. Seis cosas, todas existen hoy. Si alguna
-       deja de existir, se saca de aca: esta pagina no promete nada que no ande. -->
-  <section class="todo" id="todo">
-    <div class="seccion-cabeza">
-      <p class="rotulo">Todo EmprendeGO</p>
-      <h2 class="h2-grande">Todo lo que necesitás para vender, <span class="marcado">en un solo lugar.</span></h2>
+<section class="cierre">
+  <div class="envoltura">
+    <h2>Empezá hoy. <em>Es gratis.</em></h2>
+    <div class="cierre-botones">
+      <a class="cta cta--naranja" href="/" data-ga="que_es_cierre_buscar">Buscar proveedores</a>
+      <a class="cta cta--borde" href="https://negocios.emprendego.com.ar" target="_blank" rel="noopener" data-ga="que_es_cierre_gestion">Llevar mi negocio · 7 días gratis</a>
     </div>
-    <div class="todo-grilla">
-      <a class="todo-item" href="/" data-ga="que_es_todo_buscar"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7.5"/><path d="m20.5 20.5-4.2-4.2"/></svg></i><span class="todo-precio">Gratis</span><b>Encontrá proveedores</b><p>Mayoristas de toda Argentina, aprobados uno por uno, con fotos y precios por mayor.</p></a>
-      <a class="todo-item" href="/?ir=cotizaciones" data-ga="que_es_todo_cotizar"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></i><span class="todo-precio">Gratis</span><b>Pedí que te coticen</b><p>Contás qué buscás y varios mayoristas te pasan precio, mínimo y envío.</p></a>
-      <a class="todo-item" href="/?ir=mercado" data-ga="que_es_todo_mercado"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></i><span class="todo-precio">Gratis</span><b>Mirá qué se vende</b><p>Lo que más se busca y se vende en el país, para elegir con datos qué traer.</p></a>
-      <a class="todo-item" href="#negocios"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="5" rx="1"/><rect x="12" y="8" width="3" height="9" rx="1"/><rect x="17" y="5" width="3" height="12" rx="1"/></svg></i><span class="todo-precio todo-precio--prueba">7 días gratis</span><b>Llevá tu negocio</b><p>Stock, ventas, compras, caja y cuánto ganás en cada producto.</p></a>
-      <a class="todo-item" href="#catalogo"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 17.5h7M17.5 14v7"/></svg></i><span class="todo-precio todo-precio--prueba">7 días gratis</span><b>Tu catálogo con link</b><p>Tus productos con tus precios, en un link para mandarle a tus clientes.</p></a>
-      <a class="todo-item" href="#negocios"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h10"/><circle cx="19" cy="17" r="2"/></svg></i><span class="todo-precio todo-precio--prueba">7 días gratis</span><b>Mercado Libre y Tienda Nube</b><p>Vendés en los dos y el stock se descuenta solo. Un solo número para todo.</p></a>
-    </div>
-  </section>
+    <p class="nota">¿Sos mayorista? <a href="/?ir=cargar" data-ga="que_es_proveedor">Sumate gratis</a></p>
+  </div>
+</section>
 
-  <section class="como" id="como">
-    <div class="como-cabeza">
-      <h2>De la búsqueda a la venta, en <span class="tag">#tresPasos</span></h2>
-      <div class="flechas">
-        <div class="puntos" id="puntos"></div>
-        <button class="flecha" id="antes" aria-label="Paso anterior">‹</button>
-        <button class="flecha" id="despues" aria-label="Paso siguiente">›</button>
-      </div>
-    </div>
-
-    <div class="escenas">
-      <div class="escena-texto">
-        <p class="paso-n" id="paso-n">Paso 1 de 3</p>
-        <h3 id="paso-titulo">Encontrá a quién comprarle</h3>
-        <p id="paso-texto">Mayoristas argentinos verificados uno por uno, con su catálogo y su mínimo de compra. Buscás por producto o por rubro.</p>
-      </div>
-
-      <div class="carta" id="carta">
-        <div class="carta-cara">
-
-          <div class="pantalla" data-escena="0">
-            <div class="pantalla-barra"><i></i><i></i><i></i><span>emprendego.com.ar</span></div>
-            <div class="pantalla-cuerpo">
-              <div class="buscador">Buscar producto, proveedor o rubro…</div>
-              <div class="chips">
-                <span class="chip on">Todas</span><span class="chip">Indumentaria</span>
-                <span class="chip">Blanquería</span><span class="chip">Calzado</span>
-              </div>
-              <div class="grilla">
-                <div class="tarjeta"><div class="foto"></div><div><b>Buzo oversize</b><small>Desde 12 unidades</small><span class="verificado">Verificado</span></div></div>
-                <div class="tarjeta"><div class="foto b"></div><div><b>Campera puffer</b><small>Desde 6 unidades</small><span class="verificado">Verificado</span></div></div>
-                <div class="tarjeta"><div class="foto c"></div><div><b>Jogger algodón</b><small>Desde 12 unidades</small><span class="verificado">Verificado</span></div></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="pantalla" data-escena="1" hidden>
-            <div class="pantalla-barra"><i></i><i></i><i></i><span>WhatsApp · Textil Avellaneda</span></div>
-            <div class="pantalla-cuerpo">
-              <div class="chat">
-                <div class="burbuja mia">Hola, los vi en EmprendeGO. ¿Me pasan lista de buzos oversize?<small>11:04</small></div>
-                <div class="burbuja suya">¡Hola! Sí, mínimo 12 unidades surtidas. Te paso el catálogo.<small>11:06</small></div>
-                <div class="burbuja mia">Perfecto, arranco con 24.<small>11:09</small></div>
-                <div class="burbuja suya">Listo, te preparo el pedido.<small>11:10</small></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="pantalla" data-escena="2" hidden>
-            <div class="pantalla-barra"><i></i><i></i><i></i><span>EmprendeGO Negocios</span></div>
-            <div class="pantalla-cuerpo">
-              <div class="kpis">
-                <div class="kpi"><span>Vendido este mes</span><strong>$ 1.245.600</strong><em>+12%</em></div>
-                <div class="kpi"><span>En stock</span><strong>320</strong><em>18 por reponer</em></div>
-                <div class="kpi"><span>En caja</span><strong>$ 352.400</strong><em>al día</em></div>
-              </div>
-              <div class="lineas">
-                <div class="linea"><span>Buzo oversize</span><span class="barra"><i style="width:82%"></i></span><b>42% margen</b></div>
-                <div class="linea"><span>Campera puffer</span><span class="barra"><i style="width:61%"></i></span><b>31% margen</b></div>
-                <div class="linea"><span>Jogger algodón</span><span class="barra"><i style="width:38%"></i></span><b>19% margen</b></div>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="productos" id="productos">
-    <div class="seccion-cabeza seccion-cabeza--fila">
-      <div>
-        <p class="rotulo">Productos reales, hoy en EmprendeGO</p>
-        <h2 class="h2-grande">Y no es un solo <span class="marcado">proveedor.</span></h2>
-      </div>
-      <div class="flechas"><button class="flecha" id="prod-antes" aria-label="Productos anteriores">‹</button><button class="flecha" id="prod-despues" aria-label="Más productos">›</button></div>
-    </div>
-    <div class="prod-pista" id="prod-pista">
-        <a class="prod" href="/?p=a56099b2-40a2-4cab-a83b-0783cd742926" data-ga="que_es_producto">
-          <span class="prod-foto"><img src="https://seubtijmyoahnyspvidq.supabase.co/storage/v1/object/public/productos/870bd264-c99a-42aa-908f-339c1476241f/jr7wyc5e4f_1785700837392.jpg" alt="Perfume árabe Qaed al Fursan 100 ml" loading="lazy" width="320" height="320"></span>
-          <span class="prod-rubro">Perfumería</span>
-          <b>Perfume árabe Qaed al Fursan 100 ml</b>
-          <span class="prod-prov">Aroma de Palmera · Buenos Aires</span>
-          <strong>$ 28.700</strong>
-        </a>
-        <a class="prod" href="/?p=2eacb22a-2fcd-47bf-a925-eee9bb33bfb1" data-ga="que_es_producto">
-          <span class="prod-foto"><img src="https://seubtijmyoahnyspvidq.supabase.co/storage/v1/object/public/productos/2e7b1c76-622f-4b6f-a8ed-a937c8ee3c63/faro396tsij_1790111049064.jpg" alt="Botas de gamuza" loading="lazy" width="320" height="320"></span>
-          <span class="prod-rubro">Calzado</span>
-          <b>Botas de gamuza</b>
-          <span class="prod-prov">Las Antonias · Río Negro</span>
-          <strong>$ 80.000</strong>
-        </a>
-        <a class="prod" href="/?p=b4ebe692-6fe9-46f5-aac5-0c3f601d3be9" data-ga="que_es_producto">
-          <span class="prod-foto"><img src="https://seubtijmyoahnyspvidq.supabase.co/storage/v1/object/public/productos/a215b6a8-d7ae-474f-96fa-3ba252da6853/6p6pati6h3m_1795056535505.jpg" alt="Bermuda oversize" loading="lazy" width="320" height="320"></span>
-          <span class="prod-rubro">Indumentaria</span>
-          <b>Bermuda oversize</b>
-          <span class="prod-prov">Urban Sport Streetwear · CABA</span>
-          <strong>$ 13.000</strong>
-        </a>
-        <a class="prod" href="/?p=eab2fe1b-2a3b-4e16-9971-cc7bd29055b0" data-ga="que_es_producto">
-          <span class="prod-foto"><img src="https://seubtijmyoahnyspvidq.supabase.co/storage/v1/object/public/productos/d62c8c37-0236-401d-951f-7c2d316b1960/8kti6ae9q0h_1791837904609.jpg" alt="Cortina blackout 2 paños" loading="lazy" width="320" height="320"></span>
-          <span class="prod-rubro">Blanquería</span>
-          <b>Cortina blackout 2 paños</b>
-          <span class="prod-prov">Love & Home Flores · CABA</span>
-          <strong>$ 17.000</strong>
-        </a>
-        <a class="prod" href="/?p=51f11f02-9762-4d34-bfca-bea2b0c674ff" data-ga="que_es_producto">
-          <span class="prod-foto"><img src="https://seubtijmyoahnyspvidq.supabase.co/storage/v1/object/public/productos/819ad51e-749e-4e77-9a0e-6d3f7b4568d2/b09u7fy5yak_1794318383435.jpg" alt="Cover de verano bifaz" loading="lazy" width="320" height="320"></span>
-          <span class="prod-rubro">Hogar y Deco</span>
-          <b>Cover de verano bifaz</b>
-          <span class="prod-prov">Bonita Pampa · Buenos Aires</span>
-          <strong>$ 14.900</strong>
-        </a>
-        <a class="prod" href="/?p=ef33a901-d4be-487e-a00a-d4a507b12155" data-ga="que_es_producto">
-          <span class="prod-foto"><img src="https://seubtijmyoahnyspvidq.supabase.co/storage/v1/object/public/productos/2e7b1c76-622f-4b6f-a8ed-a937c8ee3c63/u9n4duyl4em_1790110950191.jpg" alt="Borcegos" loading="lazy" width="320" height="320"></span>
-          <span class="prod-rubro">Calzado</span>
-          <b>Borcegos</b>
-          <span class="prod-prov">Las Antonias · Río Negro</span>
-          <strong>$ 60.000</strong>
-        </a>
-        <a class="prod" href="/?p=bee40369-e1db-428c-abf9-3b874c5e0524" data-ga="que_es_producto">
-          <span class="prod-foto"><img src="https://seubtijmyoahnyspvidq.supabase.co/storage/v1/object/public/productos/870bd264-c99a-42aa-908f-339c1476241f/hwlzqq4dnvu_1789310479532.jpg" alt="Billeteras premium" loading="lazy" width="320" height="320"></span>
-          <span class="prod-rubro">Marroquinería</span>
-          <b>Billeteras premium</b>
-          <span class="prod-prov">Aroma de Palmera · Buenos Aires</span>
-          <strong>$ 15.999</strong>
-        </a>
-        <a class="prod" href="/?p=91a9fca5-503c-4622-82bb-3ba8fdf30395" data-ga="que_es_producto">
-          <span class="prod-foto"><img src="https://seubtijmyoahnyspvidq.supabase.co/storage/v1/object/public/productos/c8aae033-f498-4f52-b3ac-0d29b5cefacb/6yiyj0sk2f9_1794073510206.jpg" alt="Perfumes árabes originales" loading="lazy" width="320" height="320"></span>
-          <span class="prod-rubro">Perfumería</span>
-          <b>Perfumes árabes originales</b>
-          <span class="prod-prov">Dc Oportunidades Mayoristas · Buenos Aires</span>
-          <strong>$ 40.000</strong>
-        </a>
-        <a class="prod" href="/?p=062cb746-26d6-4ffa-af29-731fb0fa400c" data-ga="que_es_producto">
-          <span class="prod-foto"><img src="https://seubtijmyoahnyspvidq.supabase.co/storage/v1/object/public/productos/819ad51e-749e-4e77-9a0e-6d3f7b4568d2/pyt8a7qmlj_1794317608964.jpg" alt="Toallón de secado rápido gigante" loading="lazy" width="320" height="320"></span>
-          <span class="prod-rubro">Hogar y Deco</span>
-          <b>Toallón de secado rápido gigante</b>
-          <span class="prod-prov">Bonita Pampa · Buenos Aires</span>
-          <strong>$ 7.900</strong>
-        </a>
-    </div>
-  </section>
-
-  <!-- LA HISTORIA DE LA GANANCIA. Es la seccion que vende: se cuenta sola
-       mientras la persona baja. El producto y su precio son reales (Aroma de
-       Palmera, 2026-11-30); las ventas son un ejemplo y lo dice. Las cuentas
-       cierran: 10 x $28.700 = $287.000 invertidos; vendiendo a $42.000, a las 7
-       unidades ($294.000) recuperaste la plata; las 10 dejan $133.000. -->
-  <section class="historia" id="ganancia">
-    <div class="historia-pin">
-      <div class="historia-texto">
-        <p class="rotulo">No es otra planilla</p>
-        <h2 class="h2-grande">Cada venta te suma <span class="marcado marcado--naranja">ganancia.</span></h2>
-        <p>Cargás lo que compraste y cada venta. EmprendeGO te muestra cuándo recuperaste
-          la plata y cuánto te queda de verdad. Nada de calculadora.</p>
-        <p class="historia-aviso">Ejemplo con un producto real de Aroma de Palmera.</p>
-      </div>
-
-      <div class="historia-tel" aria-hidden="true">
-        <div class="htel">
-          <div class="htel-pantalla">
-            <div class="htel-top"><b>Mi negocio</b><span>Sofi Perfumes</span></div>
-            <div class="htel-prod">
-              <img src="https://seubtijmyoahnyspvidq.supabase.co/storage/v1/object/public/productos/870bd264-c99a-42aa-908f-339c1476241f/jr7wyc5e4f_1785700837392.jpg" alt="" width="120" height="120">
-              <div><b>Qaed al Fursan 100 ml</b><small>Compraste 10 a $ 28.700</small><small>Lo vendés a $ 42.000</small></div>
-            </div>
-            <div class="htel-meta">
-              <span id="h-etiqueta">Recuperaste</span>
-              <strong id="h-monto">$ 0</strong>
-              <small id="h-de">de $ 287.000 que invertiste</small>
-              <div class="htel-barra"><i id="h-barra"></i></div>
-            </div>
-            <div class="htel-sello" id="h-sello"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5.5 5.5L20 6.5"/></svg><span>¡Ya recuperaste lo que invertiste!<small>Desde acá, todo es ganancia.</small></span></div>
-            <div class="htel-datos">
-              <div><b id="h-vendidos">0</b><span>vendidos</span></div>
-              <div><b id="h-quedan">10</b><span>te quedan</span></div>
-            </div>
-            <div class="htel-ultima" id="h-ultima">Todavía no vendiste ninguno</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="historia-lista">
-        <div class="hl-cabeza"><span>Tus ventas de la semana</span><span>10 a $ 28.700</span></div>
-        <ol id="h-lista">
-          <li data-n="1"><span>Lunes</span><span>Vendiste 1</span><b>+ $ 42.000</b></li>
-          <li data-n="2"><span>Martes</span><span>Vendiste 2</span><b>+ $ 84.000</b></li>
-          <li data-n="1"><span>Jueves</span><span>Vendiste 1</span><b>+ $ 42.000</b></li>
-          <li data-n="2"><span>Viernes</span><span>Vendiste 2</span><b>+ $ 84.000</b></li>
-          <li data-n="1"><span>Sábado</span><span>Vendiste 1</span><b>+ $ 42.000</b></li>
-          <li data-n="3"><span>Domingo</span><span>Vendiste 3</span><b>+ $ 126.000</b></li>
-        </ol>
-        <div class="hl-total"><span>Ganancia de la semana</span><strong id="h-total">$ 0</strong></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="negocios" id="negocios">
-    <div class="negocios-cabeza">
-      <p class="rotulo">EmprendeGO Negocios</p>
-      <h2>Ya tenés el proveedor. Ahora llevá el negocio.</h2>
-      <p>La parte que nadie te enseña: cuánto te queda de verdad en cada producto.</p>
-    </div>
-    <div class="note-zona">
-      <p class="note-rotulo"><i></i>Ilustración · pantallas del sistema, datos de ejemplo</p>
-      <div class="note">
-        <div class="note-tapa">
-          <span class="note-cam"></span>
-          <div class="note-pantalla">
-
-            <nav class="lat" aria-label="Secciones de EmprendeGO Negocios">
-              <div class="lat-marca"><i>EG</i><span><b>EMPRENDEGO</b><small>Negocios</small></span></div>
-              <div class="lat-nav">
-                <button type="button" class="lat-item" data-vista="panel" aria-current="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>Dashboard</button>
-                <button type="button" class="lat-item quieta" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg>Proveedores</button>
-                <button type="button" class="lat-item" data-vista="ventas" aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 12 22l-9-9V3h10z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg>Ventas</button>
-                <button type="button" class="lat-item" data-vista="caja" aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M16 12h2"/><path d="M2 10h20"/></svg>Caja</button>
-                <button type="button" class="lat-item" data-vista="compras" aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h8a2 2 0 0 0 2-1.6L22 7H6"/></svg>Compras</button>
-                <button type="button" class="lat-item" data-vista="stock" aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>Productos y stock</button>
-                <button type="button" class="lat-item quieta" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>Clientes</button>
-              </div>
-              <div class="lat-pie">
-                <div class="lat-sep">
-                  <button type="button" class="lat-item quieta" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h6"/></svg>Mi plan</button>
-                  <button type="button" class="lat-item quieta" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.8c0 1.7-2.4 2-2.4 3.4"/><path d="M12 17h.01"/></svg>Ayuda</button>
-                </div>
-                <div class="lat-user"><i>LB</i><span><strong>luxuryblanco26@gmail…</strong><small>ADMIN</small></span></div>
-              </div>
-            </nav>
-
-            <button type="button" class="note-menu" id="note-menu" aria-label="Abrir el menú"><span></span></button>
-            <button type="button" class="note-velo" id="note-velo" aria-label="Cerrar el menú"></button>
-            <div class="note-cuerpo">
-
-              <section class="note-vista" data-vista="panel">
-                <div class="app2-top"><span class="eyebrow">Dashboard</span>
-                  <h4>Buen día, Luxury Blanco</h4>
-                  <p>Esto pasó en su negocio esta semana.</p></div>
-                <div class="rapidas">
-                  <div><em>18</em><strong>Registrar venta</strong><small>Local o canal</small></div>
-                  <div><em>4</em><strong>Cargar compra</strong><small>Factura del proveedor</small></div>
-                  <div><em>2</em><strong>Movimiento de caja</strong><small>Ingreso o egreso</small></div>
-                  <div><em>320</em><strong>Ver stock</strong><small>Qué hay que reponer</small></div>
-                </div>
-                <div class="vidrio">
-                  <div class="vidrio-grid">
-                    <div><span>Vendido este mes</span><strong>$ 1.245.600</strong><em>+12% contra septiembre</em></div>
-                    <div><span>Productos en stock</span><strong>320</strong><em>18 por reponer</em></div>
-                    <div><span>Saldo en caja</span><strong>$ 352.400</strong><em>al día</em></div>
-                  </div>
-                </div>
-              </section>
-
-              <section class="note-vista" data-vista="ventas" hidden>
-                <div class="app2-top"><span class="eyebrow">Ventas</span>
-                  <h4>Ventas</h4>
-                  <p>Del local, de Mercado Libre y de Tienda Nube, en una sola lista.</p></div>
-                <div class="panel2">
-                  <div class="panel2-head"><h5>Últimas ventas</h5><span>4 en total</span></div>
-                  <table class="tabla2">
-                    <thead><tr><th>Fecha</th><th>Producto</th><th>Canal</th><th class="der">Total</th></tr></thead>
-                    <tbody>
-                      <tr><td>1/10/2026</td><td>Buzo oversize frisa</td><td><span class="canal"><svg class="marca-logo" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path fill="#006039" d="M3.2 4.8h17.6l1.3 3.9a2.5 2.5 0 0 1-4.7 1 2.5 2.5 0 0 1-4.7 0 2.5 2.5 0 0 1-4.7 0 2.5 2.5 0 0 1-4.7-1z"/><path fill="#006039" fill-opacity=".5" d="M5 11.3h14v8.4h-4.6v-5.1H9.6v5.1H5z"/></svg>Local</span></td><td class="der"><b>$ 48.000</b></td></tr>
-                      <tr><td>1/10/2026</td><td>Campera puffer</td><td><span class="canal"><img class="marca-logo" src="img/canal-mercado-libre.svg" alt="" width="17" height="17">Mercado Libre</span></td><td class="der"><b>$ 72.500</b></td></tr>
-                      <tr><td>30/9/2026</td><td>Jogger algodón</td><td><span class="canal"><img class="marca-logo" src="img/canal-tienda-nube.png" alt="" width="17" height="17">Tienda Nube</span></td><td class="der"><b>$ 31.200</b></td></tr>
-                    </tbody>
-                  </table>
-                </div>
-              </section>
-
-              <section class="note-vista" data-vista="caja" hidden>
-                <div class="app2-top"><span class="eyebrow">Caja</span>
-                  <h4>Caja</h4>
-                  <p>Lo que entró y lo que salió, día por día.</p></div>
-                <div class="panel2">
-                  <div class="panel2-head"><h5>Movimientos de hoy</h5><span>Saldo $ 352.400</span></div>
-                  <table class="tabla2">
-                    <thead><tr><th>Hora</th><th>Concepto</th><th>Medio</th><th class="der">Monto</th></tr></thead>
-                    <tbody>
-                      <tr><td>10:12</td><td>Venta en el local</td><td><span class="canal">Efectivo</span></td><td class="der"><b class="plus">+ $ 48.000</b></td></tr>
-                      <tr><td>11:40</td><td>Pago a Textil Avellaneda</td><td><span class="canal">Transferencia</span></td><td class="der"><b class="minus">− $ 62.000</b></td></tr>
-                      <tr><td>15:08</td><td>Cobro de Mercado Pago</td><td><span class="canal">Mercado Pago</span></td><td class="der"><b class="plus">+ $ 72.500</b></td></tr>
-                    </tbody>
-                  </table>
-                </div>
-              </section>
-
-              <section class="note-vista" data-vista="compras" hidden>
-                <div class="app2-top"><span class="eyebrow">Compras</span>
-                  <h4>Compras</h4>
-                  <p>La factura del proveedor se carga una vez y actualiza todo lo demás.</p></div>
-                <div class="panel2">
-                  <div class="panel2-head"><h5>Últimas compras</h5><span>2 este mes</span></div>
-                  <table class="tabla2">
-                    <thead><tr><th>Fecha</th><th>Proveedor</th><th>Comprobante</th><th>Ítems</th><th class="der">Total</th></tr></thead>
-                    <tbody>
-                      <tr><td>28/9/2026</td><td>Textil Avellaneda</td><td>Factura A-0041</td><td>24</td><td class="der"><b>$ 612.000</b></td></tr>
-                      <tr><td>21/9/2026</td><td>Distribuidora Norte</td><td>Factura B-1180</td><td>12</td><td class="der"><b>$ 288.400</b></td></tr>
-                    </tbody>
-                  </table>
-                </div>
-                <div class="note-aviso"><b>Entró al stock.</b><span>El costo se actualizó y la cuenta de ese proveedor quedó al día.</span></div>
-              </section>
-
-              <section class="note-vista" data-vista="stock" hidden>
-                <div class="app2-top"><span class="eyebrow">Productos y stock</span>
-                  <h4>Productos y stock</h4>
-                  <p>Qué le queda, cuánto le costó y cuánto le deja.</p></div>
-                <div class="panel2">
-                  <div class="panel2-head"><h5>Su catálogo</h5><span>320 unidades</span></div>
-                  <table class="tabla2">
-                    <thead><tr><th>Producto</th><th>Stock</th><th>Costo</th><th>Venta</th><th class="der">Margen</th></tr></thead>
-                    <tbody>
-                      <tr><td>Buzo oversize frisa</td><td><span class="mini-barra"><i style="width:78%"></i></span></td><td>$ 14.500</td><td>$ 25.000</td><td class="der"><span class="pastilla2 ok">42% · 18 u.</span></td></tr>
-                      <tr><td>Campera puffer</td><td><span class="mini-barra"><i style="width:46%"></i></span></td><td>$ 24.000</td><td>$ 34.800</td><td class="der"><span class="pastilla2 ok">31% · 9 u.</span></td></tr>
-                      <tr><td>Jogger algodón</td><td><span class="mini-barra"><i class="poco" style="width:12%"></i></span></td><td>$ 9.800</td><td>$ 12.100</td><td class="der"><span class="pastilla2 alerta">Reponer · 2 u.</span></td></tr>
-                    </tbody>
-                  </table>
-                </div>
-              </section>
-
-            </div>
-          </div>
-        </div>
-        <div class="note-base"></div>
-      </div>
-      <p class="note-pie" id="note-pie"><b>Tocá una sección</b> de la barra para recorrer el sistema.</p>
-    </div>
-
-<div class="pruebas">
-      <article class="prueba">
-        <div class="canales" aria-hidden="true">
-          <div class="canal-fila"><img class="marca-logo" src="img/canal-mercado-libre.svg" alt="" width="22" height="22"><span>Mercado Libre</span><b>2 ventas hoy</b></div>
-          <div class="canal-fila"><img class="marca-logo" src="img/canal-tienda-nube.png" alt="" width="22" height="22"><span>Tienda Nube</span><b>1 venta hoy</b></div>
-          <div class="canal-fila"><svg class="marca-logo" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#006039" d="M3.2 4.8h17.6l1.3 3.9a2.5 2.5 0 0 1-4.7 1 2.5 2.5 0 0 1-4.7 0 2.5 2.5 0 0 1-4.7 0 2.5 2.5 0 0 1-4.7-1z"/><path fill="#006039" fill-opacity=".5" d="M5 11.3h14v8.4h-4.6v-5.1H9.6v5.1H5z"/></svg><span>En el local</span><b>3 ventas hoy</b></div>
-          <div class="canales-junta"><i></i><span><strong>Buzo oversize: quedan 12</strong>
-            <small>Un solo número, para los tres canales</small></span></div>
-        </div>
-        <b>Vendés donde quieras. El stock es uno solo.</b>
-        <p>Las ventas de Mercado Libre y Tienda Nube entran solas, y el stock baja
-          igual que si hubieras vendido en el mostrador. No hay que descontar nada
-          a mano ni revisar dos sistemas.</p>
-      </article>
-
-      <article class="prueba">
-        <div class="zeus" aria-hidden="true">
-          <p class="zeus-pregunta">¿Qué productos tienen poco stock?</p>
-          <div class="zeus-respuesta">
-            <span class="zeus-sello">CONFIRMADO</span>
-            <b>Jogger algodón: quedan 2 unidades.</b> Vendiste 9 en los últimos 15 días,
-            así que se te termina esta semana. Textil Avellaneda te lo deja a $ 9.800.
-            <span class="zeus-ir">Ir a Productos y stock ›</span>
-          </div>
-        </div>
-        <b>ZEUS, la IA que conoce tu negocio</b>
-        <p>Preguntale como le hablarías a un socio y te contesta con <em>tus</em> números,
-          no con generalidades. Y cada respuesta te deja un botón a la pantalla donde
-          se resuelve.</p>
-      </article>
-    </div>
-
-    <ul class="tildes">
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5.5 5.5L20 6.5"/></svg>El costo y el margen se actualizan con cada compra</li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5.5 5.5L20 6.5"/></svg>Te marca qué reponer y quién te debe plata</li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5.5 5.5L20 6.5"/></svg>Publicás en los canales desde el mismo catálogo</li>
-    </ul>
-
-<div class="negocios-pie">
-      <a class="cta cta--claro cta--grande" href="https://negocios.emprendego.com.ar" target="_blank" rel="noopener" data-ga="que_es_negocios_prueba">Probar 7 días gratis</a>
-      <small>Sin tarjeta.</small>
-    </div>
-  </section>
-
-  <!-- "MIRA TU NEGOCIO": la persona escribe el nombre de su emprendimiento y lo
-       ve armado. Las fotos son productos reales de Aroma de Palmera; los precios
-       de venta son un ejemplo de lo que pondria quien revende. -->
-  <section class="catalogo" id="catalogo">
-    <div class="catalogo-texto">
-      <p class="rotulo">Tu catálogo con link</p>
-      <h2 class="h2-grande">Mirá tu negocio en <span class="marcado marcado--naranja">EmprendeGO.</span></h2>
-      <p>Escribí el nombre de tu emprendimiento: así lo ven tus clientes cuando les mandás el link.</p>
-      <label class="campo" for="cat-nombre">El nombre de tu emprendimiento</label>
-      <input class="campo-input" id="cat-nombre" type="text" maxlength="26" value="Sofi Perfumes" autocomplete="off">
-      <p class="campo">Color de tu catálogo</p>
-      <div class="colores" role="radiogroup" aria-label="Color del catálogo">
-        <button type="button" role="radio" aria-checked="true" data-color="#006039" style="--c:#006039" aria-label="Verde"></button>
-        <button type="button" role="radio" aria-checked="false" data-color="#1F2A26" style="--c:#1F2A26" aria-label="Grafito"></button>
-        <button type="button" role="radio" aria-checked="false" data-color="#B4472C" style="--c:#B4472C" aria-label="Terracota"></button>
-        <button type="button" role="radio" aria-checked="false" data-color="#0E5A6B" style="--c:#0E5A6B" aria-label="Petróleo"></button>
-        <button type="button" role="radio" aria-checked="false" data-color="#7A1F3D" style="--c:#7A1F3D" aria-label="Bordó"></button>
-      </div>
-      <a class="cta cta--naranja cta--grande" href="https://negocios.emprendego.com.ar/?plan=catalogo" target="_blank" rel="noopener" data-ga="que_es_catalogo">Crear mi catálogo · 7 días gratis</a>
-    </div>
-    <div class="cat-tel" aria-hidden="true">
-      <div class="htel">
-        <div class="htel-pantalla cat-pantalla" id="cat-pantalla">
-          <div class="cat-cabeza"><span class="cat-logo" id="cat-ini">SP</span><b id="cat-titulo">Sofi Perfumes</b><small id="cat-link">emprendego.com.ar/sofi-perfumes</small></div>
-          <div class="cat-grilla">
-            <div><img src="https://seubtijmyoahnyspvidq.supabase.co/storage/v1/object/public/productos/870bd264-c99a-42aa-908f-339c1476241f/jr7wyc5e4f_1785700837392.jpg" alt="" loading="lazy"><b>Qaed al Fursan 100 ml</b><span>$ 42.000</span></div>
-            <div><img src="https://seubtijmyoahnyspvidq.supabase.co/storage/v1/object/public/productos/870bd264-c99a-42aa-908f-339c1476241f/sd058gjd1n_1791113972574.jpg" alt="" loading="lazy"><b>Testers 60 ml</b><span>$ 26.000</span></div>
-            <div><img src="https://seubtijmyoahnyspvidq.supabase.co/storage/v1/object/public/productos/870bd264-c99a-42aa-908f-339c1476241f/r5tnij7dsa8_1791113280525.jpg" alt="" loading="lazy"><b>Perfume + crema</b><span>$ 8.900</span></div>
-            <div><img src="https://seubtijmyoahnyspvidq.supabase.co/storage/v1/object/public/productos/870bd264-c99a-42aa-908f-339c1476241f/hwlzqq4dnvu_1789310479532.jpg" alt="" loading="lazy"><b>Billetera premium</b><span>$ 24.000</span></div>
-          </div>
-          <div class="cat-pedir">Pedir por WhatsApp</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="aburrida">
-    <div class="seccion-cabeza">
-      <p class="rotulo">Por qué es distinto</p>
-      <h2 class="h2-grande">No es otra app <span class="marcado marcado--naranja">aburrida.</span></h2>
-    </div>
-    <div class="bento">
-      <article class="bento-item bento--oscuro">
-        <div class="bento-mini"><span class="verif">✓</span><b>Aroma de Palmera</b><small>Aprobado por EmprendeGO</small></div>
-        <p class="antes"><span>Lo de siempre</span>Buscar proveedores en Instagram sin saber si son de verdad.</p>
-        <p class="ahora"><span>Con EmprendeGO</span>Mayoristas aprobados uno por uno.</p>
-      </article>
-      <article class="bento-item bento--naranja">
-        <div class="bento-mini"><b>Venta en el local</b><strong>+ $ 42.000</strong></div>
-        <p class="antes"><span>Lo de siempre</span>Anotar en un cuaderno, o no anotar nada.</p>
-        <p class="ahora"><span>Con EmprendeGO</span>Ventas, compras y caja al día, en el celu.</p>
-      </article>
-      <article class="bento-item bento--menta">
-        <div class="bento-mini"><b>Qaed al Fursan</b><strong>Ganás $ 13.300</strong></div>
-        <p class="antes"><span>Lo de siempre</span>Hacer cuentas con la calculadora.</p>
-        <p class="ahora"><span>Con EmprendeGO</span>Cuánto ganás en cada producto, sin pensar.</p>
-      </article>
-      <article class="bento-item bento--verde">
-        <div class="bento-mini"><img class="marca-logo" src="img/canal-mercado-libre.svg" alt="Mercado Libre" width="26" height="26"><img class="marca-logo" src="img/canal-tienda-nube.png" alt="Tienda Nube" width="26" height="26"><b>Stock: 12</b><small>Uno solo para los dos</small></div>
-        <p class="antes"><span>Lo de siempre</span>Descontar el stock a mano en Mercado Libre y en Tienda Nube.</p>
-        <p class="ahora"><span>Con EmprendeGO</span>Vendés en los dos y el stock baja solo.</p>
-      </article>
-    </div>
-  </section>
-
-  <!-- ⚠️ NUMEROS REALES, MEDIDOS EL 2026-11-30 (171 aprobados, 2.536 busquedas y
-       703 pedidos de contacto en 30 dias). Antes decia 8.000 y 2.680, que eran de
-       agosto: un numero viejo en una portada es una mentira chiquita. Revisarlos
-       cada tanto contra la base. -->
-  <section class="numeros" aria-label="EmprendeGO en números">
-    <div><strong>+170</strong><span>mayoristas aprobados uno por uno</span></div>
-    <div><strong>+2.500</strong><span>búsquedas de productos por mes</span></div>
-    <div><strong>+700</strong><span>pedidos de contacto en 30 días</span></div>
-  </section>
-
-  <section class="proveedores" id="proveedores">
-    <div>
-      <h2>¿Vendés por mayor?</h2>
-      <p>Publicá tu catálogo gratis y recibí pedidos de todo el país. No cobramos
-        comisión: el comprador te escribe directo a vos.</p>
-    </div>
-    <a class="cta cta--borde cta--grande" href="/?ir=cargar" data-ga="que_es_proveedor">Quiero ser proveedor</a>
-  </section>
-
-  <section class="demo">
-    <div>
-      <h2>No nos creas: <span class="marcado marcado--naranja">probalo.</span></h2>
-      <p>Entrá a un negocio de ejemplo y recorré el sistema por dentro. Un minuto, sin registrarte.</p>
-    </div>
-    <a class="cta cta--naranja cta--grande" href="https://negocios.emprendego.com.ar/ejemplo" target="_blank" rel="noopener" data-ga="que_es_demo">Ver el negocio de ejemplo</a>
-  </section>
-
-  <section class="cierre">
-    <p class="rotulo">Empezá hoy</p>
-    <h2 class="h2-grande">Comprá por mayor. Vendé. <span class="marcado marcado--naranja">Ganá.</span></h2>
-    <p>Buscar proveedores es gratis. La gestión viene con 7 días de prueba, sin tarjeta.</p>
-    <div class="hero-acc" style="justify-content:center">
-      <a class="cta cta--naranja cta--grande" href="/" data-ga="que_es_cierre_buscar">Buscar proveedores</a>
-      <a class="cta cta--borde cta--grande" href="https://negocios.emprendego.com.ar" target="_blank" rel="noopener" data-ga="que_es_cierre_gestion">Gestionar mi negocio</a>
-    </div>
-  </section>
-
-</main>
-
-<footer class="envoltura">
-  <div class="pie">
-    <div class="pie-marca">
-      <div class="marca"><span class="logo">EG</span><span>EmprendeGO</span></div>
-      <p>Proveedores mayoristas verificados de Argentina, y un sistema para llevar el negocio.</p>
-      <p class="pie-links"><a href="/">Volver a EmprendeGO</a> · <a href="https://negocios.emprendego.com.ar" target="_blank" rel="noopener">EmprendeGO Negocios</a> · <a href="/privacidad">Privacidad</a></p>
+<footer>
+  <div class="envoltura pie">
+    <a class="marca" href="/"><span class="logo">EG</span><span>EmprendeGO</span></a>
+    <div class="pie-links">
+      <a href="/">EmprendeGO</a>
+      <a href="https://negocios.emprendego.com.ar" target="_blank" rel="noopener">EmprendeGO Negocios</a>
+      <a href="/privacidad">Privacidad</a>
     </div>
     <div class="pie-social">
-      <!-- ⚠️ LOS TRES PERFILES, EN UN SOLO LUGAR, Y NO SON EL MISMO USUARIO.
-           Instagram y Facebook van con `emprendego.arg`; TikTok con
-           `emprendego.app`. Confirmados por Abraham el 2026-10-01, porque
-           ninguna de las tres plataformas deja comprobarlo desde afuera: las
-           tres devuelven 200 incluso para un perfil que no existe. Twitter/X no se usa: el blog declaraba
-           un usuario que no existe y la linea se borro el 2026-10-01. -->
+      <!-- ⚠️ LOS TRES PERFILES NO SON EL MISMO USUARIO: Instagram y Facebook van
+           con `emprendego.arg`; TikTok con `emprendego.app` (confirmado por
+           Abraham el 2026-10-01). -->
       <a href="https://www.instagram.com/emprendego.arg/" target="_blank" rel="noopener" aria-label="EmprendeGO en Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg></a>
       <a href="https://www.tiktok.com/@emprendego.app" target="_blank" rel="noopener" aria-label="EmprendeGO en TikTok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.8a4.3 4.3 0 0 1-1.2-2.8h-2.9v11.6a2.4 2.4 0 1 1-1.7-2.3V9.3a5.3 5.3 0 1 0 4.6 5.2V9.1a7.1 7.1 0 0 0 4.1 1.3V7.5a4.3 4.3 0 0 1-2.9-1.7z"/></svg></a>
       <a href="https://www.facebook.com/emprendego.arg" target="_blank" rel="noopener" aria-label="EmprendeGO en Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8.5V7c0-.8.5-1 .9-1H17V3h-2.6C11.7 3 11 5 11 6.3v2.2H9V12h2v9h3v-9h2.3l.4-3.5z"/></svg></a>
@@ -1568,105 +405,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--menta);outline-offs
 </footer>
 
 <script>
-// El carrusel de los tres pasos. La carta gira, se cambia el contenido mientras
-// esta de canto, y vuelve: el giro ES el cambio, no un adorno encima.
-(function(){
-  var PASOS=[
-    {titulo:"Encontrá a quién comprarle",
-     texto:"Mayoristas argentinos verificados uno por uno, con su catálogo y su mínimo de compra. Buscás por producto o por rubro."},
-    {titulo:"Hablales directo",
-     texto:"Sin intermediarios y sin comisión. El WhatsApp del proveedor, para arreglar precio y envío como siempre se hizo."},
-    {titulo:"Y después, llevá el negocio",
-     texto:"Cargá lo que compraste y EmprendeGO Negocios se encarga del stock, las ventas, la caja y el margen de cada producto."}
-  ];
-  var actual=0,girando=false;
-  var carta=document.getElementById("carta");
-  var pantallas=carta.querySelectorAll("[data-escena]");
-  var puntos=document.getElementById("puntos");
-  var reducido=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  PASOS.forEach(function(_,i){
-    var b=document.createElement("button");
-    b.type="button";b.setAttribute("aria-label","Paso "+(i+1));
-    b.addEventListener("click",function(){ir(i)});
-    puntos.appendChild(b);
-  });
-
-  function pintar(){
-    document.getElementById("paso-n").textContent="Paso "+(actual+1)+" de "+PASOS.length;
-    document.getElementById("paso-titulo").textContent=PASOS[actual].titulo;
-    document.getElementById("paso-texto").textContent=PASOS[actual].texto;
-    pantallas.forEach(function(p,i){p.hidden=i!==actual});
-    puntos.querySelectorAll("button").forEach(function(b,i){
-      b.setAttribute("aria-current",i===actual?"true":"false");
-    });
-  }
-
-  function ir(indice){
-    if(girando||indice===actual)return;
-    actual=(indice+PASOS.length)%PASOS.length;
-    if(reducido){pintar();return}
-    girando=true;carta.classList.add("gira");
-    setTimeout(function(){
-      pintar();carta.classList.remove("gira");
-      setTimeout(function(){girando=false},520);
-    },260);
-  }
-
-  document.getElementById("antes").addEventListener("click",function(){ir(actual-1)});
-  document.getElementById("despues").addEventListener("click",function(){ir(actual+1)});
-
-  // Avanza solo hasta que la persona toca algo: a partir de ahi manda ella.
-  var solo=setInterval(function(){ir(actual+1)},6000);
-  ["antes","despues"].forEach(function(id){
-    document.getElementById(id).addEventListener("click",function(){clearInterval(solo)});
-  });
-  puntos.addEventListener("click",function(){clearInterval(solo)});
-  if(reducido)clearInterval(solo);
-
-  pintar();
-})();
-
-// LA MINI GUIA DEL SISTEMA. La barra lateral de la notebook funciona de verdad.
-// Arranca sola -si no, nadie descubre que se puede tocar- y se DETIENE apenas
-// alguien elige una seccion: a partir de ahi manda la persona, no el reloj.
-(function(){
-  var barra=document.querySelector(".lat");
-  if(!barra)return;
-  var botones=[].slice.call(barra.querySelectorAll("[data-vista]"));
-  var vistas=[].slice.call(document.querySelectorAll(".note-vista"));
-  var pie=document.getElementById("note-pie");
-  var reducido=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var solo=null;
-
-  function mostrar(nombre){
-    botones.forEach(function(b){b.setAttribute("aria-current",b.dataset.vista===nombre?"true":"false")});
-    vistas.forEach(function(v){v.hidden=v.dataset.vista!==nombre});
-  }
-
-  // En el telefono la barra es un cajon, como en la aplicacion: se abre con el
-  // boton y se cierra al elegir una seccion o al tocar afuera.
-  var menu=document.getElementById("note-menu"),velo=document.getElementById("note-velo");
-  function cerrar(){barra.classList.remove("abierto")}
-  if(menu)menu.addEventListener("click",function(){barra.classList.toggle("abierto")});
-  if(velo)velo.addEventListener("click",cerrar);
-
-  botones.forEach(function(b){
-    b.addEventListener("click",function(){
-      if(solo){clearInterval(solo);solo=null}
-      if(pie)pie.textContent="Recorré las secciones a tu ritmo.";
-      mostrar(b.dataset.vista);cerrar();
-    });
-  });
-
-  if(!reducido){
-    var orden=botones.map(function(b){return b.dataset.vista}),paso=0;
-    solo=setInterval(function(){paso=(paso+1)%orden.length;mostrar(orden[paso])},4200);
-  }
-})();
-
-// ===== V2: MEDICION. Cada boton con data-ga manda un evento con nombre propio
-// (que_es_*), que GA4 cuenta sin registrar dimensiones nuevas.
+// ===== MEDICION: cada boton con data-ga manda un evento que_es_*.
 (function(){
   document.addEventListener("click",function(e){
     var a=e.target.closest("[data-ga]");
@@ -1681,70 +420,55 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--menta);outline-offs
   });
 })();
 
-// ===== V2: FLECHAS DEL CARRUSEL DE PRODUCTOS
+// ===== LA HISTORIA. La seccion es alta y la escena queda fija: el avance del
+// scroll decide el paso, y adentro de cada paso la captura baja como si la
+// persona estuviera usando la app.
 (function(){
-  var pista=document.getElementById("prod-pista");
-  if(!pista)return;
-  function mover(dir){pista.scrollBy({left:dir*Math.max(260,pista.clientWidth*.8),behavior:"smooth"})}
-  var a=document.getElementById("prod-antes"),d=document.getElementById("prod-despues");
-  if(a)a.addEventListener("click",function(){mover(-1)});
-  if(d)d.addEventListener("click",function(){mover(1)});
-})();
+  var hist=document.getElementById("historia");
+  if(!hist)return;
+  var pasos=[].slice.call(hist.querySelectorAll(".paso"));
+  var capas=[].slice.call(hist.querySelectorAll(".capa"));
+  var puntos=[].slice.call(hist.querySelectorAll(".puntos button"));
+  var pantalla=hist.querySelector(".pantalla");
+  var N=pasos.length;
+  var quieto=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var actual=-1, pedido=false;
+  var suave=function(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2};
 
-// ===== V2: LA HISTORIA DE LA GANANCIA. La seccion es alta y el contenido queda
-// fijo: el avance del scroll decide cuantas ventas van. Las cuentas son las de
-// la seccion: 10 unidades a $28.700 (=$287.000), vendidas a $42.000.
-(function(){
-  var sec=document.getElementById("ganancia");
-  if(!sec)return;
-  var COSTO=287000,PRECIO=42000,UNIDADES=10;
-  var filas=[].slice.call(sec.querySelectorAll("#h-lista li"));
-  var $=function(id){return document.getElementById(id)};
-  var plata=function(n){return "$ "+Math.round(n).toLocaleString("es-AR")};
-  var reducido=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var ultimo=-1;
-
-  function pintar(k){
-    if(k===ultimo)return;ultimo=k;
-    var vendidos=0;
-    filas.forEach(function(li,i){
-      if(i<k)vendidos+=Number(li.dataset.n);
-      li.classList.toggle("on",i<k);
-      li.classList.toggle("actual",i===k-1);
-    });
-    var cobrado=vendidos*PRECIO,recuperado=cobrado>=COSTO;
-    sec.classList.toggle("recuperado",recuperado);
-    $("h-barra").style.transform="scaleX("+Math.min(cobrado/COSTO,1)+")";
-    if(recuperado){
-      $("h-etiqueta").textContent="Tu ganancia";
-      $("h-monto").textContent=plata(cobrado-COSTO);
-      $("h-de").textContent="ya recuperaste los $ 287.000 que invertiste";
-    }else{
-      $("h-etiqueta").textContent="Recuperaste";
-      $("h-monto").textContent=plata(cobrado);
-      $("h-de").textContent="de $ 287.000 que invertiste";
-    }
-    $("h-vendidos").textContent=vendidos;
-    $("h-quedan").textContent=UNIDADES-vendidos;
-    $("h-total").textContent=plata(Math.max(cobrado-COSTO,0));
-    var f=filas[k-1];
-    $("h-ultima").textContent=f?(f.children[0].textContent+": "+f.children[1].textContent.toLowerCase()+", "+f.children[2].textContent):"Todavía no vendiste ninguno";
-  }
-
-  if(reducido){pintar(filas.length);return}
-  var pedido=false;
-  function medir(){
+  function recorrido(){return Math.max(hist.offsetHeight-window.innerHeight,1)}
+  function pintar(){
     pedido=false;
-    var r=sec.getBoundingClientRect(),recorrido=sec.offsetHeight-window.innerHeight;
-    var p=recorrido>0?Math.min(Math.max(-r.top/recorrido,0),1):1;
-    pintar(Math.min(filas.length,Math.floor(p*(filas.length+1.4))));
+    var p=Math.min(Math.max(-hist.getBoundingClientRect().top/recorrido(),0),.9999);
+    var f=p*N, i=Math.floor(f), local=f-i;
+    if(i!==actual){
+      actual=i;
+      pasos.forEach(function(el,k){el.classList.toggle("activo",k===i)});
+      capas.forEach(function(el,k){el.classList.toggle("activa",k===i)});
+      puntos.forEach(function(el,k){el.setAttribute("aria-current",k===i?"true":"false")});
+      hist.classList.toggle("con-toque",pasos[i].hasAttribute("data-toque"));
+    }
+    var c=capas[i], desde=+c.dataset.desde, hasta=+c.dataset.hasta;
+    var t=quieto?0:suave(Math.min(Math.max((local-.12)/.76,0),1));
+    var escala=pantalla.clientWidth/390;
+    c.style.transform="translateY("+(-(desde+(hasta-desde)*t)*escala)+"px)";
   }
-  window.addEventListener("scroll",function(){if(!pedido){pedido=true;requestAnimationFrame(medir)}},{passive:true});
-  window.addEventListener("resize",medir);
-  medir();
+  function pedir(){if(!pedido){pedido=true;requestAnimationFrame(pintar)}}
+  window.addEventListener("scroll",pedir,{passive:true});
+  window.addEventListener("resize",pedir);
+  pintar();
+
+  // Los accesos de la portada y los puntos llevan a su paso.
+  function irA(dest){
+    if(dest==="catalogo"){document.getElementById("catalogo").scrollIntoView({behavior:quieto?"auto":"smooth"});return}
+    var y=hist.getBoundingClientRect().top+window.scrollY+(+dest+.15)/N*recorrido();
+    window.scrollTo({top:y,behavior:quieto?"auto":"smooth"});
+  }
+  document.querySelectorAll("[data-ir]").forEach(function(b){
+    b.addEventListener("click",function(){irA(b.getAttribute("data-ir"))});
+  });
 })();
 
-// ===== V2: "MIRA TU NEGOCIO". El nombre que se escribe arma el catalogo.
+// ===== TU CATALOGO: el nombre que se escribe arma el catalogo.
 (function(){
   var inp=document.getElementById("cat-nombre"),pant=document.getElementById("cat-pantalla");
   if(!inp||!pant)return;
@@ -1757,29 +481,15 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--menta);outline-offs
     document.getElementById("cat-link").textContent="emprendego.com.ar/"+slug(n);
   }
   inp.addEventListener("input",pintar);
-  document.querySelectorAll(".colores button").forEach(function(b){
+  var botones=document.querySelectorAll(".colores button");
+  botones.forEach(function(b){
     b.addEventListener("click",function(){
-      document.querySelectorAll(".colores button").forEach(function(x){x.setAttribute("aria-checked",x===b?"true":"false")});
+      botones.forEach(function(x){x.setAttribute("aria-checked",x===b?"true":"false")});
       pant.style.setProperty("--cat",b.dataset.color);
     });
   });
   pintar();
 })();
-
-// ===== V2: APARECER AL BAJAR. Solo se esconde si el script corre; y por las
-// dudas, a los 3 segundos se muestra todo igual.
-(function(){
-  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches||!("IntersectionObserver" in window))return;
-  var els=[].slice.call(document.querySelectorAll(".todo-item,.prod,.bento-item,.seccion-cabeza,.numeros>div,.demo,.catalogo-texto"));
-  els.forEach(function(el){el.classList.add("aparece")});
-  document.documentElement.classList.add("js-aparece");
-  var io=new IntersectionObserver(function(ents){
-    ents.forEach(function(en){if(en.isIntersecting){en.target.classList.add("visto");io.unobserve(en.target)}});
-  },{rootMargin:"0px 0px -8% 0px"});
-  els.forEach(function(el,i){el.style.transitionDelay=(i%3)*70+"ms";io.observe(el)});
-  setTimeout(function(){els.forEach(function(el){if(el.getBoundingClientRect().top<window.innerHeight)el.classList.add("visto")})},3000);
-})();
 </script>
-
 </body>
 </html>
