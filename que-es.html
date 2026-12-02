@@ -159,8 +159,8 @@ a{color:inherit}
   container-type:inline-size}
 
 .bajada b{color:var(--tinta);font-weight:700}
-/* Escritorio: el texto a la izquierda y la app a la derecha. Celular: la app
-   asoma debajo de los botones, cortada, para que se vea que sigue. */
+/* Escritorio: el texto a la izquierda y la app a la derecha. En el celular
+   no va: el telefono de la historia viene enseguida y serian dos iguales. */
 @media (min-width:980px){
   .hero{grid-template-columns:minmax(0,1fr) auto;gap:clamp(32px,6vw,96px);text-align:left;padding:clamp(12px,2vh,28px) 0 clamp(48px,8vh,90px)}
   .hero .h1{margin:0;max-width:none;font-size:clamp(2.6rem,4.6vw,4.3rem)}
@@ -168,7 +168,9 @@ a{color:inherit}
   .hero .accesos{justify-content:flex-start}
 }
 @media (max-width:979px){
-  .hero-app{height:min(56svh,450px);overflow:hidden;padding-top:4px}
+  .hero-app{display:none}
+  .hero{padding-bottom:8px}
+  .portada::after{display:none}
   .hero .accesos button{font-size:.92rem;padding:10px 15px}
 }
 
@@ -338,9 +340,9 @@ footer{border-top:1px solid var(--linea);padding:40px 0 44px}
       <!-- Capturas reales del buscador mientras se escribe "remeras". -->
       <div class="hero-app" aria-hidden="true">
         <div class="tel tel-hero"><div class="pantalla">
-          <img class="capa" src="img/que-es/buscar-0.jpg" width="780" height="1840" alt="">
-          <img class="capa" src="img/que-es/buscar-1.jpg" width="780" height="1840" alt="">
-          <img class="capa activa" data-baja="430" src="img/que-es/buscar-2.jpg" width="780" height="2700" alt="" fetchpriority="high">
+          <img class="capa" src="img/que-es/buscar-0.jpg" width="780" height="1840" alt="" loading="lazy">
+          <img class="capa" src="img/que-es/buscar-1.jpg" width="780" height="1840" alt="" loading="lazy">
+          <img class="capa activa" data-baja="430" src="img/que-es/buscar-2.jpg" width="780" height="2700" alt="" loading="lazy">
         </div></div>
       </div>
     </section>
@@ -560,7 +562,7 @@ document.querySelectorAll("[data-ir]").forEach(function(b){
   function ver(k){capas.forEach(function(c,n){c.classList.toggle("activa",n===k)})}
   function seguir(){
     var p=pasos[i];i=(i+1)%pasos.length;
-    if(p[0]==="baja")ultima.style.transform="translateY("+(-(window.innerWidth<980?150:+ultima.dataset.baja)*caja.clientWidth/390)+"px)";
+    if(p[0]==="baja")ultima.style.transform="translateY("+(-(+ultima.dataset.baja)*caja.clientWidth/390)+"px)";
     else{
       ver(p[0]);
       if(p[0]===0)setTimeout(function(){ultima.style.transform="none"},300);
