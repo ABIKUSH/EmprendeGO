@@ -14,13 +14,15 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="EmprendeGO">
 <meta property="og:title" content="EmprendeGO — Todo lo que necesita un emprendedor, en un solo lugar">
-<meta property="og:description" content="Proveedores mayoristas verificados, cotizaciones, tu catálogo con link y un sistema para llevar el negocio.">
-<meta property="og:image" content="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1200&q=80">
+<meta property="og:description" content="La app donde encontrás mayoristas de todo el país, armás tu catálogo y llevás tu negocio.">
+<meta property="og:image" content="https://emprendego.com.ar/img/que-es/vista-previa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:url" content="https://emprendego.com.ar/que-es">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="EmprendeGO — Todo lo que necesita un emprendedor, en un solo lugar">
 <meta name="twitter:description" content="Proveedores mayoristas verificados, cotizaciones, tu catálogo y tu negocio.">
-<meta name="twitter:image" content="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1200&q=80">
+<meta name="twitter:image" content="https://emprendego.com.ar/img/que-es/vista-previa.jpg">
 <!-- GOOGLE ANALYTICS: el mismo de la app. Cada boton con data-ga manda un
      evento con nombre propio (que_es_*), que se cuenta sin registrar
      dimensiones nuevas en GA4. -->
@@ -115,7 +117,12 @@ a{color:inherit}
   background:radial-gradient(120% 80% at 50% 0%,var(--fondo-alto) 0%,var(--fondo-medio) 50%,var(--fondo) 100%)}
 .portada::after{content:"";position:absolute;inset:auto 0 0 0;height:120px;z-index:-1;
   background:linear-gradient(to bottom,transparent,var(--fondo))}
-.hero{text-align:center;padding:clamp(40px,9vh,96px) 0 clamp(56px,10vh,110px)}
+/* ⚠️ LA PRIMERA PANTALLA TIENE QUE RESPONDER "¿QUE ES ESTO?" SIN BAJAR: el
+   lema, una frase que lo dice con tres verbos, y la app de verdad al lado. */
+.hero{display:grid;gap:30px;padding:clamp(20px,4vh,44px) 0 0;text-align:center;align-items:center}
+.hero>*{min-width:0}
+.tel-hero{height:min(74svh,640px);margin-inline:auto}
+.tel-hero .capa{transition:opacity 260ms ease,transform 3.2s cubic-bezier(.45,0,.2,1)}
 .h1{font-weight:800;font-size:clamp(2.5rem,6.4vw,5.4rem);line-height:1.02;letter-spacing:-.035em;
   margin:0 auto;max-width:15ch;text-wrap:balance}
 .h1 em{font-style:normal;color:var(--enfasis);position:relative;white-space:nowrap}
@@ -123,9 +130,9 @@ a{color:inherit}
 .trazo path{fill:none;stroke:var(--enfasis);stroke-width:5;stroke-linecap:round;
   stroke-dasharray:420;stroke-dashoffset:420;animation:trazar 1.1s .5s var(--ease) forwards}
 @keyframes trazar{to{stroke-dashoffset:0}}
-.bajada{margin:26px auto 0;max-width:34ch;font-size:clamp(1.05rem,1.6vw,1.25rem);line-height:1.5;color:var(--texto-2)}
+.bajada{margin:30px auto 0;max-width:36ch;text-wrap:pretty;font-size:clamp(1.05rem,1.6vw,1.25rem);line-height:1.5;color:var(--texto-2)}
 
-.buscador{margin:34px auto 0;display:flex;align-items:center;gap:8px;max-width:560px;
+.buscador{margin:26px auto 0;display:flex;align-items:center;gap:8px;max-width:560px;
   background:#fff;border-radius:999px;padding:7px 7px 7px 20px;box-shadow:0 0 0 1px var(--campo-borde),0 24px 60px -24px rgba(0,0,0,.45)}
 .buscador svg{width:20px;height:20px;color:#5b6b64;flex:none}
 .buscador input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:600 1rem var(--fuente);color:#14211b;padding:10px 2px}
@@ -133,7 +140,7 @@ a{color:inherit}
 .buscador .cta{padding:14px 22px}
 
 /* Los cuatro accesos: cada uno baja al paso de la historia que lo muestra. */
-.accesos{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:26px auto 0;padding:0;list-style:none}
+.accesos{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:18px auto 0;padding:0;list-style:none}
 .accesos button{font:700 .95rem var(--fuente);color:var(--tinta);background:var(--chip);
   border:1px solid var(--linea);border-radius:999px;padding:11px 16px;cursor:pointer;
   display:inline-flex;align-items:center;gap:8px;transition:background-color 200ms ease,transform 160ms var(--ease)}
@@ -151,6 +158,20 @@ a{color:inherit}
 .pantalla{position:relative;height:100%;border-radius:clamp(23px,3.3vh,36px);overflow:hidden;background:#f4f6f5;
   container-type:inline-size}
 
+.bajada b{color:var(--tinta);font-weight:700}
+/* Escritorio: el texto a la izquierda y la app a la derecha. Celular: la app
+   asoma debajo de los botones, cortada, para que se vea que sigue. */
+@media (min-width:980px){
+  .hero{grid-template-columns:minmax(0,1fr) auto;gap:clamp(32px,6vw,96px);text-align:left;padding:clamp(12px,2vh,28px) 0 clamp(48px,8vh,90px)}
+  .hero .h1{margin:0;max-width:none;font-size:clamp(2.6rem,4.6vw,4.3rem)}
+  .hero .bajada,.hero .buscador{margin-left:0}
+  .hero .accesos{justify-content:flex-start}
+}
+@media (max-width:979px){
+  .hero-app{height:min(56svh,450px);overflow:hidden;padding-top:4px}
+  .hero .accesos button{font-size:.92rem;padding:10px 15px}
+}
+
 /* ---------- La historia: un telefono fijo y la pantalla real que cambia ---------- */
 .historia{position:relative}
 .escena{display:grid;gap:clamp(20px,4vw,72px);align-items:center;padding:56px 0}
@@ -162,6 +183,7 @@ a{color:inherit}
 .paso h2{margin:0;max-width:13ch;font-weight:800;font-size:clamp(2rem,4.4vw,3.9rem);line-height:1.04;letter-spacing:-.03em;text-wrap:balance}
 .paso h2 em{font-style:normal;color:var(--enfasis)}
 .paso p{margin:16px 0 0;font-size:clamp(1rem,1.4vw,1.2rem);line-height:1.5;color:var(--texto-2);max-width:30ch}
+.paso p.paso-num,.catalogo p.paso-num{margin:0 0 14px;font-size:1rem;color:var(--acento)}
 .paso .cta{margin-top:22px}
 .capa{position:absolute;inset:0 0 auto 0;width:100%;height:auto;will-change:transform}
 .capa--ejemplo{position:absolute;z-index:2;left:50%;bottom:14px;transform:translateX(-50%);
@@ -201,6 +223,7 @@ html:not(.js) .puntos{display:none}
   .escena{grid-template-columns:1fr auto;width:min(1060px,100% - 64px)}
   .tel-historia{height:min(82svh,780px)}
   .puntos{position:absolute;left:0;bottom:7svh}
+  .catalogo{padding-bottom:40px}
 }
 /* Celular: telefono arriba, la frase abajo, todo en una pantalla. */
 @media (max-width:899px){
@@ -292,8 +315,9 @@ footer{border-top:1px solid var(--linea);padding:40px 0 44px}
 
   <main>
     <section class="hero envoltura">
+      <div>
       <h1 class="h1">Todo lo que necesita un emprendedor, <em>en un solo lugar.<svg class="trazo" viewBox="0 0 300 26" preserveAspectRatio="none" aria-hidden="true"><path d="M4 17 C 60 6, 110 24, 160 13 S 250 6, 296 15"/></svg></em></h1>
-      <p class="bajada">Mayoristas verificados, cotizaciones, tu catálogo con link y un sistema para llevar el negocio.</p>
+      <p class="bajada">EmprendeGO es la app donde <b>encontrás mayoristas</b> de todo el país, <b>armás tu catálogo</b> y <b>llevás tu negocio</b>.</p>
 
       <!-- ⚠️ EL BUSCADOR BUSCA DE VERDAD: manda a /?buscar=, que la app lee y
            escribe en su buscador (js/app.js, aplicarDeepLinkBuscar). -->
@@ -304,13 +328,21 @@ footer{border-top:1px solid var(--linea);padding:40px 0 44px}
         <button type="submit" class="cta cta--naranja">Buscar</button>
       </form>
 
-      <ul class="accesos" aria-label="Lo que ofrecemos">
-        <li><button type="button" data-ir="0" data-ga="que_es_acceso_proveedores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5 12 4l9 5.5V20H3z"/><path d="M9 20v-6h6v6"/></svg>Proveedores</button></li>
-        <li><button type="button" data-ir="3" data-ga="que_es_acceso_cotizar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/></svg>Cotizaciones</button></li>
-        <li><button type="button" data-ir="catalogo" data-ga="que_es_acceso_catalogo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Tu catálogo</button></li>
-        <li><button type="button" data-ir="4" data-ga="que_es_acceso_negocio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Tu negocio</button></li>
+      <ul class="accesos" aria-label="¿Qué necesitás?">
+        <li><button type="button" data-ir="0" data-ga="que_es_acceso_vender"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5 12 4l9 5.5V20H3z"/><path d="M9 20v-6h6v6"/></svg>Quiero empezar a vender</button></li>
+        <li><button type="button" data-ir="catalogo" data-ga="que_es_acceso_catalogo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Quiero mostrar lo que vendo</button></li>
+        <li><button type="button" data-ir="negocio" data-ga="que_es_acceso_negocio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Quiero ordenar mi negocio</button></li>
       </ul>
-      <p class="nota">Gratis · Más de 170 mayoristas de todo el país</p>
+      <p class="nota">Buscar es gratis · Más de 170 mayoristas aprobados uno por uno</p>
+      </div>
+      <!-- Capturas reales del buscador mientras se escribe "remeras". -->
+      <div class="hero-app" aria-hidden="true">
+        <div class="tel tel-hero"><div class="pantalla">
+          <img class="capa" src="img/que-es/buscar-0.jpg" width="780" height="1840" alt="">
+          <img class="capa" src="img/que-es/buscar-1.jpg" width="780" height="1840" alt="">
+          <img class="capa activa" data-baja="430" src="img/que-es/buscar-2.jpg" width="780" height="2700" alt="" fetchpriority="high">
+        </div></div>
+      </div>
     </section>
   </main>
 </div>
@@ -318,46 +350,39 @@ footer{border-top:1px solid var(--linea);padding:40px 0 44px}
 <!-- LA HISTORIA. Cada paso es una frase y una captura real de la app.
      data-desde / data-hasta: cuanto baja la pantalla adentro del telefono
      mientras dura el paso, en px de la captura (que mide 390 de ancho). -->
-<section class="historia" id="historia" style="--n:5" aria-label="Cómo funciona EmprendeGO">
+<section class="historia" id="historia" style="--n:4" aria-label="Conseguí qué vender">
   <div class="escena envoltura">
     <div class="textos">
       <div class="paso activo" data-i="0">
-        <p class="paso-num"><i>1</i>Proveedores</p>
+        <p class="paso-num"><i>1</i>Conseguí</p>
         <h2>Buscá lo que <em>querés vender.</em></h2>
-        <p>Productos reales de mayoristas aprobados uno por uno.</p>
+        <p>No vendemos productos: te conectamos directo con el mayorista.</p>
       </div>
       <div class="paso" data-i="1">
-        <p class="paso-num"><i>2</i>Proveedores</p>
+        <p class="paso-num"><i>1</i>Conseguí</p>
         <h2>Mirá su catálogo <em>completo.</em></h2>
         <p>Precios, mínimo de compra y si envía a todo el país.</p>
       </div>
       <div class="paso" data-i="2" data-toque>
-        <p class="paso-num"><i>3</i>Proveedores</p>
+        <p class="paso-num"><i>1</i>Conseguí</p>
         <h2>Hablale directo <em>por WhatsApp.</em></h2>
         <p>Sin intermediarios: arreglás con el mayorista.</p>
         <a class="cta cta--naranja" href="/" data-ga="que_es_paso_buscar">Buscar proveedores</a>
       </div>
       <div class="paso" data-i="3">
-        <p class="paso-num"><i>4</i>Cotizaciones</p>
+        <p class="paso-num"><i>1</i>Conseguí</p>
         <h2>¿No lo encontrás? <em>Pedí que te coticen.</em></h2>
         <p>Publicás una vez y los mayoristas te mandan su precio.</p>
         <a class="cta cta--naranja" href="/?ir=cotizaciones" data-ga="que_es_paso_cotizar">Pedir cotización</a>
-      </div>
-      <div class="paso" data-i="4">
-        <p class="paso-num"><i>5</i>Tu negocio</p>
-        <h2>Y llevá tu negocio <em>en el celu.</em></h2>
-        <p>Ventas, stock, caja, Mercado Libre y Tienda Nube, todo junto.</p>
-        <a class="cta cta--naranja" href="https://negocios.emprendego.com.ar/ejemplo" target="_blank" rel="noopener" data-ga="que_es_paso_demo">Ver un negocio de ejemplo</a>
       </div>
     </div>
 
     <div class="tel tel-historia" aria-hidden="true">
       <div class="pantalla">
-        <img class="capa activa" data-i="0" data-desde="0" data-hasta="480" src="img/que-es/buscar.jpg" width="780" height="2700" alt="">
+        <img class="capa activa" data-i="0" data-desde="0" data-hasta="480" src="img/que-es/buscar-2.jpg" width="780" height="2700" alt="">
         <img class="capa" data-i="1" data-desde="380" data-hasta="0" src="img/que-es/proveedor.jpg" width="780" height="2500" alt="">
         <img class="capa" data-i="2" data-desde="0" data-hasta="0" src="img/que-es/proveedor.jpg" width="780" height="2500" alt="">
         <img class="capa" data-i="3" data-desde="0" data-hasta="0" src="img/que-es/cotizar.jpg" width="780" height="1688" alt="" loading="lazy">
-        <img class="capa" data-i="4" data-desde="0" data-hasta="1150" src="img/que-es/negocio.jpg" width="780" height="4308" alt="" loading="lazy">
         <span class="toque"></span>
       </div>
     </div>
@@ -367,7 +392,6 @@ footer{border-top:1px solid var(--linea);padding:40px 0 44px}
       <li><button type="button" data-ir="1" aria-label="Paso 2"></button></li>
       <li><button type="button" data-ir="2" aria-label="Paso 3"></button></li>
       <li><button type="button" data-ir="3" aria-label="Paso 4"></button></li>
-      <li><button type="button" data-ir="4" aria-label="Paso 5"></button></li>
     </ol>
   </div>
 </section>
@@ -377,6 +401,7 @@ footer{border-top:1px solid var(--linea);padding:40px 0 44px}
      reales de Aroma de Palmera; los precios son un ejemplo de reventa. -->
 <section class="catalogo envoltura" id="catalogo">
   <div>
+    <p class="paso-num"><i>2</i>Mostrá</p>
     <h2>Armá tu catálogo <em>con link.</em></h2>
     <p class="bajada-izq">Escribí el nombre de tu emprendimiento y mirá cómo lo ven tus clientes.</p>
     <label class="campo" for="cat-nombre">El nombre de tu emprendimiento</label>
@@ -402,6 +427,25 @@ footer{border-top:1px solid var(--linea);padding:40px 0 44px}
           <div><img src="https://seubtijmyoahnyspvidq.supabase.co/storage/v1/object/public/productos/870bd264-c99a-42aa-908f-339c1476241f/hwlzqq4dnvu_1789310479532.jpg" alt="" loading="lazy"><b>Billetera premium</b><span>$ 24.000</span></div>
         </div>
         <div class="cat-pedir">Pedir por WhatsApp</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EL NEGOCIO: la misma mecanica de la historia, con un solo paso. -->
+<section class="historia" id="negocio" style="--n:1" aria-label="Llevá tu negocio">
+  <div class="escena envoltura">
+    <div class="textos">
+      <div class="paso activo" data-i="0">
+        <p class="paso-num"><i>3</i>Vendé</p>
+        <h2>Llevá tu negocio <em>en el celu.</em></h2>
+        <p>Ventas, stock, caja, Mercado Libre y Tienda Nube, todo junto.</p>
+        <a class="cta cta--naranja" href="https://negocios.emprendego.com.ar/ejemplo" target="_blank" rel="noopener" data-ga="que_es_paso_demo">Ver un negocio de ejemplo</a>
+      </div>
+    </div>
+    <div class="tel tel-historia" aria-hidden="true">
+      <div class="pantalla">
+        <img class="capa activa" data-i="0" data-desde="0" data-hasta="1150" src="img/que-es/negocio.jpg" width="780" height="4308" alt="" loading="lazy">
       </div>
     </div>
   </div>
@@ -457,9 +501,8 @@ footer{border-top:1px solid var(--linea);padding:40px 0 44px}
 // ===== LA HISTORIA. La seccion es alta y la escena queda fija: el avance del
 // scroll decide el paso, y adentro de cada paso la captura baja como si la
 // persona estuviera usando la app.
-(function(){
-  var hist=document.getElementById("historia");
-  if(!hist)return;
+var irAPaso={};
+document.querySelectorAll(".historia").forEach(function(hist){
   var pasos=[].slice.call(hist.querySelectorAll(".paso"));
   var capas=[].slice.call(hist.querySelectorAll(".capa"));
   var puntos=[].slice.call(hist.querySelectorAll(".puntos button"));
@@ -491,15 +534,40 @@ footer{border-top:1px solid var(--linea);padding:40px 0 44px}
   window.addEventListener("resize",pedir);
   pintar();
 
-  // Los accesos de la portada y los puntos llevan a su paso.
-  function irA(dest){
-    if(dest==="catalogo"){document.getElementById("catalogo").scrollIntoView({behavior:quieto?"auto":"smooth"});return}
+  irAPaso[hist.id]=function(dest){
     var y=hist.getBoundingClientRect().top+window.scrollY+(+dest+.15)/N*recorrido();
     window.scrollTo({top:y,behavior:quieto?"auto":"smooth"});
-  }
-  document.querySelectorAll("[data-ir]").forEach(function(b){
-    b.addEventListener("click",function(){irA(b.getAttribute("data-ir"))});
+  };
+});
+
+// Los accesos de la portada y los puntos llevan a su parte.
+document.querySelectorAll("[data-ir]").forEach(function(b){
+  b.addEventListener("click",function(){
+    var dest=b.getAttribute("data-ir");
+    if(dest==="negocio")irAPaso.negocio(0);
+    else if(dest==="catalogo")document.getElementById("catalogo").scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+    else irAPaso.historia(+dest);
   });
+});
+
+// ===== LA PORTADA: se escribe "remeras" y la lista baja, con capturas reales.
+// Se da una vuelta completa y se repite. Sin movimiento, queda el resultado.
+(function(){
+  var caja=document.querySelector(".tel-hero .pantalla");
+  if(!caja||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  var capas=[].slice.call(caja.querySelectorAll(".capa")),ultima=capas[capas.length-1];
+  var pasos=[[0,1500],[1,700],[2,1700],["baja",5200]],i=0;
+  function ver(k){capas.forEach(function(c,n){c.classList.toggle("activa",n===k)})}
+  function seguir(){
+    var p=pasos[i];i=(i+1)%pasos.length;
+    if(p[0]==="baja")ultima.style.transform="translateY("+(-(window.innerWidth<980?150:+ultima.dataset.baja)*caja.clientWidth/390)+"px)";
+    else{
+      ver(p[0]);
+      if(p[0]===0)setTimeout(function(){ultima.style.transform="none"},300);
+    }
+    setTimeout(seguir,p[1]);
+  }
+  setTimeout(seguir,2200);
 })();
 
 // ===== TEMA: sol = dia, luna = noche (el verde). Se recuerda en este navegador.
