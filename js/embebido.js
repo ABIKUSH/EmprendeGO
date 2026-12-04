@@ -54,14 +54,14 @@
     if (u.hostname === "negocios.emprendego.com.ar") { e.preventDefault(); e.stopPropagation(); avisar({ eg: "negocio" }); }
   }, true);
 
-  // Google en la ventana de arriba. Vuelve a /mercado/ (no a la raiz: ahi el
+  // Google en la ventana de arriba. Vuelve a /mercado/index.html (no a la raiz: ahi el
   // cliente de Negocios intentaria leer un token que no es suyo) y desde ahi
   // a la app; ver el principio de este archivo.
   window.simulateGoogleLogin = async function () {
     try {
       Object.keys(localStorage).filter(function (k) { return k.indexOf("sb-seubtijmyoahnyspvidq-") === 0; })
         .forEach(function (k) { localStorage.removeItem(k); });
-      var r = await sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: ORIGEN + "/mercado/", skipBrowserRedirect: true } });
+      var r = await sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: ORIGEN + "/mercado/index.html", skipBrowserRedirect: true } });
       if (r.error || !r.data || !r.data.url) throw r.error || new Error("sin url");
       window.top.location.href = r.data.url;
     } catch (e) { if (window.showToast) showToast("No se pudo abrir Google. Intente de nuevo."); }
