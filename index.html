@@ -8,6 +8,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <title>EmprendeGO — Proveedores mayoristas de Argentina</title>
 
+<!-- APP UNIFICADA: dentro de la app de EmprendeGO (mismo origen, bajo /mercado/) no se
+     muestran la presentacion ni la bienvenida propias, y el deslizar no se pasa a la app
+     de afuera. Va en el head para que no se vean ni un instante. En la pagina de siempre
+     no hace nada. Ver js/embebido.js. -->
+<script>
+(function(){try{if(window.parent!==window&&window.parent.location.origin===location.origin&&location.pathname.indexOf("/mercado/")===0){document.documentElement.className+=" eg-embebido";var s=document.createElement("style");s.textContent="#splash,#onboarding-overlay{display:none!important}html,body{overscroll-behavior:none}";document.head.appendChild(s);}}catch(e){}})();
+</script>
 <!-- FAVICON (generado por Canvas para máxima compatibilidad) -->
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <script>
@@ -2526,7 +2533,7 @@ const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
 <script src="js/cotizaciones.js?v=20261023-sinmercado"></script>
 <script src="js/catalogo-aviso.js?v=20261124-paso1"></script>
 <script src="js/chat.js?v=20261125-chat5"></script>
-<script src="js/embebido.js?v=20261204-1"></script>
+<script src="js/embebido.js?v=20261204-2"></script>
 <script>
 // Matar cualquier service worker viejo y sus cachés (quedaban sirviendo app.js viejo).
 // La app no usa SW para funcionar; esto evita que los navegadores queden pegados a código viejo.

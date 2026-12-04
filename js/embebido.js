@@ -88,6 +88,11 @@
     });
   }
 
+  // Apenas hay algo dibujado se avisa, para que la app muestre el marco sin
+  // esperar a que terminen de bajar todas las fotos.
+  function pintado() { requestAnimationFrame(function () { requestAnimationFrame(function () { avisar({ eg: "pintado" }); }); }); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", pintado); else pintado();
+
   window.addEventListener("load", function () {
     cargar("unificada/tienda-proveedor.js").then(function () { return cargar("unificada/estilo-app.js"); }).then(function () {
       var go = window.goTo;
