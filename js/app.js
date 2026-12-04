@@ -3192,7 +3192,7 @@ async function sendMsg() {
       });
 
       // Notificar al proveedor por email (fire-and-forget)
-      fetch('/api/notificar-mensaje', {
+      fetch('api/notificar-mensaje', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -4547,7 +4547,7 @@ async function importarDesdeML(btnEl) {
   try {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 15000);
-    const r = await fetch('/api/ml?id=' + itemId, { signal: controller.signal });
+    const r = await fetch('api/ml?id=' + itemId, { signal: controller.signal });
     clearTimeout(timeoutId);
 
     if (!r.ok) {
@@ -5426,7 +5426,7 @@ async function cargarProductosReales() {
     // Devuelve las filas crudas, con la misma forma que el select de abajo, así
     // que el mapeo y el barajado que siguen no cambian en nada.
     try {
-      const r = await fetch('/api/catalogo');
+      const r = await fetch('api/catalogo');
       if (r.ok) {
         const j = await r.json();
         if (Array.isArray(j)) data = j;
@@ -6040,7 +6040,7 @@ function _setMeta(sel, val) { if (val == null) return; const el = document.head.
 function _prodUrl(p) { return location.origin + '/?p=' + encodeURIComponent(p.idReal || p.id); }
 function _setProdSEO(p) {
   try {
-    history.replaceState(null, '', '/?p=' + encodeURIComponent(p.idReal || p.id));
+    history.replaceState(null, '', location.pathname + '?p=' + encodeURIComponent(p.idReal || p.id));
     const titulo = `${p.nombre} — ${p.provNombre} | EmprendeGO`;
     const desc = `${p.nombre} · $${Number(p.precio || 0).toLocaleString('es-AR')} — ${p.provNombre}. Contactá directo por WhatsApp en EmprendeGO.`;
     document.title = titulo;
@@ -7812,7 +7812,7 @@ async function iniciarPagoPro(btnEl) {
   const txtOrig = btn?.textContent;
   if (btn) { btn.disabled = true; btn.textContent = 'Procesando...'; }
   try {
-    const res = await fetch('/api/crear-pago', {
+    const res = await fetch('api/crear-pago', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email: currentUser.email, proveedorId: currentUser.proveedorId })
@@ -7986,7 +7986,7 @@ async function conectarTiendaNube(btn) {
       btn.disabled = false; btn.innerHTML = labelOriginal;
       return;
     }
-    const res = await fetch('/api/tiendanube?action=oauth_url', {
+    const res = await fetch('api/tiendanube?action=oauth_url', {
       method: 'POST',
       headers,
       body: JSON.stringify({ proveedor_id: proveedorId })
@@ -8016,7 +8016,7 @@ async function sincronizarTiendaNube(btn) {
       btn.disabled = false;
       return;
     }
-    const res = await fetch('/api/tiendanube?action=sync', {
+    const res = await fetch('api/tiendanube?action=sync', {
       method: 'POST',
       headers,
       body: JSON.stringify({ proveedor_id: proveedorId })
@@ -8212,7 +8212,7 @@ async function conectarMercadoLibre(btn) {
       btn.disabled = false; btn.innerHTML = labelOriginal;
       return;
     }
-    const res = await fetch('/api/ml?action=oauth_url', {
+    const res = await fetch('api/ml?action=oauth_url', {
       method: 'POST',
       headers,
       body: JSON.stringify({ proveedor_id: proveedorId })
@@ -8243,7 +8243,7 @@ async function sincronizarMercadoLibre(btn) {
       btn.disabled = false; btn.innerHTML = labelOriginal;
       return;
     }
-    const res = await fetch('/api/ml?action=sync', {
+    const res = await fetch('api/ml?action=sync', {
       method: 'POST',
       headers,
       body: JSON.stringify({ proveedor_id: proveedorId })

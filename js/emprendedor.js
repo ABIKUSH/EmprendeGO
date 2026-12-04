@@ -438,7 +438,7 @@
     let fromMarket = false;
     // 1) Tendencias del mercado (ML vía backend /api/ml?action=trends). Nunca rompe.
     try {
-      const r = await fetch('/api/ml?action=trends', { headers: { Accept: 'application/json' } });
+      const r = await fetch('api/ml?action=trends', { headers: { Accept: 'application/json' } });
       if (r.ok) {
         const j = await r.json();
         if (j && Array.isArray(j.trends) && j.trends.length) {
@@ -523,7 +523,7 @@
     //    tendencias generales por tendencias del rubro.
     let terms = [], alcanceRubro = false, deltaRubro = null;
     try {
-      const r = await fetch('/api/ml?action=trends&rubro=' + encodeURIComponent(key), { headers: { Accept: 'application/json' } });
+      const r = await fetch('api/ml?action=trends&rubro=' + encodeURIComponent(key), { headers: { Accept: 'application/json' } });
       if (r.ok) {
         const j = await r.json();
         if (j && Array.isArray(j.trends) && j.trends.length && j.alcance === 'rubro') {

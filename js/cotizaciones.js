@@ -3822,7 +3822,7 @@
         .order('created_at', { ascending: false }).limit(1);
       if (error || !data || !data[0] || !data[0].id) return;
 
-      fetch('/api/notificar-mensaje?action=wa_pedido', {
+      fetch('api/notificar-mensaje?action=wa_pedido', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ solicitud_id: data[0].id })
       }).catch(() => { });
@@ -4946,7 +4946,7 @@
       // Mismo aviso por mail que en una cotizacion normal: se dispara y se
       // sigue de largo. Si el mail falla, la respuesta ya esta guardada.
       try {
-        fetch('/api/notificar-mensaje?action=cotizacion', {
+        fetch('api/notificar-mensaje?action=cotizacion', {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ solicitud_id: s.id })
         }).catch(() => { });
@@ -5074,7 +5074,7 @@
       // El backend decide si corresponde mandarlo (baja, enfriamiento, y que
       // la cotizacion exista de verdad); desde aca solo se pasa el id.
       try {
-        fetch('/api/notificar-mensaje?action=cotizacion', {
+        fetch('api/notificar-mensaje?action=cotizacion', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ solicitud_id: s.id })

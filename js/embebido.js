@@ -1,0 +1,109 @@
+// MODO EMBEBIDO (app unificada, 2026-12). El marketplace adentro de la app de
+// EmprendeGO, que lo sirve en /mercado/ desde el MISMO origen.
+//
+// ⚠️ EN LA PAGINA DE SIEMPRE ESTE ARCHIVO NO HACE NADA. Sale en la primera
+// linea si no esta adentro de un marco del mismo origen y bajo /mercado/. Asi
+// se puede publicar antes del lanzamiento sin tocar a nadie.
+//
+// Lo que hace adentro:
+//  - esconde los menus propios (el menu es el de la app de afuera);
+//  - obedece {ir} y {buscar} que manda ese menu, y avisa en que pantalla esta;
+//  - avisa cada pedido enviado ({eg:"pedido"}) para que la app lo cargue en
+//    Compras; el pedido sale IGUAL por el camino de siempre (WhatsApp + tabla);
+//  - el ingreso con Google corre en la ventana de arriba: Google no se deja
+//    abrir dentro de un marco;
+//  - carga el diseno nuevo de tienda, producto y carrito (carpeta unificada/).
+(function () {
+  "use strict";
+  var embebido = false;
+  try {
+    embebido = window.parent !== window &&
+      window.parent.location.origin === location.origin &&
+      location.pathname.indexOf("/mercado/") === 0;
+  } catch (e) { embebido = false; }
+  if (!embebido) return;
+
+  var ORIGEN = location.origin;
+  function avisar(dato) { try { window.parent.postMessage(dato, ORIGEN); } catch (e) { } }
+  document.documentElement.classList.add("eg-embebido");
+  try { localStorage.setItem("eg_onboarding_done", "1"); } catch (e) { }
+
+  var estilo = document.createElement("style");
+  estilo.textContent =
+    "#desktop-sidebar,.navbar,#mobile-drawer,#drawer-overlay,.hamburger-btn,.ca-fondo{display:none!important}" +
+    "body,body.sidebar-collapsed{padding-left:0!important;margin-left:0!important;padding-bottom:0!important}" +
+    ".screen{margin-left:0!important;left:0!important}";
+  document.head.appendChild(estilo);
+  ["unificada/tienda-proveedor.css", "unificada/estilo-app.css"].forEach(function (h) {
+    var l = document.createElement("link"); l.rel = "stylesheet"; l.href = h; document.head.appendChild(l);
+  });
+
+  // Los links a Negocios no navegan el marco: la app ya es Negocios.
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[href]");
+    if (!a) return;
+    var u; try { u = new URL(a.href, location.href); } catch (x) { return; }
+    if (u.hostname === "negocios.emprendego.com.ar") { e.preventDefault(); e.stopPropagation(); avisar({ eg: "negocio" }); }
+  }, true);
+
+  // Google en la ventana de arriba. Vuelve a la raiz de la app, que le pasa el
+  // #access_token a este marco (ver MercadoEmbebido en la app).
+  window.simulateGoogleLogin = async function () {
+    try {
+      Object.keys(localStorage).filter(function (k) { return k.indexOf("sb-seubtijmyoahnyspvidq-") === 0; })
+        .forEach(function (k) { localStorage.removeItem(k); });
+      var r = await sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: ORIGEN + "/", skipBrowserRedirect: true } });
+      if (r.error || !r.data || !r.data.url) throw r.error || new Error("sin url");
+      window.top.location.href = r.data.url;
+    } catch (e) { if (window.showToast) showToast("No se pudo abrir Google. Intente de nuevo."); }
+  };
+
+  function ir(d) {
+    if (d === "cotizaciones" && window.abrirCotizaciones) return window.abrirCotizaciones();
+    if (window.goTo) window.goTo(d);
+  }
+  window.addEventListener("message", function (e) {
+    if (e.origin !== ORIGEN || e.source !== window.parent || !e.data) return;
+    if (typeof e.data.ir === "string") ir(e.data.ir);
+    if (typeof e.data.buscar === "string") {
+      ir("buscar");
+      var q = document.getElementById("searchInput");
+      if (q) { q.value = e.data.buscar; if (window.applySearchInput) applySearchInput(); }
+    }
+  });
+
+  function cargar(src) {
+    return new Promise(function (ok) {
+      var s = document.createElement("script"); s.src = src; s.onload = s.onerror = function () { ok(); };
+      document.body.appendChild(s);
+    });
+  }
+
+  window.addEventListener("load", function () {
+    cargar("unificada/tienda-proveedor.js").then(function () { return cargar("unificada/estilo-app.js"); }).then(function () {
+      var go = window.goTo;
+      if (go) window.goTo = function (s) { var r = go.apply(this, arguments); avisar({ eg: "pantalla", cual: s }); return r; };
+      var co = window.abrirCotizaciones;
+      if (co) window.abrirCotizaciones = function () { var r = co.apply(this, arguments); avisar({ eg: "pantalla", cual: "cotizaciones" }); return r; };
+      // Cada pedido que se guarda (por WhatsApp o por chat) se avisa a la app.
+      // Se lee el carrito ANTES de llamar al original, que no lo vacia pero
+      // podria hacerlo en el futuro.
+      var guardar = window.guardarPedido;
+      if (guardar) window.guardarPedido = function () {
+        try {
+          var i0 = carrito[0];
+          if (i0) avisar({ eg: "pedido", pedido: {
+            proveedor: i0.provNombre, proveedorId: String(i0.provId),
+            items: carrito.map(function (i) {
+              return { id: String(i.producto.idReal || i.producto.id || "").replace(/^real_/, ""), nombre: i.producto.nombre,
+                precio: Number(i.producto.precio) || 0, cantidad: i.cantidad, foto: i.producto.imgUrl || "" };
+            })
+          } });
+        } catch (e) { }
+        return guardar.apply(this, arguments);
+      };
+      try { sb.auth.onAuthStateChange(function (evento, sesion) { avisar({ eg: "sesion", conectado: !!sesion }); }); } catch (e) { }
+      avisar({ eg: "listo" });
+    });
+  });
+})();

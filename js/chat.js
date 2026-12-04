@@ -370,7 +370,7 @@
       medir('mensaje_chat', { provider_id: c.provId, con_producto: !!c.productoId });
       // Mismo aviso por correo que mandaba el chat viejo (fire-and-forget).
       try {
-        fetch('/api/notificar-mensaje', {
+        fetch('api/notificar-mensaje', {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ proveedor_id: c.provId, de_nombre: u.name || '', texto: texto })
         }).catch(function () { });
@@ -387,7 +387,7 @@
       var s = await db.auth.getSession();
       var tok = s && s.data && s.data.session && s.data.session.access_token;
       if (!tok) return;
-      fetch('/api/notificar-mensaje?action=wa_chat', {
+      fetch('api/notificar-mensaje?action=wa_chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tok },
         body: JSON.stringify({ proveedor_id: provId })
