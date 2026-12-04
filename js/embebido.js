@@ -38,7 +38,7 @@
 
   var estilo = document.createElement("style");
   estilo.textContent =
-    "#desktop-sidebar,.navbar,#mobile-drawer,#drawer-overlay,.hamburger-btn,.ca-fondo{display:none!important}" +
+    "#desktop-sidebar,.navbar,#mobile-drawer,#drawer-overlay,.hamburger-btn,.ca-fondo,#onboarding-overlay,#ca-aviso{display:none!important}" +
     "body,body.sidebar-collapsed{padding-left:0!important;margin-left:0!important;padding-bottom:0!important}" +
     ".screen{margin-left:0!important;left:0!important}";
   document.head.appendChild(estilo);
