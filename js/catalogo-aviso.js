@@ -164,6 +164,10 @@
   }
 
   function mostrar(momento) {
+    // Dentro de la app de EmprendeGO (modo embebido) este aviso no va: la app
+    // ofrece el catalogo a su manera. Antes se escondia solo con CSS y el aviso
+    // igual se abria invisible y trababa el deslizar (body overflow hidden).
+    if (document.documentElement.classList.contains("eg-embebido")) return false;
     if (abierto || esProveedor() || hayOtraVentana()) return false;
     abierto = true;
     momentoActual = momento;
