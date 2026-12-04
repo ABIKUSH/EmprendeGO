@@ -6040,7 +6040,7 @@ function _setMeta(sel, val) { if (val == null) return; const el = document.head.
 function _prodUrl(p) { return location.origin + '/?p=' + encodeURIComponent(p.idReal || p.id); }
 function _setProdSEO(p) {
   try {
-    history.replaceState(null, '', location.pathname + '?p=' + encodeURIComponent(p.idReal || p.id));
+    history.replaceState(null, '', (location.pathname.indexOf('/mercado/') === 0 ? location.pathname : '/') + '?p=' + encodeURIComponent(p.idReal || p.id));
     const titulo = `${p.nombre} — ${p.provNombre} | EmprendeGO`;
     const desc = `${p.nombre} · $${Number(p.precio || 0).toLocaleString('es-AR')} — ${p.provNombre}. Contactá directo por WhatsApp en EmprendeGO.`;
     document.title = titulo;
