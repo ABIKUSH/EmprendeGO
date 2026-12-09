@@ -24,7 +24,15 @@
   // Vuelta de Google: llega a /mercado/#access_token=… en la ventana de arriba.
   // Se deja que el cliente de siempre guarde la sesion y se vuelve a la app,
   // que muestra el marketplace en su marco. Fuera de /mercado/ no pasa nunca.
+  //
+  // ⚠️ SALVO "OLVIDE MI CONTRASEÑA" (type=recovery). Ahi app.js abre el cartel
+  // para poner la contraseña nueva; si se volviera a la app, la persona quedaria
+  // adentro sin haberla cambiado. Se queda en el marketplace de siempre. El hash
+  // se lee de _cbHash porque app.js (que carga antes) ya lo borro de la barra.
   if (!embebido && window.top === window && location.pathname.indexOf("/mercado/") === 0) {
+    var hashDeLaVuelta = "";
+    try { hashDeLaVuelta = typeof _cbHash === "string" ? _cbHash : location.hash; } catch (e) { hashDeLaVuelta = location.hash; }
+    if (/(^#|&)type=recovery(&|$)/.test(hashDeLaVuelta)) return;
     var volver = function () { location.replace("/"); };
     try { sb.auth.getSession().then(volver, volver); } catch (e) { volver(); }
     return;
