@@ -50,7 +50,20 @@
     "body,body.sidebar-collapsed{padding-left:0!important;margin-left:0!important;padding-bottom:0!important}" +
     ".screen{margin-left:0!important;left:0!important}";
   document.head.appendChild(estilo);
-  ["unificada/tienda-proveedor.css", "unificada/estilo-app.css"].forEach(function (h) {
+  // EL INICIO NUEVO VA CON LLAVE mientras el founder lo prueba (como el chat):
+  // emprendego.com.ar/?inicio=nuevo lo prende en ese navegador, ?inicio=viejo lo
+  // apaga. La app de afuera le pasa al marco la query de su direccion. Se lee
+  // ACA porque el handler de app.js borra la query con su pushState.
+  // Para prenderlo para todos: INICIO_PARA_TODOS = true.
+  var INICIO_PARA_TODOS = false;
+  var inicioNuevo = INICIO_PARA_TODOS;
+  try {
+    var llave = new URLSearchParams(location.search).get("inicio");
+    if (llave === "nuevo") localStorage.setItem("eg_inicio_nuevo", "1");
+    if (llave === "viejo") localStorage.removeItem("eg_inicio_nuevo");
+    inicioNuevo = inicioNuevo || localStorage.getItem("eg_inicio_nuevo") === "1";
+  } catch (e) { }
+  ["unificada/tienda-proveedor.css", "unificada/estilo-app.css"].concat(inicioNuevo ? ["unificada/inicio.css?v=20261210-1"] : []).forEach(function (h) {
     var l = document.createElement("link"); l.rel = "stylesheet"; l.href = h; document.head.appendChild(l);
   });
 
@@ -98,8 +111,21 @@
 
   // Apenas hay algo dibujado se avisa, para que la app muestre el marco sin
   // esperar a que terminen de bajar todas las fotos.
+  // El Inicio nuevo (unificada/inicio.js) se arma ANTES de avisar, para que la
+  // app no muestre un instante el Inicio viejo. Si el archivo no llega en 1,5 s
+  // se avisa igual: mejor el Inicio de siempre que una pantalla en blanco.
   function pintado() { requestAnimationFrame(function () { requestAnimationFrame(function () { avisar({ eg: "pintado" }); }); }); }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", pintado); else pintado();
+  var inicioListo = new Promise(function (ok) {
+    if (!inicioNuevo) return ok();
+    var s = document.createElement("script"); s.src = "unificada/inicio.js?v=20261210-1";
+    s.onload = s.onerror = function () { ok(); };
+    document.body.appendChild(s);
+    setTimeout(ok, 1500);
+  });
+  var domListo = new Promise(function (ok) {
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { ok(); }); else ok();
+  });
+  Promise.all([inicioListo, domListo]).then(pintado).catch(function () { avisar({ eg: "pintado" }); });
 
   window.addEventListener("load", function () {
     cargar("unificada/tienda-proveedor.js").then(function () { return cargar("unificada/estilo-app.js"); }).then(function () {

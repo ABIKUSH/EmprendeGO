@@ -1,0 +1,165 @@
+/* App unificada (modo embebido): el Inicio nuevo del Mercado.
+   Lo arma unificada/inicio.js y solo existe adentro de la app (html.eg-embebido).
+   La pagina de siempre (emprende-go.vercel.app sin marco) no lo carga nunca.
+
+   Vidrio: la receta aprobada (memoria feedback_liquid_glass_receta). Va sobre un
+   fondo fabricado con luces verdes del tono de la casa, porque sobre un color
+   liso el backdrop-filter no hace nada. Lo que refracta es LUZ, no otro color:
+   saturate en 132%, nunca 180%.
+   Letra: Sora (titulos, precios) + Inter, igual que producto, carrito y tienda.
+   El id le gana al override global de styles.css (body * con !important). */
+
+html.eg-embebido #screen-inicio{
+  --egi-marca:#006039;--egi-tinta:#10231a;--egi-gris:#4b6457;--egi-menta:#8ff0c2;--egi-naranja:#ff8a3d;
+  --egi-curva:cubic-bezier(.23,1,.32,1);
+  --egi-vidrio:rgba(255,255,255,.52);--egi-vidrio-verde:rgba(255,255,255,.13);
+  --egi-desenfoque:blur(20px) saturate(132%);
+  background-color:#eef4f0;
+  background-image:
+    radial-gradient(60% 900px at 100% 900px,rgba(0,96,57,.15),rgba(0,96,57,0) 70%),
+    radial-gradient(55% 700px at 0% 1500px,rgba(95,211,157,.22),rgba(95,211,157,0) 70%),
+    radial-gradient(70% 800px at 100% 2300px,rgba(0,96,57,.11),rgba(0,96,57,0) 70%),
+    radial-gradient(60% 700px at 0% 3100px,rgba(95,211,157,.18),rgba(95,211,157,0) 70%);
+  background-repeat:no-repeat;
+}
+html.eg-embebido #screen-inicio .egi-viejo{display:none!important}
+html.eg-embebido #recoBubble{display:none!important}
+
+#eg-inicio,#eg-inicio *{font-family:"Inter",system-ui,sans-serif!important}
+#eg-inicio :is(h1,h2,.egi-sora,.ea-precio){font-family:"Sora","Inter",system-ui,sans-serif!important}
+#eg-inicio{color:var(--egi-tinta);padding-bottom:12px}
+#eg-inicio button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#eg-inicio a{text-decoration:none;-webkit-tap-highlight-color:transparent}
+#eg-inicio :is(button,a,input):focus-visible{outline:2px solid #047857;outline-offset:2px}
+#eg-inicio .egi-toca{transition:transform 160ms var(--egi-curva)}
+#eg-inicio .egi-toca:active{transform:scale(.97)}
+
+/* ── Vidrio ── */
+#eg-inicio .egi-vidrio{position:relative;isolation:isolate;background:var(--egi-vidrio);
+  -webkit-backdrop-filter:var(--egi-desenfoque);backdrop-filter:var(--egi-desenfoque);
+  border:1px solid rgba(255,255,255,.85);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(10,60,40,.07),0 12px 30px -16px rgba(6,50,33,.45)}
+#eg-inicio .egi-vidrio::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
+  background:radial-gradient(125% 95% at 14% -12%,rgba(255,255,255,.75),rgba(255,255,255,0) 55%)}
+
+/* ── La barra de arriba (la de siempre, con el verde del encabezado) ── */
+html.eg-embebido #screen-inicio .topbar{background:transparent;padding:16px 18px 6px;position:relative;z-index:2;min-height:66px;box-sizing:border-box}
+html.eg-embebido #screen-inicio .topbar-logo{font-family:"Sora","Inter",sans-serif!important;font-weight:600;font-size:17px;letter-spacing:-.01em}
+html.eg-embebido #screen-inicio .notif-bell{width:44px;height:44px;border-radius:14px;background:var(--egi-vidrio-verde);
+  -webkit-backdrop-filter:var(--egi-desenfoque);backdrop-filter:var(--egi-desenfoque);
+  border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.28)}
+html.eg-embebido #screen-inicio .topbar-btn{font-family:"Inter",sans-serif!important;font-weight:600;border-radius:999px;min-height:40px;padding:8px 16px}
+
+/* ── Encabezado verde ── */
+#eg-inicio .egi-cab{position:relative;margin-top:-66px;padding:74px 18px 26px;display:flex;flex-direction:column;gap:16px;
+  border-radius:0 0 30px 30px;background-color:var(--egi-marca);
+  background-image:radial-gradient(90% 80% at 92% -10%,rgba(95,211,157,.42),rgba(95,211,157,0) 60%),
+    radial-gradient(70% 60% at -10% 0%,rgba(255,255,255,.10),rgba(255,255,255,0) 60%),
+    radial-gradient(100% 70% at 30% 120%,rgba(0,28,17,.55),rgba(0,28,17,0) 65%);
+  box-shadow:0 18px 40px -24px rgba(0,60,36,.7)}
+#eg-inicio .egi-sello{display:flex;align-items:center;gap:10px;font-size:12.5px;font-weight:600;color:rgba(255,255,255,.88);line-height:1.3}
+#eg-inicio .egi-logos{display:flex;flex:none}
+#eg-inicio .egi-logos>span{width:28px!important;height:28px!important;border:2px solid var(--egi-marca)!important;margin-right:-9px;box-shadow:0 4px 10px -4px rgba(0,0,0,.4)}
+#eg-inicio .egi-logos>span:last-child{margin-right:0}
+#eg-inicio .egi-saludo{margin:0;font-size:14px;color:#cfe6da}
+#eg-inicio h1{margin:4px 0 0;font-weight:600;font-size:26px;line-height:1.22;letter-spacing:-.02em;color:#fff;text-wrap:balance}
+#eg-inicio .egi-resalta{position:relative;display:inline-block;color:var(--egi-menta)}
+#eg-inicio .egi-trazo{position:absolute;left:-2px;bottom:-7px;width:calc(100% + 4px);height:10px;overflow:visible}
+#eg-inicio .egi-trazo path{fill:none;stroke:var(--egi-naranja);stroke-width:3.2;stroke-linecap:round;stroke-dasharray:180;stroke-dashoffset:180;animation:egi-trazar 900ms var(--egi-curva) 350ms forwards}
+@keyframes egi-trazar{to{stroke-dashoffset:0}}
+
+/* El buscador: lo unico solido arriba, para que sea lo primero que se ve. */
+#eg-inicio .egi-buscar{display:flex;align-items:center;gap:10px;height:54px;padding:0 7px 0 16px;border-radius:999px;background:#fff;
+  box-shadow:0 0 0 1px rgba(255,255,255,.6),0 22px 44px -20px rgba(0,0,0,.55);margin:0}
+#eg-inicio .egi-buscar svg{flex:none}
+#eg-inicio .egi-buscar input{flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:16px;color:var(--egi-tinta);padding:0}
+#eg-inicio .egi-buscar input::placeholder{color:#5d7268}
+#eg-inicio .egi-buscar button{flex:none;height:40px;padding:0 16px;border:0;border-radius:999px;background:var(--egi-marca);color:#fff;font-weight:600;font-size:14px}
+
+/* ── Rubros ── */
+#eg-inicio .egi-fila{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:2px 16px 8px;scroll-snap-type:x proximity}
+#eg-inicio .egi-fila::-webkit-scrollbar{display:none}
+#eg-inicio .egi-rubros{padding-top:20px}
+#eg-inicio .egi-rubro{flex:none;width:80px;border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:7px;color:var(--egi-tinta);scroll-snap-align:start}
+#eg-inicio .egi-rubro>span:first-child{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;color:var(--egi-marca)}
+#eg-inicio .egi-rubro>span:last-child{font-size:12px;font-weight:600;line-height:1.2;text-align:center}
+#eg-inicio .egi-rubro:active>span:first-child{background:var(--egi-marca);color:#fff}
+
+/* ── Pida que le coticen ── */
+#eg-inicio .egi-cotizar{display:flex;align-items:center;gap:14px;margin:12px 16px 0;padding:14px 16px;border-radius:22px;color:var(--egi-tinta);background:rgba(255,243,230,.62);width:calc(100% - 32px);text-align:left}
+#eg-inicio .egi-cotizar-ico{flex:none;width:46px;height:46px;border-radius:14px;background:var(--egi-naranja);color:#fff;display:grid;place-items:center;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 10px 20px -10px rgba(200,90,20,.8)}
+#eg-inicio .egi-cotizar b{display:block;font-family:"Sora","Inter",sans-serif!important;font-weight:600;font-size:15px}
+#eg-inicio .egi-cotizar small{display:block;font-size:13px;color:#5a4a3c;margin-top:2px;line-height:1.35}
+#eg-inicio .egi-cotizar>span:nth-child(2){flex:1;min-width:0}
+#eg-inicio #pub-inicio{margin-top:14px}
+
+/* ── Secciones ── */
+#eg-inicio .egi-sec{padding-top:26px}
+#eg-inicio .egi-sec-cab{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:0 16px 12px}
+#eg-inicio h2{margin:0;font-weight:600;font-size:19px;letter-spacing:-.01em;color:var(--egi-tinta)}
+#eg-inicio .egi-ver{border:0;background:none;color:var(--egi-marca);font-weight:700;font-size:14px;min-height:40px;padding:0 2px}
+
+/* Recien llegados: el precio en una pastilla de vidrio sobre la foto. */
+#eg-inicio .egi-nuevo{flex:none;width:152px;border:0;background:none;padding:0;display:flex;flex-direction:column;gap:7px;color:var(--egi-tinta);text-align:left;scroll-snap-align:start}
+#eg-inicio .egi-nuevo-foto{position:relative;display:block;width:152px;height:172px;border-radius:20px;overflow:hidden;background:#e4ebe7;box-shadow:0 14px 28px -18px rgba(6,50,33,.55)}
+#eg-inicio .egi-nuevo-foto img{width:100%;height:100%;object-fit:cover;display:block}
+#eg-inicio .egi-pastilla{position:absolute;left:8px;bottom:8px;padding:6px 10px;border-radius:999px;font-size:14px;color:var(--egi-tinta);background:rgba(255,255,255,.62)}
+#eg-inicio .egi-pastilla .ea-precio,#eg-inicio .egi-pastilla{font-weight:600}
+#eg-inicio .egi-nuevo-nom{font-size:13px;line-height:1.3;height:34px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+#eg-inicio .egi-nuevo-prov{font-size:12px;color:var(--egi-gris);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Mayoristas destacados: UNA superficie de vidrio, filas adentro. */
+#eg-inicio .egi-mayoristas{margin:0 16px;border-radius:22px;overflow:hidden}
+#eg-inicio .egi-may{display:flex;align-items:center;gap:12px;width:100%;padding:13px 14px;border:0;background:none;color:var(--egi-tinta);text-align:left}
+#eg-inicio .egi-may+.egi-may{border-top:1px solid rgba(0,60,36,.08)}
+#eg-inicio .egi-may-av{flex:none;width:46px;height:46px;border-radius:50%;overflow:hidden;display:grid;place-items:center;font-weight:600;font-size:15px;color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 8px 16px -10px rgba(0,0,0,.6)}
+#eg-inicio .egi-may-av img{width:100%;height:100%;object-fit:cover;background:#fff}
+#eg-inicio .egi-may-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+#eg-inicio .egi-may-txt b{display:flex;align-items:center;gap:6px;font-weight:700;font-size:15px;min-width:0}
+#eg-inicio .egi-may-txt b span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#eg-inicio .egi-may-txt b svg{flex:none}
+#eg-inicio .egi-may-txt small{font-size:13px;color:var(--egi-gris);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Para su negocio: la grilla de siempre (renderHomeGrid), con otra cara. */
+#eg-inicio #home-marketplace-section{padding:26px 16px 0!important}
+#eg-inicio #home-marketplace-section>div:first-child{margin-bottom:12px!important}
+#eg-inicio #home-marketplace-section>div:first-child>div{font-family:"Sora","Inter",sans-serif!important;font-weight:600!important;font-size:19px!important;letter-spacing:-.01em;color:var(--egi-tinta)!important}
+#eg-inicio #home-marketplace-section>div:first-child>span{font-weight:700!important;font-size:14px!important}
+#eg-inicio .prod-inicio-card{border:0;border-radius:20px;background:#fff;box-shadow:0 0 0 1px rgba(0,60,36,.06),0 16px 30px -22px rgba(6,50,33,.6);transition:transform 160ms var(--egi-curva)}
+#eg-inicio .prod-inicio-card:active{transform:scale(.97)}
+#eg-inicio .prod-inicio-badge{border-radius:999px!important;padding:4px 9px!important;font-weight:600!important;font-size:11px!important;color:var(--egi-tinta)!important;background:rgba(255,255,255,.62)!important;
+  -webkit-backdrop-filter:var(--egi-desenfoque);backdrop-filter:var(--egi-desenfoque);border:1px solid rgba(255,255,255,.85);box-shadow:inset 0 1px 0 rgba(255,255,255,.95)}
+#eg-inicio .prod-inicio-name{font-family:"Inter",sans-serif!important;font-weight:500;font-size:13px;color:var(--egi-tinta);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#eg-inicio .prod-inicio-price{font-family:"Sora","Inter",sans-serif!important;font-weight:600;font-size:17px;color:var(--egi-tinta);letter-spacing:-.02em}
+#eg-inicio #home-ver-mas-btn{border-radius:999px!important;border:0!important;background:rgba(0,96,57,.10)!important;color:var(--egi-marca)!important;font-weight:700!important}
+
+/* Es mayorista: al final, para el que vende. */
+#eg-inicio .egi-publicar{display:flex;align-items:center;gap:14px;margin:22px 16px 8px;padding:14px 16px;border-radius:22px;color:var(--egi-tinta);width:calc(100% - 32px);text-align:left}
+#eg-inicio .egi-publicar>span:first-child{flex:none;width:44px;height:44px;border-radius:14px;background:rgba(0,96,57,.10);color:var(--egi-marca);display:grid;place-items:center}
+#eg-inicio .egi-publicar b{display:block;font-weight:700;font-size:15px}
+#eg-inicio .egi-publicar small{display:block;font-size:13px;color:var(--egi-gris);margin-top:2px}
+#eg-inicio .egi-publicar>span:nth-child(2){flex:1;min-width:0}
+
+/* Entrada por bloques: solo se mueve. El contenido se ve SIEMPRE, aunque la
+   animacion no corra (pestaña oculta, navegador sin ventana). */
+#eg-inicio .egi-entra{animation:egi-subir 620ms var(--egi-curva) both}
+#eg-inicio .egi-e1{animation-delay:60ms}#eg-inicio .egi-e2{animation-delay:120ms}#eg-inicio .egi-e3{animation-delay:180ms}#eg-inicio .egi-e4{animation-delay:240ms}
+@keyframes egi-subir{from{transform:translateY(14px)}to{transform:none}}
+
+/* Los tres respaldos: se redefinen las variables, no las reglas. */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  html.eg-embebido #screen-inicio{--egi-vidrio:rgba(255,255,255,.92);--egi-vidrio-verde:rgba(255,255,255,.18)}
+}
+@media (prefers-reduced-transparency:reduce){
+  html.eg-embebido #screen-inicio{--egi-vidrio:#fff;--egi-vidrio-verde:rgba(255,255,255,.2);--egi-desenfoque:none}
+}
+@media (prefers-reduced-motion:reduce){
+  #eg-inicio .egi-entra{animation:none}
+  #eg-inicio .egi-trazo path{animation:none;stroke-dashoffset:0}
+  #eg-inicio .egi-toca,#eg-inicio .prod-inicio-card{transition:none}
+}
+@media (min-width:768px){
+  #eg-inicio .egi-cab,#eg-inicio .egi-rubros,#eg-inicio .egi-sec,#eg-inicio .egi-cotizar,#eg-inicio .egi-publicar{max-width:none}
+}
