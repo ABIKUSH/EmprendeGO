@@ -3263,7 +3263,11 @@ async function solicitarRecuperarContrasena(e) {
   const btn = document.getElementById('auth-submit-btn');
   if (btn) btn.disabled = true;
   try {
-    const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: 'https://emprendego.com.ar' });
+    // Dentro de la app unificada (bajo /mercado/) el link tiene que volver a la
+    // misma direccion: con la fija, desde prueba.emprendego.com.ar caia en el
+    // sitio de siempre. Las dos direcciones estan en las Redirect URLs de Supabase.
+    const vuelta = location.pathname.indexOf('/mercado/') === 0 ? location.origin + '/mercado/index.html' : 'https://emprendego.com.ar';
+    const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: vuelta });
     if (error) throw error;
     showAuthSuccess('Te enviamos un link para restablecer tu contraseña. Revisá tu casilla (también spam).');
   } catch (err) {
@@ -3289,6 +3293,10 @@ async function reenviarConfirmacion(e) {
 function mostrarModalNuevaContrasena() {
   const el = document.getElementById('nuevaPasswordModal');
   if (!el) return;
+  // ⚠️ La bienvenida (z-index 9999) tapaba este cartel cuando el link se abria
+  // en un navegador que nunca habia entrado (el Safari del celular, desde el
+  // mail): la persona quedaba adentro sin poner la contraseña nueva.
+  try { cerrarOnboarding(); } catch (e) { }
   document.getElementById('nueva-password-input').value = '';
   document.getElementById('nueva-password-confirm').value = '';
   document.getElementById('nueva-password-error').style.display = 'none';
@@ -3320,6 +3328,9 @@ async function submitNuevaContrasena(e) {
     document.getElementById('nuevaPasswordModal').classList.remove('open');
     document.body.style.overflow = '';
     showToast('Contraseña actualizada correctamente.');
+    // En la app unificada el link deja a la persona en /mercado/ suelto (ver
+    // js/embebido.js): con la contraseña ya cambiada, vuelve a la app.
+    if (window.top === window && location.pathname.indexOf('/mercado/') === 0) setTimeout(() => location.replace('/'), 1200);
   } catch (err) {
     showErr('No se pudo actualizar la contraseña. Intentá de nuevo.');
     btn.disabled = false; btn.textContent = 'Guardar contraseña';
