@@ -6253,15 +6253,19 @@ async function cargarConversaciones() {
     const badge = document.getElementById('msgs-badge');
     if (badge) badge.classList.toggle('show', totalNoLeidos > 0);
 
+    // ⚠️ de_nombre y texto los escribe el COMPRADOR: todo pasa por escHtml. Y el
+    // nombre NO va adentro del onclick (el navegador deshace el escape antes de
+    // correr el JS): se pasa la posicion y el nombre sale de esta lista.
+    window._convsBandeja = convs.map(c => c.nombre);
     egSkFin(el, convs.map((c, i) => {
-      const ini = c.nombre.substring(0, 2).toUpperCase();
+      const ini = escHtml(c.nombre.substring(0, 2).toUpperCase());
       const ultimo = c.ultimo;
-      const preview = (ultimo.texto || '').replace(/\n/g, ' ').substring(0, 50) + (ultimo.texto && ultimo.texto.length > 50 ? '...' : '');
+      const preview = escHtml((ultimo.texto || '').replace(/\n/g, ' ').substring(0, 50) + (ultimo.texto && ultimo.texto.length > 50 ? '...' : ''));
       const tiempo = timeAgo(new Date(ultimo.created_at));
-      return `<div class="conv-item ${c.noLeidos > 0 ? 'unread' : ''}" onclick="abrirConvProveedor('${c.nombre.replace(/'/g, "\'")}')">
+      return `<div class="conv-item ${c.noLeidos > 0 ? 'unread' : ''}" onclick="abrirConvProveedor(window._convsBandeja[${i}])">
         <div class="conv-avatar">${ini}</div>
         <div class="conv-info">
-          <div class="conv-name">${c.nombre}</div>
+          <div class="conv-name">${escHtml(c.nombre)}</div>
           <div class="conv-preview">${preview}</div>
         </div>
         <div class="conv-meta">
@@ -6482,10 +6486,10 @@ function renderCarrito() {
   itemsEl.innerHTML = carrito.map((item, idx) => `
     <div class="carrito-item">
       <div style="width:42px;height:42px;border-radius:10px;background:#F3F4F6;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden">
-        ${item.producto.imgUrl ? `<img src="${item.producto.imgUrl}" style="width:100%;height:100%;object-fit:cover;border-radius:10px">` : `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D1D5DB" stroke-width="1.5"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>`}
+        ${item.producto.imgUrl ? `<img src="${escHtml(item.producto.imgUrl)}" style="width:100%;height:100%;object-fit:cover;border-radius:10px">` : `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D1D5DB" stroke-width="1.5"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>`}
       </div>
       <div class="carrito-item-info">
-        <div class="carrito-item-name">${item.producto.nombre}</div>
+        <div class="carrito-item-name">${escHtml(item.producto.nombre)}</div>
         <div class="carrito-item-price">$${Number(item.producto.precio).toLocaleString('es-AR')} c/u · Total: $${Number(item.producto.precio * item.cantidad).toLocaleString('es-AR')}</div>
       </div>
       <div class="carrito-qty">
@@ -6719,7 +6723,7 @@ async function cargarPedidosRecientes() {
     }
     egSkFin(el, pedidosCache.map((p, idx) => {
       const items = (() => { try { return JSON.parse(p.items); } catch (e) { return []; } })();
-      const resumen = items.map(i => `${i.nombre} x${i.cantidad}`).join(', ');
+      const resumen = escHtml(items.map(i => `${i.nombre} x${i.cantidad}`).join(', '));
       const fecha = new Date(p.created_at);
       const hace = Math.floor((Date.now() - fecha) / 60000);
       const tiempo = hace < 60 ? 'Hace ' + hace + ' min' : hace < 1440 ? 'Hace ' + Math.floor(hace / 60) + 'h' : fecha.toLocaleDateString('es-AR');
@@ -6727,8 +6731,8 @@ async function cargarPedidosRecientes() {
       const label = ESTADO_LABEL[p.estado] || p.estado;
       return `<div onclick="abrirDetallePedido(${idx})" style="background:white;border-radius:12px;padding:14px;border:1.5px solid #eee;cursor:pointer">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-          <div style="font-size:.82rem;font-weight:800;color:#111">${p.comprador_nombre || 'Comprador'}</div>
-          <span style="font-size:.65rem;font-weight:800;background:${color}22;color:${color};padding:2px 8px;border-radius:20px">${label}</span>
+          <div style="font-size:.82rem;font-weight:800;color:#111">${escHtml(p.comprador_nombre || 'Comprador')}</div>
+          <span style="font-size:.65rem;font-weight:800;background:${color}22;color:${color};padding:2px 8px;border-radius:20px">${escHtml(label)}</span>
         </div>
         <div style="font-size:.75rem;color:#555;margin-bottom:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${resumen}</div>
         <div style="display:flex;justify-content:space-between;align-items:center">
@@ -6773,8 +6777,8 @@ function abrirDetallePedido(idx) {
   // Comprador
   document.getElementById('pedido-det-comprador').innerHTML = `
     <div style="font-size:.7rem;color:#999;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px">Comprador</div>
-    <div style="font-size:.88rem;font-weight:800;color:#111">${p.comprador_nombre || 'Anónimo'}</div>
-    ${p.comprador_email ? `<div style="font-size:.75rem;color:#666;margin-top:2px">${p.comprador_email}</div>` : ''}
+    <div style="font-size:.88rem;font-weight:800;color:#111">${escHtml(p.comprador_nombre || 'Anónimo')}</div>
+    ${p.comprador_email ? `<div style="font-size:.75rem;color:#666;margin-top:2px">${escHtml(p.comprador_email)}</div>` : ''}
     ${p.comprador_whatsapp ? `<a href="https://wa.me/${normalizarWAArg(p.comprador_whatsapp)}" target="_blank" style="display:inline-flex;align-items:center;gap:5px;font-size:.78rem;color:#16A34A;font-weight:800;margin-top:4px;text-decoration:none"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.148-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>${escHtml(p.comprador_whatsapp)}</a>` : ''}
     <div style="font-size:.72rem;color:#999;margin-top:4px">${fecha}</div>
   `;
@@ -6784,8 +6788,8 @@ function abrirDetallePedido(idx) {
     <div style="font-size:.7rem;color:#999;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px">Productos</div>
     ${items.map(i => `<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #f0f0f0">
       <div>
-        <div style="font-size:.82rem;font-weight:700;color:#111">${i.nombre}</div>
-        <div style="font-size:.72rem;color:#999">x${i.cantidad} · $${Number(i.precio).toLocaleString('es-AR')} c/u</div>
+        <div style="font-size:.82rem;font-weight:700;color:#111">${escHtml(i.nombre)}</div>
+        <div style="font-size:.72rem;color:#999">x${escHtml(i.cantidad)} ·$${Number(i.precio).toLocaleString('es-AR')} c/u</div>
       </div>
       <div style="font-size:.88rem;font-weight:900;color:#006039">$${Number(i.subtotal).toLocaleString('es-AR')}</div>
     </div>`).join('')}
@@ -6868,11 +6872,11 @@ async function verPedidosArchivados() {
     <span onclick="cargarPedidosRecientes()" style="color:#006039;cursor:pointer">← Ver activos</span>
   </div>` + pedidosCache.map((p, idx) => {
     const items = (() => { try { return JSON.parse(p.items); } catch (e) { return []; } })();
-    const resumen = items.map(i => `${i.nombre} x${i.cantidad}`).join(', ');
+    const resumen = escHtml(items.map(i => `${i.nombre} x${i.cantidad}`).join(', '));
     const fecha = new Date(p.created_at).toLocaleDateString('es-AR');
     return `<div onclick="abrirDetallePedido(${idx})" style="background:#f8f8f8;border-radius:12px;padding:14px;border:1.5px solid #eee;cursor:pointer;opacity:.8">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
-        <div style="font-size:.82rem;font-weight:800;color:#555">${p.comprador_nombre || 'Comprador'}</div>
+        <div style="font-size:.82rem;font-weight:800;color:#555">${escHtml(p.comprador_nombre || 'Comprador')}</div>
         <span style="font-size:.65rem;color:#999;font-weight:700">${fecha}</span>
       </div>
       <div style="font-size:.72rem;color:#999;margin-bottom:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${resumen}</div>
