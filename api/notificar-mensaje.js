@@ -44,6 +44,10 @@ export default async function handler(req, res) {
   // PROVEEDOR cuando un comprador le manda un mensaje por el chat interno.
   if (req.query?.action === 'wa_chat') return handlerWaChat(req, res);
 
+  // Rama de "le respondieron por el chat" (?action=mail_chat): correo al
+  // COMPRADOR cuando el proveedor le contesta. Es la vuelta de la de arriba.
+  if (req.query?.action === 'mail_chat') return handlerMailChat(req, res);
+
   // Endpoint público que dispara emails: limitar para evitar spam masivo.
   if (!applyRateLimit(req, res, { bucket: 'notificar', limit: 10, windowMs: 60000 })) return;
 
@@ -2813,4 +2817,234 @@ async function cerrarAvisoChat(headers, id, campos) {
       body: JSON.stringify(campos)
     });
   } catch (e) { console.error('[wa-chat] no se pudo cerrar el aviso:', e.message); }
+}
+
+/* =====================================================================
+   CORREO AL COMPRADOR CUANDO EL PROVEEDOR LE RESPONDE  (?action=mail_chat)
+   2026-12-10
+   =====================================================================
+
+   La vuelta de wa_chat. Sin esto el chat pierde respuestas: el comprador
+   escribe, se va, el proveedor contesta y el comprador no se entera nunca.
+   Con WhatsApp eso no pasaba porque la respuesta le llega al telefono.
+
+   Va por CORREO y no por WhatsApp porque del comprador tenemos el email (entra
+   con Google) y no el telefono, y porque no necesita plantilla de Meta.
+
+   QUIEN PUEDE DISPARARLO. Lo llama js/chat.js despues de que el PROVEEDOR
+   guarda un mensaje. Endpoint publico, asi que no se le cree nada al cuerpo:
+     - se exige la sesion (Bearer de Supabase) y el proveedor_id tiene que ser
+       de esa sesion (proveedores.email = email de la sesion, la misma regla
+       que la policy msg_insert);
+     - tiene que existir un mensaje real del proveedor a ESE comprador en los
+       ultimos 10 minutos. El texto del correo sale de esa fila, no del request.
+   Nadie puede usar esto para mandarle un correo a una direccion cualquiera.
+
+   NO MOLESTAR (decidirMailChat, exportada para las pruebas):
+     - Se espera unos segundos antes de mirar: si el comprador tiene la
+       conversacion abierta, el chat marca el mensaje como leido en ese rato
+       y el correo no sale.
+     - Un correo por conversacion cada 30 min como maximo (indice unico con
+       ventana de 30 min, la fila se RESERVA antes de mandar).
+     - Si ya le avisamos y el comprador no volvio a escribir desde entonces,
+       no se le insiste: a lo sumo uno cada 24 h.
+     - Tope diario global CHAT_MAIL_MAX_DIA: Resend gratis corta en 100 por dia
+       y esa cuota la comparten todos los correos de EmprendeGO.
+     - La baja por email_optouts se respeta (la misma de Cotizaciones).
+   ===================================================================== */
+const CHAT_MAIL_VENTANA_MIN = 30;
+const CHAT_MAIL_RECIENTE_MIN = 10;
+const CHAT_MAIL_MAX_DIA = 40;
+
+export function ventanaMailChat(fecha) {
+  return Math.floor((fecha ? fecha.getTime() : Date.now()) / (CHAT_MAIL_VENTANA_MIN * 60 * 1000));
+}
+
+/* Decide si sale el correo. Devuelve null si sale, o el motivo por el que no.
+   msgs: los ultimos mensajes de la conversacion, del mas nuevo al mas viejo.
+   previos: correos de esta conversacion en las ultimas 24 h (sin los fallidos).
+   enviadosHoy: cuantos correos de este tipo salieron hoy en total. */
+export function decidirMailChat({ msgs, previos, enviadosHoy, ahora }) {
+  const t = ahora || Date.now();
+  const desde = t - CHAT_MAIL_RECIENTE_MIN * 60 * 1000;
+  const lista = Array.isArray(msgs) ? msgs : [];
+  const delProv = lista.filter(m => m.de_tipo === 'proveedor' && new Date(m.created_at).getTime() >= desde);
+  if (!delProv.length) return 'sin_mensaje';
+  if (!delProv.some(m => !m.leido)) return 'leido';
+
+  const prev = Array.isArray(previos) ? previos : [];
+  const hace30 = t - CHAT_MAIL_VENTANA_MIN * 60 * 1000;
+  if (prev.some(a => new Date(a.created_at).getTime() >= hace30)) return 'agrupado';
+  // Ya le avisamos y no volvio a escribir: no se le insiste (ventana de 24 h).
+  const ultimoAviso = prev.reduce((mx, a) => Math.max(mx, new Date(a.created_at).getTime()), 0);
+  const delComprador = lista.find(m => m.de_tipo === 'usuario');
+  const ultimoComprador = delComprador ? new Date(delComprador.created_at).getTime() : 0;
+  if (ultimoAviso && ultimoAviso > ultimoComprador) return 'ya_avisado';
+
+  if ((Number(enviadosHoy) || 0) >= CHAT_MAIL_MAX_DIA) return 'tope_diario';
+  return null;
+}
+
+const esperar = ms => new Promise(r => setTimeout(r, ms));
+
+async function handlerMailChat(req, res) {
+  if (!applyRateLimit(req, res, { bucket: 'mail-chat', limit: 20, windowMs: 60000 })) return;
+  const saltear = (motivo) => res.status(200).json({ ok: true, skipped: motivo });
+
+  const { proveedor_id } = req.body || {};
+  const comprador = String(req.body?.usuario_email || '').trim().toLowerCase();
+  if (!esUUID(proveedor_id) || !emailValido(comprador)) return res.status(400).json({ error: 'missing fields' });
+
+  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!serviceKey || !SUPABASE_BASE) return res.status(500).json({ error: 'server config error' });
+  const resendKey = process.env.RESEND_API_KEY;
+  if (!resendKey) return saltear('sin_resend');
+
+  // 1) Quien llama: la sesion del proveedor, no el cuerpo.
+  const raw = req.headers.authorization || '';
+  const jwt = raw.startsWith('Bearer ') ? raw.slice(7).trim() : '';
+  if (!jwt) return res.status(401).json({ error: 'no autorizado' });
+  let emailSesion = '';
+  try {
+    const u = await fetch(`${SUPABASE_BASE}/auth/v1/user`, { headers: { apikey: serviceKey, Authorization: `Bearer ${jwt}` } });
+    if (!u.ok) return res.status(401).json({ error: 'no autorizado' });
+    emailSesion = String((await u.json())?.email || '').toLowerCase().trim();
+  } catch (e) { return res.status(401).json({ error: 'no autorizado' }); }
+  if (!emailSesion) return res.status(401).json({ error: 'no autorizado' });
+
+  const headers = { apikey: serviceKey, Authorization: `Bearer ${serviceKey}` };
+
+  try {
+    // 2) El proveedor tiene que ser de esa sesion.
+    const pRes = await fetch(
+      `${SUPABASE_BASE}/rest/v1/proveedores?id=eq.${encodeURIComponent(proveedor_id)}&select=id,nombre,email&limit=1`,
+      { headers });
+    const p = pRes.ok ? ((await pRes.json()) || [])[0] : null;
+    if (!p || String(p.email || '').toLowerCase().trim() !== emailSesion) {
+      return res.status(403).json({ error: 'no autorizado' });
+    }
+    if (comprador === emailSesion) return saltear('propio');
+
+    // 3) Unos segundos para que, si el comprador esta mirando, el chat lo
+    //    marque como leido. Configurable solo para las pruebas.
+    const espera = Number(process.env.CHAT_MAIL_ESPERA_MS ?? 5000);
+    if (espera > 0) await esperar(espera);
+
+    // 4) La conversacion, del mas nuevo al mas viejo.
+    const mRes = await fetch(
+      `${SUPABASE_BASE}/rest/v1/mensajes?proveedor_id=eq.${encodeURIComponent(proveedor_id)}` +
+      `&usuario_email=eq.${encodeURIComponent(comprador)}` +
+      `&select=de_tipo,texto,leido,created_at&order=created_at.desc&limit=30`, { headers });
+    if (!mRes.ok) return saltear('sin_mensaje');
+    const msgs = (await mRes.json()) || [];
+
+    // 5) Baja del comprador.
+    const outRes = await fetch(
+      `${SUPABASE_BASE}/rest/v1/email_optouts?email=eq.${encodeURIComponent(comprador)}&select=email&limit=1`, { headers });
+    if (!outRes.ok) return saltear('sin_bajas');
+    if ((await outRes.json())?.[0]) return saltear('dado_de_baja');
+
+    // 6) Bitacora: lo de esta conversacion (24 h) y el total de hoy.
+    const hace24 = new Date(Date.now() - 24 * 3600 * 1000).toISOString();
+    const aRes = await fetch(
+      `${SUPABASE_BASE}/rest/v1/avisos_chat_mail?proveedor_id=eq.${encodeURIComponent(proveedor_id)}` +
+      `&usuario_email=eq.${encodeURIComponent(comprador)}&created_at=gte.${encodeURIComponent(hace24)}` +
+      `&estado=neq.fallo&select=created_at&limit=50`, { headers });
+    if (!aRes.ok) {
+      console.warn('[mail-chat] falta correr sql/2026-12-10_aviso_chat_mail.sql');
+      return saltear('sin_bitacora');
+    }
+    const previos = (await aRes.json()) || [];
+    const hRes = await fetch(
+      `${SUPABASE_BASE}/rest/v1/avisos_chat_mail?created_at=gte.${encodeURIComponent(inicioDelDiaAR())}` +
+      `&estado=neq.fallo&select=id&limit=1`, { headers: { ...headers, Prefer: 'count=exact' } });
+    // Si no se puede contar, no se manda: el tope protege la cuota de todos.
+    if (!hRes.ok) return saltear('sin_bitacora');
+    const rango = hRes.headers?.get?.('content-range') || '';
+    const enviadosHoy = Number(rango.split('/')[1]) || 0;
+
+    const motivo = decidirMailChat({ msgs, previos, enviadosHoy });
+    if (motivo) return saltear(motivo);
+
+    // 7) El comprador en usuarios: sin id no hay link de baja, y sin link de
+    //    baja no se manda.
+    const uRes = await fetch(
+      `${SUPABASE_BASE}/rest/v1/usuarios?email=eq.${encodeURIComponent(comprador)}&select=id&limit=1`, { headers });
+    const usuarioId = uRes.ok ? ((await uRes.json()) || [])[0]?.id : null;
+    if (!usuarioId) return saltear('sin_usuario');
+
+    // 8) Reserva: el 409 del indice unico es el anti-duplicado real.
+    const r = await fetch(`${SUPABASE_BASE}/rest/v1/avisos_chat_mail`, {
+      method: 'POST',
+      headers: { ...headers, 'Content-Type': 'application/json', Prefer: 'return=representation' },
+      body: JSON.stringify({ proveedor_id, usuario_email: comprador, ventana: ventanaMailChat(), estado: 'reservado' })
+    });
+    if (r.status === 409) return saltear('agrupado');
+    if (!r.ok) { console.error('[mail-chat] no se pudo reservar:', r.status, await r.text()); return saltear('sin_bitacora'); }
+    const reservaId = (await r.json())?.[0]?.id || null;
+
+    // 9) El correo. El texto es el ultimo mensaje del proveedor sin leer.
+    const ultimo = msgs.find(m => m.de_tipo === 'proveedor' && !m.leido) || msgs.find(m => m.de_tipo === 'proveedor');
+    const texto = String(ultimo?.texto || '').replace(/\s+/g, ' ').trim();
+    const textoCorto = texto.length > 280 ? texto.slice(0, 277) + '...' : texto;
+    const nombre = String(p.nombre || 'El proveedor').slice(0, 80);
+    const verUrl = `${APP_URL}/?ir=mensajes&chat=nuevo&conv=${encodeURIComponent(proveedor_id)}`;
+    const unsubUrl = `${APP_URL}/api/unsub?u=${encodeURIComponent(usuarioId)}&c=chat`;
+    const VERDE = '#006039';
+
+    const emailRes = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${resendKey}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        from: 'EmprendeGO <notificaciones@emprendego.com.ar>',
+        to: [comprador],
+        subject: `${nombre} le respondió en EmprendeGO`,
+        headers: {
+          'List-Unsubscribe': `<${unsubUrl}>`,
+          'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click'
+        },
+        html: `
+          <div style="font-family:Arial,Helvetica,sans-serif;max-width:520px;margin:0 auto;padding:24px;background:#f4f5f3;">
+            <div style="background:#fff;border-radius:14px;padding:30px 28px;">
+              <div style="font-family:Georgia,'Times New Roman',serif;font-size:19px;font-weight:700;color:${VERDE};margin-bottom:20px;">EmprendeGO</div>
+              <h2 style="margin:0 0 10px;font-size:19px;color:#2c3330;">${escHtml(nombre)} le respondió</h2>
+              <p style="margin:0 0 16px;font-size:14.5px;line-height:1.6;color:#5c6661;">
+                Tiene una respuesta nueva en su conversación con este proveedor.
+              </p>
+              ${textoCorto ? `<p style="margin:0 0 24px;padding:14px 16px;background:#f4f5f3;border-radius:10px;font-size:14.5px;line-height:1.55;color:#2c3330;">${escHtml(textoCorto)}</p>` : ''}
+              <a href="${verUrl}" style="display:inline-block;background:${VERDE};color:#fff;padding:13px 26px;border-radius:10px;text-decoration:none;font-weight:700;font-size:14.5px;">
+                Ver la respuesta
+              </a>
+            </div>
+            <p style="margin-top:20px;font-size:12px;color:#9aa5a0;text-align:center;line-height:1.5;">
+              Recibe este correo porque le escribió a un proveedor en EmprendeGO.<br>
+              <a href="${unsubUrl}" style="color:#9aa5a0;">Dejar de recibir estos avisos</a>
+            </p>
+          </div>`
+      })
+    });
+
+    if (!emailRes.ok) {
+      const err = await emailRes.json().catch(() => ({}));
+      console.error('[mail-chat] Resend rechazo:', JSON.stringify(err));
+      await cerrarAvisoMail(headers, reservaId, { estado: 'fallo', error: String(err?.message || `http_${emailRes.status}`).slice(0, 500) });
+      return res.status(200).json({ ok: false, error: 'envio_fallido' });
+    }
+    await cerrarAvisoMail(headers, reservaId, { estado: 'enviado' });
+    return res.status(200).json({ ok: true, enviado: true });
+  } catch (e) {
+    console.error('[mail-chat] error inesperado:', e.message);
+    return res.status(200).json({ ok: false, error: 'interno' });
+  }
+}
+
+async function cerrarAvisoMail(headers, id, campos) {
+  if (!id) return;
+  try {
+    await fetch(`${SUPABASE_BASE}/rest/v1/avisos_chat_mail?id=eq.${encodeURIComponent(id)}`, {
+      method: 'PATCH',
+      headers: { ...headers, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+      body: JSON.stringify(campos)
+    });
+  } catch (e) { console.error('[mail-chat] no se pudo cerrar el aviso:', e.message); }
 }

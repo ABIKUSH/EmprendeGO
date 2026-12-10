@@ -39,6 +39,13 @@
   } catch (e) { }
   var irMensajes = false;
   try { irMensajes = new URLSearchParams(location.search).get('ir') === 'mensajes'; } catch (e) { }
+  // ?conv=<proveedor_id> lo agrega el correo de "le respondio": abre esa
+  // conversacion directo en vez de la lista.
+  var irConv = null;
+  try {
+    var qc = new URLSearchParams(location.search).get('conv') || '';
+    if (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(qc)) irConv = qc;
+  } catch (e) { }
   var activo = CHAT_PARA_TODOS;
   try { activo = activo || localStorage.getItem(CLAVE) === '1'; } catch (e) { }
   if (!activo) return;
@@ -389,7 +396,26 @@
         }).catch(function () { });
       } catch (e) { }
       avisarPorWhatsapp(c.provId);
+    } else if (c.rol === 'proveedor') {
+      avisarAlComprador(c.provId, c.email);
     }
+  }
+
+  // Correo al comprador cuando el proveedor le responde. El servidor decide
+  // si sale (espera unos segundos por si esta mirando, agrupa, topes, baja).
+  // keepalive: el pedido sigue aunque el proveedor cierre la pestaña.
+  async function avisarAlComprador(provId, email) {
+    try {
+      var db = cliente(); if (!db || !db.auth) return;
+      var s = await db.auth.getSession();
+      var tok = s && s.data && s.data.session && s.data.session.access_token;
+      if (!tok) return;
+      fetch('api/notificar-mensaje?action=mail_chat', {
+        method: 'POST', keepalive: true,
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tok },
+        body: JSON.stringify({ proveedor_id: provId, usuario_email: email })
+      }).catch(function () { });
+    } catch (e) { }
   }
 
   // El servidor decide si sale (agrupa, topes, horario, baja). Va con la
@@ -834,7 +860,15 @@
     cerrarConversacion();
     if (clave) {
       conectar(); recontar();
-      if (irMensajes) { irMensajes = false; setTimeout(function () { if (window.goTo) window.goTo('mensajes'); }, 300); }
+      if (irMensajes) {
+        irMensajes = false;
+        var conv = irConv; irConv = null;
+        setTimeout(function () {
+          var u1 = usuario();
+          if (conv && u1 && !(u1.proveedorId && String(u1.proveedorId) === conv)) abrirChatDirectoNuevo(conv);
+          else if (window.goTo) window.goTo('mensajes');
+        }, 300);
+      }
     }
     else { desconectar(); S.noLeidosComprador = 0; S.provEsperando = 0; pintarContadores(); }
   }
