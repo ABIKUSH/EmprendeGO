@@ -54,8 +54,9 @@
   // emprendego.com.ar/?inicio=nuevo lo prende en ese navegador, ?inicio=viejo lo
   // apaga. La app de afuera le pasa al marco la query de su direccion. Se lee
   // ACA porque el handler de app.js borra la query con su pushState.
-  // Para prenderlo para todos: INICIO_PARA_TODOS = true.
-  var INICIO_PARA_TODOS = false;
+  // PRENDIDO PARA TODOS el 2026-12-10 con el OK del founder. Para volver al
+  // Inicio viejo: INICIO_PARA_TODOS = false (con true, ?inicio=viejo no alcanza).
+  var INICIO_PARA_TODOS = true;
   var inicioNuevo = INICIO_PARA_TODOS;
   try {
     var llave = new URLSearchParams(location.search).get("inicio");

@@ -440,8 +440,11 @@
        aunque pidiera serif). Novedades resuelve lo mismo de esta forma. */
     #screen-cotizaciones{
       --cz-naranja:#FF6B00;--cz-naranja-soft:#FF8A33;--cz-naranja-luz:#FFC79A;
-      --cz-serif:'Fraunces',Georgia,'Times New Roman',serif;
-      --cz-mono:ui-monospace,'SF Mono','Cascadia Mono',Menlo,Consolas,monospace;
+      /* Letra (2026-12-10): la misma del Inicio nuevo, Sora en titulos y
+         cifras + Inter en el resto. Antes era Fraunces + una mono. Los
+         nombres de las variables quedaron por historia. */
+      --cz-serif:'Sora','Inter',system-ui,sans-serif;
+      --cz-mono:'Inter',system-ui,sans-serif;
 
       /* ---- LIQUID GLASS ----
          El tinte NO es un gris neutro: sale del verde de marca. Sobre los
@@ -1045,6 +1048,8 @@
       border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.09);
       color:#fff;margin-bottom:22px;
     }
+    #screen-cotizaciones,#screen-cotizaciones *{font-family:var(--cz-mono) !important}
+    #screen-cotizaciones :is(h1,h2,h3,.cz-h1,.cz-cifra,.cz-titulo,.cz-dem-tit,.cz-ok-tit){font-family:var(--cz-serif) !important}
     #screen-cotizaciones .cz-eyebrow{
       align-self:flex-start;display:inline-flex;align-items:center;gap:7px;
       border-radius:999px;padding:6px 12px;
@@ -1056,11 +1061,11 @@
       width:6px;height:6px;border-radius:50%;background:var(--cz-naranja);flex-shrink:0;
     }
     #screen-cotizaciones .cz-h1{
-      font-family:var(--cz-serif) !important;font-size:clamp(1.7rem,6.8vw,2.2rem);font-weight:900;
+      font-family:var(--cz-serif) !important;font-size:clamp(1.7rem,6.8vw,2.2rem);font-weight:700;
       line-height:1.02;letter-spacing:-.03em;color:#fff;margin:14px 0 0;text-wrap:balance;
     }
     #screen-cotizaciones .cz-h1 em{
-      font-style:italic;font-weight:700;color:var(--cz-naranja-soft);
+      font-style:normal;font-weight:700;color:var(--cz-naranja-soft);
     }
     #screen-cotizaciones .cz-bajada{
       margin:12px 0 0;font-size:.95rem;line-height:1.55;
@@ -1200,7 +1205,7 @@
     }
     #screen-cotizaciones .cz-cifra{
       font-family:var(--cz-serif) !important;
-      font-size:clamp(1.9rem,8vw,2.3rem);font-weight:900;line-height:.9;
+      font-size:clamp(1.9rem,8vw,2.3rem);font-weight:700;line-height:.9;
       letter-spacing:-.04em;color:#fff;font-variant-numeric:tabular-nums;
     }
     #screen-cotizaciones .cz-cifra-lab{
@@ -1853,7 +1858,7 @@
 
         <p class="cz-bajada cz-sube" style="--d:220ms">${prov
         ? 'Los emprendedores publican lo que necesitan comprar. Usted manda su precio y compite por el pedido, sin salir a buscar clientes.'
-        : 'En vez de escribirle a diez proveedores uno por uno, publica una sola vez y ellos le mandan su precio, su mínimo y su tiempo de entrega.'}</p>
+        : 'En vez de escribirle a diez proveedores uno por uno, publique una sola vez y ellos le mandan su precio, su mínimo y su tiempo de entrega.'}</p>
 
         <div class="cz-pasos">
           ${pasos.map((p, i) => `<div class="cz-paso${i === 2 ? ' tres' : ''} cz-sube" style="--d:${300 + i * 70}ms">
