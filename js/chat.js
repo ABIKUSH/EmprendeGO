@@ -124,7 +124,8 @@
     pestanaBandeja: 'sin',
     autoPestana: true,
     recontarT: null,
-    pintados: {}
+    pintados: {},
+    dormirT: null        // suelta realtime con la pestana escondida
   };
 
   /* ================================================================
@@ -253,6 +254,17 @@
     if (forzarAbajo || cercaDelFondo) el.scrollTop = el.scrollHeight;
   }
 
+  // El catalogo de app.js le pone "real_" adelante al id de cada producto
+  // ('real_' + p.id). La columna mensajes.producto_id es uuid: con el prefijo
+  // la base rechaza el mensaje ENTERO (22P02, "No enviado"), visto el
+  // 2026-12-10. Aca se limpia, y si no queda un uuid valido el mensaje sale
+  // igual, sin producto: nunca se pierde un mensaje por la ficha.
+  var UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+  function idProducto(x) {
+    var v = String(x == null ? '' : x).trim().replace(/^real_/, '');
+    return UUID.test(v) ? v : null;
+  }
+
   /* ---------------- abrir una conversacion ---------------- */
   async function abrirConversacion(datos) {
     var u = usuario(), db = cliente();
@@ -264,7 +276,7 @@
       rol: datos.rol, provId: String(datos.provId), email: String(datos.email || '').toLowerCase(),
       nombreOtro: datos.nombreOtro || (datos.rol === 'comprador' ? 'Proveedor' : 'Comprador'),
       logo: datos.logo || '', rubro: datos.rubro || '', verificado: !!datos.verificado,
-      productoId: datos.productoId || null, producto: null, msgs: [], cargando: true, tipeando: false
+      productoId: idProducto(datos.productoId), producto: null, msgs: [], cargando: true, tipeando: false
     };
     var ta = $('chat-inp'); if (ta) { ta.value = ''; autoAlto(); }
     pintarCabecera(); pintarFicha(); pintarRapidas();
@@ -353,7 +365,8 @@
     if (!reuso) c.msgs.push(m);
     pintarMensajes(true);
     var fila = { proveedor_id: c.provId, de_tipo: m.de_tipo, de_nombre: u.name || '', usuario_email: c.email, texto: texto, leido: false };
-    if (c.productoId) fila.producto_id = c.productoId;
+    var pid = idProducto(c.productoId);
+    if (pid) fila.producto_id = pid;
     var r;
     try { r = await db.from('mensajes').insert(fila).select('id,created_at').single(); } catch (e) { r = { error: e }; }
     if (r.error || !r.data) {
@@ -494,9 +507,21 @@
     }, 8000);
   }
 
+  // Con la pestana escondida mas de un minuto se suelta la conexion en tiempo
+  // real (2026-12-10). El plan gratis de Supabase admite 200 a la vez, y un
+  // celular guardado en el bolsillo no necesita ocupar una. Al volver se
+  // reconecta, y conectar() recarga la conversacion abierta, asi que no se
+  // pierde nada de lo que llego mientras tanto.
+  var DORMIR_MS = 60000;
   document.addEventListener('visibilitychange', function () {
-    if (document.hidden) return;
-    if (S.conv) cargarConversacion(false);
+    if (document.hidden) {
+      if (S.dormirT) clearTimeout(S.dormirT);
+      S.dormirT = setTimeout(function () { S.dormirT = null; if (document.hidden) desconectar(); }, DORMIR_MS);
+      return;
+    }
+    if (S.dormirT) { clearTimeout(S.dormirT); S.dormirT = null; }
+    if (!S.canal && S.claveSesion) conectar();
+    else if (S.conv) cargarConversacion(false);
     recontarPronto();
   });
 
@@ -761,7 +786,7 @@
   window.sendMsg = enviarDesdeCaja;
   window.volverChat = volver;
   window.detChatProd = function () {
-    try { if (productoActual) abrirChatDirectoNuevo(productoActual.provId, productoActual.id); } catch (e) { }
+    try { if (productoActual) abrirChatDirectoNuevo(productoActual.provId, productoActual.idReal || productoActual.id); } catch (e) { }
   };
 
   // goTo: al pasar por las fichas se muestran los botones "Enviar mensaje"

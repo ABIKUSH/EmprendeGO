@@ -64,7 +64,7 @@
     if (llave === "viejo") localStorage.removeItem("eg_inicio_nuevo");
     inicioNuevo = inicioNuevo || localStorage.getItem("eg_inicio_nuevo") === "1";
   } catch (e) { }
-  ["unificada/tienda-proveedor.css", "unificada/estilo-app.css", "unificada/panel.css?v=20261210-1"].concat(inicioNuevo ? ["unificada/inicio.css?v=20261210-1"] : []).forEach(function (h) {
+  ["unificada/tienda-proveedor.css", "unificada/estilo-app.css", "unificada/panel.css?v=20261210-2"].concat(inicioNuevo ? ["unificada/inicio.css?v=20261210-1"] : []).forEach(function (h) {
     var l = document.createElement("link"); l.rel = "stylesheet"; l.href = h; document.head.appendChild(l);
   });
 

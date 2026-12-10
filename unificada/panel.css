@@ -13,3 +13,14 @@ html.eg-embebido :is(#misProductosModal,#pedidoDetalleModal,#provMsgListModal,#p
 }
 /* Fraunces se pedia en 800-900; en Sora ese peso empasta. */
 html.eg-embebido #screen-perfil :is(h1,h2,h3,h4,.perfil-name,.dash-info h3,.dash-stat-val,.dash-stat-num,.dash-consultas-num){font-weight:700!important}
+
+/* Chat interno: la lista del comprador, la bandeja del proveedor y la
+   conversacion, con la misma letra. */
+html.eg-embebido :is(#screen-chat,#screen-mensajes,#screen-cx-bandeja),
+html.eg-embebido :is(#screen-chat,#screen-mensajes,#screen-cx-bandeja) *{
+  font-family:"Inter",system-ui,sans-serif!important;
+}
+html.eg-embebido :is(#screen-chat,#screen-mensajes,#screen-cx-bandeja) :is(.cx-head .n,.cx-nom,.cx-lista-vacia b,.topbar-logo){
+  font-family:"Sora","Inter",system-ui,sans-serif!important;
+  letter-spacing:-.01em;
+}
