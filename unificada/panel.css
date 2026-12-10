@@ -1,0 +1,15 @@
+/* Panel de la cuenta (emprendedor y proveedor) con la letra del Inicio nuevo
+   y de Cotizaciones: Sora en titulos y cifras, Inter para leer (2026-12-10).
+   Solo modo embebido. El id le gana al override global de styles.css
+   (body * con !important); las clases de titulo le ganan a la regla de "*". */
+html.eg-embebido :is(#screen-perfil,#misProductosModal,#pedidoDetalleModal,#provMsgListModal,#provChatModal,#addProdModal,#editProdModal),
+html.eg-embebido :is(#screen-perfil,#misProductosModal,#pedidoDetalleModal,#provMsgListModal,#provChatModal,#addProdModal,#editProdModal) *{
+  font-family:"Inter",system-ui,sans-serif!important;
+}
+html.eg-embebido #screen-perfil :is(h1,h2,h3,h4,.perfil-name,.dash-info h3,.dash-stat-val,.dash-stat-num,.dash-consultas-num,.dash-card-tit,.dash-action-tit,.acc-cta-tit,.acc-pro-tit),
+html.eg-embebido :is(#misProductosModal,#pedidoDetalleModal,#provMsgListModal,#provChatModal,#addProdModal,#editProdModal) :is(h1,h2,h3,h4,.modal-header>div:first-child){
+  font-family:"Sora","Inter",system-ui,sans-serif!important;
+  letter-spacing:-.01em;
+}
+/* Fraunces se pedia en 800-900; en Sora ese peso empasta. */
+html.eg-embebido #screen-perfil :is(h1,h2,h3,h4,.perfil-name,.dash-info h3,.dash-stat-val,.dash-stat-num,.dash-consultas-num){font-weight:700!important}
