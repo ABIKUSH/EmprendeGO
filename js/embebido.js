@@ -67,8 +67,9 @@
   // BUSCAR NUEVO VA CON LLAVE mientras el founder lo prueba (2026-12-11):
   // emprendego.com.ar/?diseno=nuevo lo prende en ese navegador, ?diseno=viejo
   // lo apaga. No se usa ?buscar= porque ya es el deep-link que abre Buscar con
-  // un texto. Para prenderlo para todos: BUSCAR_PARA_TODOS = true.
-  var BUSCAR_PARA_TODOS = false;
+  // un texto. PRENDIDO PARA TODOS el 2026-12-11 con el OK del founder. Para
+  // volver al Buscar viejo: BUSCAR_PARA_TODOS = false.
+  var BUSCAR_PARA_TODOS = true;
   var buscarNuevo = false;
   try {
     var llaveDiseno = new URLSearchParams(location.search).get("diseno");
