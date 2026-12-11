@@ -86,7 +86,7 @@
       var r = await sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: ORIGEN + "/mercado/index.html", skipBrowserRedirect: true } });
       if (r.error || !r.data || !r.data.url) throw r.error || new Error("sin url");
       window.top.location.href = r.data.url;
-    } catch (e) { if (window.showToast) showToast("No se pudo abrir Google. Intente de nuevo."); }
+    } catch (e) { if (window.showToast) showToast("No se pudo abrir Google. Intentá de nuevo."); }
   };
 
   function ir(d) {
@@ -118,7 +118,7 @@
   function pintado() { requestAnimationFrame(function () { requestAnimationFrame(function () { avisar({ eg: "pintado" }); }); }); }
   var inicioListo = new Promise(function (ok) {
     if (!inicioNuevo) return ok();
-    var s = document.createElement("script"); s.src = "unificada/inicio.js?v=20261210-1";
+    var s = document.createElement("script"); s.src = "unificada/inicio.js?v=20261211-vos";
     s.onload = s.onerror = function () { ok(); };
     document.body.appendChild(s);
     setTimeout(ok, 1500);
@@ -129,7 +129,7 @@
   Promise.all([inicioListo, domListo]).then(pintado).catch(function () { avisar({ eg: "pintado" }); });
 
   window.addEventListener("load", function () {
-    cargar("unificada/tienda-proveedor.js").then(function () { return cargar("unificada/estilo-app.js"); }).then(function () {
+    cargar("unificada/tienda-proveedor.js").then(function () { return cargar("unificada/estilo-app.js?v=20261211-vos"); }).then(function () {
       var go = window.goTo;
       if (go) window.goTo = function (s) { var r = go.apply(this, arguments); avisar({ eg: "pantalla", cual: s }); return r; };
       var co = window.abrirCotizaciones;

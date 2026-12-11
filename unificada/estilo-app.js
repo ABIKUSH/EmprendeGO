@@ -7,6 +7,8 @@
   // Como Mercado Libre: los centavos chiquitos y arriba, y si no hay, no se muestran.
   function precio(n) {
     n = Number(n) || 0;
+    // $0 o negativo: mal cargado. No se muestra "$ 0".
+    if (n <= 0) return '<span class="ea-precio ea-precio-consultar">Consultar precio</span>';
     var entero = Math.floor(n), cent = Math.round((n - entero) * 100);
     return '<span class="ea-precio">$ ' + entero.toLocaleString("es-AR") + (cent ? "<sup>" + String(cent).padStart(2, "0") + "</sup>" : "") + "</span>";
   }
@@ -35,13 +37,13 @@
     var b = ev.target.closest("[data-ea]"); if (!b) return;
     cantidad = Math.max(1, Math.min(999, cantidad + (b.dataset.ea === "+" ? 1 : -1))); $("ea-cant").textContent = cantidad; pintarBoton();
   });
-  function pintarBoton() { if (productoActual) boton.innerHTML = "Agregar al pedido <b>" + precio(productoActual.precio * cantidad) + "</b>"; }
+  function pintarBoton() { if (productoActual) boton.innerHTML = Number(productoActual.precio) > 0 ? "Agregar al pedido <b>" + precio(productoActual.precio * cantidad) + "</b>" : "Agregar al pedido"; }
   var abrirProd = window.abrirDetalleProd;
   window.abrirDetalleProd = function (id) {
     abrirProd(id);
     var p = productoActual; if (!p) return;
     cantidad = 1; $("ea-cant").textContent = 1; pintarBoton();
-    $("prod-det-price").innerHTML = precio(p.precio) + '<small>por unidad</small>';
+    $("prod-det-price").innerHTML = precio(p.precio) + (Number(p.precio) > 0 ? '<small>por unidad</small>' : '');
     $("prod-det-min").textContent = disponible(p);
     var atras = pantalla.querySelector(".prod-det-back"); if (atras) { atras.innerHTML = svg("atras"); atras.setAttribute("aria-label", "Volver"); }
   };
@@ -71,7 +73,7 @@
           '<div class="ea-stepper ea-chico"><button type="button" onclick="cambiarCantidad(' + n + ',-1)" aria-label="' + (i.cantidad === 1 ? "Quitar" : "Una menos") + '">' + svg(i.cantidad === 1 ? "tacho" : "menos") + '</button><output>' + i.cantidad + '</output><button type="button" onclick="cambiarCantidad(' + n + ',1)" aria-label="Una más">' + svg("mas") + "</button></div></div>" +
           '<b class="ea-car-linea">' + precio(i.producto.precio * i.cantidad) + "</b></li>";
       }).join("") + "</ul>" +
-      '<div class="ea-car-pie"><div class="ea-car-total"><span>Total estimado</span>' + precio(total) + '</div><p>El mayorista le confirma precio, stock y envío.</p>' +
+      '<div class="ea-car-pie"><div class="ea-car-total"><span>Total estimado</span>' + precio(total) + '</div><p>El mayorista te confirma precio, stock y envío.</p>' +
       '<button type="button" class="ea-car-enviar" id="tp-enviar">Enviar pedido</button><button type="button" class="ea-car-vaciar" onclick="limpiarCarrito()">Vaciar pedido</button></div>';
     $("tp-enviar").onclick = function () { if (window.tpEnviarPedido) window.tpEnviarPedido(this); };
   };

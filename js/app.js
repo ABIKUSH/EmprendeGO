@@ -676,9 +676,9 @@ function egAvisoBusqueda(res, original) {
   const orig = escHtml(egTrim(original));
   const usado = escHtml(res.termino);
   const texto = res.modo === 'corregido'
-    ? `No encontramos nada con <strong>${orig}</strong>. Le mostramos resultados para <strong>${usado}</strong>.`
+    ? `No encontramos nada con <strong>${orig}</strong>. Te mostramos resultados para <strong>${usado}</strong>.`
     : res.modo === 'tokens'
-      ? `No hay coincidencias exactas con <strong>${orig}</strong>. Le mostramos lo que contiene todas esas palabras.`
+      ? `No hay coincidencias exactas con <strong>${orig}</strong>. Te mostramos lo que contiene todas esas palabras.`
       : `No hay coincidencias exactas con <strong>${orig}</strong>. Estos son los resultados más parecidos.`;
   return `<div class="buscar-aviso">${texto}</div>`;
 }
@@ -1336,7 +1336,7 @@ async function renderRatingSummary(provId) {
   // Lista de reseñas
   if (listEl) {
     if (!resenas.length) {
-      egSkFin(listEl, '<p style="font-size:.82rem;color:var(--gray);text-align:center;padding:8px 0">Todavía no tiene reseñas. Sea el primero en dejar una.</p>');
+      egSkFin(listEl, '<p style="font-size:.82rem;color:var(--gray);text-align:center;padding:8px 0">Todavía no tiene reseñas. Sé el primero en dejar una.</p>');
     } else {
       egSkFin(listEl, resenas.slice(0, 5).map(r => {
         const fechaStr = r.fecha ? timeAgo(new Date(r.fecha)) : 'Reciente';
@@ -1361,7 +1361,7 @@ async function renderRatingSummary(provId) {
 let resenaRatingActual = 0;
 function openResenaModal() {
   if (!provActual) return;
-  if (!currentUser) { showToast('Inicie sesión para dejar una reseña'); return; }
+  if (!currentUser) { showToast('Iniciá sesión para dejar una reseña'); return; }
   resenaRatingActual = 0;
   document.getElementById('resena-prov-name').textContent = provActual.nombre;
   // El nombre queda fijado a la cuenta (no editable) para que no se puedan
@@ -1389,10 +1389,10 @@ function setResenaRating(val) {
 }
 
 async function submitResena(btnEl) {
-  if (!currentUser) { showToast('Inicie sesión para dejar una reseña'); return; }
-  if (!resenaRatingActual) { showToast('Elija de 1 a 5 estrellas'); return; }
+  if (!currentUser) { showToast('Iniciá sesión para dejar una reseña'); return; }
+  if (!resenaRatingActual) { showToast('Elegí de 1 a 5 estrellas'); return; }
   const texto = document.getElementById('resena-texto-input').value.trim();
-  if (!texto) { showToast('Cuente cómo fue su experiencia'); return; }
+  if (!texto) { showToast('Contá cómo fue tu experiencia'); return; }
   if (!egBtnCargando(btnEl, 'Publicando…')) return;
 
   // El nombre lo tomamos de la cuenta logueada, NO del input (que es de solo
@@ -1477,7 +1477,8 @@ async function initNotificaciones() {
   const panel = document.getElementById('notifPanel');
   if (panel && panel.style.display === 'block') renderNotifPanel();
 
-  const tieneNoLeidas = notificaciones.some(n => !notifLeidas.has(n.id));
+  // "Sin novedades" es un cartel, no una novedad: no prende el punto.
+  const tieneNoLeidas = notificaciones.some(n => n.id !== 'n-empty' && !notifLeidas.has(n.id));
   document.getElementById('notifDot').classList.toggle('show', tieneNoLeidas);
   const d2 = document.getElementById('notifDot2');
   if (d2) d2.classList.toggle('show', tieneNoLeidas);
@@ -1884,7 +1885,7 @@ function egSkError(ref, msg, reintentar) {
   clearTimeout(el._egSkT); el._egSkT = null;
   el.removeAttribute('aria-busy');
   el.classList.remove('skeleton-out', 'skeleton-stagger');
-  const texto = msg || 'No pudimos cargar esto. Pruebe de nuevo.';
+  const texto = msg || 'No pudimos cargar esto. Probá de nuevo.';
   el.innerHTML = '<div class="eg-carga-error"><p>' + escHtml(texto) + '</p>' +
     (reintentar ? '<button type="button" class="eg-error-btn">Probar de nuevo</button>' : '') +
     '</div>';
@@ -2342,7 +2343,7 @@ function pedirMasCatalogo(id) {
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#006039" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>
     </div>
     <div style="font-family:'Inter',sans-serif;font-size:1.1rem;font-weight:900;color:#1A1A1A;margin-bottom:8px">Listo, ya le avisamos</div>
-    <div style="font-size:.86rem;color:#777;line-height:1.55;margin-bottom:22px">Le dijimos a ${escHtml(nombre)} que hay gente esperando ver más de su catálogo. Si lo necesita cuanto antes, también puede pedírselo por WhatsApp.</div>
+    <div style="font-size:.86rem;color:#777;line-height:1.55;margin-bottom:22px">Le dijimos a ${escHtml(nombre)} que hay gente esperando ver más de su catálogo. Si lo necesitás cuanto antes, también podés pedírselo por WhatsApp.</div>
     <button onclick="document.getElementById('modal-intento-catalogo').remove()" style="width:100%;background:#006039;color:white;border:none;border-radius:14px;padding:15px;font-family:'Inter',sans-serif;font-size:.92rem;font-weight:800;cursor:pointer;margin-bottom:10px">Entendido</button>
     ${btnWA}
   </div>`;
@@ -2535,8 +2536,8 @@ function confirmarPerfilComprador() {
   const inp = document.getElementById('perfil-nombre-input');
   inp?.classList.remove('field-error');
   const nombre = (inp?.value || '').trim();
-  if (!_perfilBorrador.revende) { document.getElementById('perfil-revende-ops')?.classList.add('field-error'); showToast('Indique si es para revender'); return; }
-  if (nombre.length < 2) { document.getElementById('perfil-nombre-input')?.classList.add('field-error'); showToast('Escriba su nombre'); return; }
+  if (!_perfilBorrador.revende) { document.getElementById('perfil-revende-ops')?.classList.add('field-error'); showToast('Indicá si es para revender'); return; }
+  if (nombre.length < 2) { document.getElementById('perfil-nombre-input')?.classList.add('field-error'); showToast('Escribí tu nombre'); return; }
 
   perfilComprador = { revende: _perfilBorrador.revende, nombre };
   try { localStorage.setItem('eg_perfil_comprador', JSON.stringify(perfilComprador)); } catch (e) { }
@@ -2566,15 +2567,15 @@ function saludoComprador() {
 }
 
 function mensajeWAProv(prov) {
-  const nombre = prov?.nombre || 'su negocio';
-  const rubro = prov?.rubro || 'sus productos';
-  return `${saludoComprador()}\nVi ${nombre} en EmprendeGO y me interesan sus precios mayoristas de ${rubro}.`
+  const nombre = prov?.nombre || 'tu negocio';
+  const rubro = prov?.rubro || 'tus productos';
+  return `${saludoComprador()}\nVi ${nombre} en EmprendeGO y me interesan tus precios mayoristas de ${rubro}.`
     + lineaPerfilComprador()
     + `\n¿Cuándo podemos hablar?\n¡Gracias!`;
 }
 
 function mensajeWAProd(prod, prov) {
-  const np = prod?.nombre || 'su producto';
+  const np = prod?.nombre || 'tu producto';
   const precio = prod?.precio ? ' (vi el precio de $' + Number(prod.precio).toLocaleString('es-AR') + ')' : '';
   return `${saludoComprador()}\nVi "${np}"${precio} en EmprendeGO.`
     + lineaPerfilComprador()
@@ -2698,7 +2699,7 @@ async function renderDetalleProductos(proveedorId) {
       ${imgHtml}
       <div style="padding:8px 9px 10px">
         <div style="font-size:.72rem;font-weight:700;color:#111;line-height:1.3;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;min-height:2rem">${escHtml(p.nombre)}</div>
-        <div style="font-size:.85rem;font-weight:900;color:#006039;margin-top:4px">$${Number(p.precio || 0).toLocaleString('es-AR')}</div>
+        <div style="font-size:.85rem;font-weight:900;color:#006039;margin-top:4px">${precioPublico(p.precio)}</div>
         <div style="font-size:.62rem;color:#999;margin-top:2px">${p.stock ? 'Stock: ' + escHtml(String(p.stock)) : 'Consultar'}</div>
       </div>
     </div>`;
@@ -2968,7 +2969,7 @@ async function cargarMensajesUsuario() {
 
   egSkPintar(el, egSkRepetir(skelConversacion(), 4), {
     stagger: true,
-    errorMsg: 'No pudimos cargar sus mensajes.',
+    errorMsg: 'No pudimos cargar tus mensajes.',
     reintentar: cargarMensajesUsuario
   });
 
@@ -3034,7 +3035,7 @@ async function cargarMensajesUsuario() {
     }).join(''));
 
   } catch (e) {
-    egSkError(el, 'No pudimos cargar sus mensajes.', cargarMensajesUsuario);
+    egSkError(el, 'No pudimos cargar tus mensajes.', cargarMensajesUsuario);
   }
 }
 
@@ -3973,11 +3974,11 @@ async function mostrarAvisoIntencion() {
 
     const sustantivo = n === 1 ? 'persona' : 'personas';
     const verbo = capado
-      ? (n === 1 ? 'intentó ver su catálogo completo' : 'intentaron ver su catálogo completo')
-      : (n === 1 ? 'intentó ver más productos suyos' : 'intentaron ver más productos suyos');
+      ? (n === 1 ? 'intentó ver tu catálogo completo' : 'intentaron ver tu catálogo completo')
+      : (n === 1 ? 'intentó ver más productos tuyos' : 'intentaron ver más productos tuyos');
     const desc = capado
-      ? `Este mes. Usted muestra 30 de ${total} productos: los demás no los pudieron ver.`
-      : 'Este mes. Sume más a su catálogo así no pierde esas ventas.';
+      ? `Este mes. Mostrás 30 de ${total} productos: los demás no los pudieron ver.`
+      : 'Este mes. Sumá más a tu catálogo así no perdés esas ventas.';
     const ctaTxt = capado ? 'Mostrar todo con Pro →' : 'Cargar productos →';
     // El CTA lo lleva a su panel para hacerse Pro (no a la pantalla pelada de planes).
     const ctaAccion = `document.getElementById('modal-aviso-intencion').remove();goTo('perfil')`;
@@ -4145,7 +4146,7 @@ async function cargarMisConversaciones() {
   if (!el || !currentUser) return;
   egSkPintar(el, egSkRepetir(skelHistItem(), 3), {
     stagger: true,
-    errorMsg: 'No pudimos cargar sus conversaciones.',
+    errorMsg: 'No pudimos cargar tus conversaciones.',
     reintentar: cargarMisConversaciones
   });
   try {
@@ -4223,7 +4224,7 @@ async function cargarMisConversaciones() {
     }).join(''));
   } catch (e) {
     console.error('Error cargando conversaciones:', e);
-    egSkError(el, 'No pudimos cargar sus conversaciones.', cargarMisConversaciones);
+    egSkError(el, 'No pudimos cargar tus conversaciones.', cargarMisConversaciones);
   }
 }
 function timeAgo(date) {
@@ -4939,8 +4940,7 @@ function goTo(s) {
   if (s === 'perfil' && currentUser?.type === 'user') cargarHistorial();
   if (s === 'favoritos') renderFavs();
   if (s === 'novedades') {
-    const sem = document.getElementById('nv-semana');
-    if (sem) sem.textContent = nvTextoSemana();
+    nvPintarEncabezado();
     nvInitRiel();
     nvActualizarPublicar();
     cargarNovedades();
@@ -5538,6 +5538,13 @@ function abrirDeepLinkProd() {
   setTimeout(() => { try { abrirDetalleProd(p.id); } catch (e) { } }, 60);
 }
 
+// Precio de cara al comprador. Hay productos cargados en $0 (o negativos):
+// "$0" se lee como un error o un regalo; "Consultar precio" es lo que pasa.
+function precioPublico(n) {
+  const v = Number(n);
+  return v > 0 ? '$' + v.toLocaleString('es-AR') : 'Consultar precio';
+}
+
 function renderHomeGrid() {
   const grid = document.getElementById('home-prod-grid');
   const btn = document.getElementById('home-ver-mas-btn');
@@ -5606,7 +5613,7 @@ function renderHomeProdCard(p) {
     </div>
     <div class="prod-inicio-body">
       <div class="prod-inicio-name">${escHtml(p.nombre)}</div>
-      <div class="prod-inicio-price">$${Number(p.precio).toLocaleString('es-AR')}</div>
+      <div class="prod-inicio-price">${precioPublico(p.precio)}</div>
     </div>
     ${provChipHtml(p)}
   </div>`;
@@ -5619,7 +5626,7 @@ function renderProdBuscarCard(p) {
     </div>
     <div style="padding:8px 9px 10px">
       <div style="font-size:.72rem;font-weight:700;color:#111;line-height:1.3;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;min-height:2rem">${escHtml(p.nombre)}</div>
-      <div style="font-size:.85rem;font-weight:900;color:#006039;margin-top:3px">$${Number(p.precio).toLocaleString('es-AR')}</div>
+      <div style="font-size:.85rem;font-weight:900;color:#006039;margin-top:3px">${precioPublico(p.precio)}</div>
     </div>
     ${provChipHtml(p, true)}
   </div>`;
@@ -5779,7 +5786,7 @@ function _drawBuscarGrid(el) {
       </div>
       <div class="body">
         <div class="title">${escHtml(p.nombre)}</div>
-        <div class="price">$${Number(p.precio).toLocaleString('es-AR')}</div>
+        <div class="price">${precioPublico(p.precio)}</div>
       </div>
       ${provChipHtml(p)}
     </div>`);
@@ -5995,7 +6002,7 @@ function abrirDetalleProd(id) {
     <button class="prod-det-fav" id="prod-det-fav-btn" onclick="event.stopPropagation();toggleFav(String(productoActual.provId));">${esFav(String(p.provId)) ? _heartFilled : _heartEmpty}</button>`;
   renderProdThumbs(_imgs);
   document.getElementById('prod-det-name').textContent = p.nombre;
-  document.getElementById('prod-det-price').textContent = '$' + p.precio.toLocaleString('es-AR') + ' por unidad';
+  document.getElementById('prod-det-price').textContent = Number(p.precio) > 0 ? precioPublico(p.precio) + ' por unidad' : 'Consultar precio';
   document.getElementById('prod-det-min').textContent = p.pedido_minimo;
   document.getElementById('prod-det-cat').textContent = p.cat;
   const prov = (proveedoresDB).find(x => String(x.id) === String(p.provId));
@@ -6053,7 +6060,7 @@ function _setProdSEO(p) {
   try {
     history.replaceState(null, '', (location.pathname.indexOf('/mercado/') === 0 ? location.pathname : '/') + '?p=' + encodeURIComponent(p.idReal || p.id));
     const titulo = `${p.nombre} — ${p.provNombre} | EmprendeGO`;
-    const desc = `${p.nombre} · $${Number(p.precio || 0).toLocaleString('es-AR')} — ${p.provNombre}. Contactá directo por WhatsApp en EmprendeGO.`;
+    const desc = `${p.nombre} · ${precioPublico(p.precio)} — ${p.provNombre}. Contactá directo por WhatsApp en EmprendeGO.`;
     document.title = titulo;
     _setMeta('meta[name="description"]', desc);
     _setMeta('meta[property="og:title"]', titulo); _setMeta('meta[property="og:description"]', desc);
@@ -6153,7 +6160,7 @@ function renderProdRelacionados(p) {
       ${imgHtml}
       <div style="padding:8px 9px 10px">
         <div style="font-size:.72rem;font-weight:700;color:#111;line-height:1.3;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;min-height:2rem">${escHtml(pp.nombre)}</div>
-        <div style="font-size:.85rem;font-weight:900;color:#006039;margin-top:4px">$${Number(pp.precio || 0).toLocaleString('es-AR')}</div>
+        <div style="font-size:.85rem;font-weight:900;color:#006039;margin-top:4px">${precioPublico(pp.precio)}</div>
       </div>
     </div>`;
   }).join('');
@@ -6228,7 +6235,7 @@ async function cargarConversaciones() {
   if (!el) return;
   egSkPintar(el, egSkRepetir(skelConvProv(), 4), {
     stagger: true,
-    errorMsg: 'No pudimos cargar su bandeja.',
+    errorMsg: 'No pudimos cargar tu bandeja.',
     reintentar: cargarConversaciones
   });
 
@@ -6287,7 +6294,7 @@ async function cargarConversaciones() {
     }).join(''));
 
   } catch (e) {
-    egSkError(el, 'No pudimos cargar su bandeja.', cargarConversaciones);
+    egSkError(el, 'No pudimos cargar tu bandeja.', cargarConversaciones);
   }
 }
 
@@ -6713,7 +6720,7 @@ async function cargarPedidosRecientes() {
   if (!el || !currentUser?.proveedorId) return;
   egSkPintar(el, egSkRepetir(skelPedido(), 2), {
     stagger: true,
-    errorMsg: 'No pudimos cargar sus pedidos.',
+    errorMsg: 'No pudimos cargar tus pedidos.',
     reintentar: cargarPedidosRecientes
   });
   try {
@@ -6753,7 +6760,7 @@ async function cargarPedidosRecientes() {
       </div>`;
     }).join(''));
   } catch (e) {
-    egSkError(el, 'No pudimos cargar sus pedidos.', cargarPedidosRecientes);
+    egSkError(el, 'No pudimos cargar tus pedidos.', cargarPedidosRecientes);
   }
 }
 
@@ -7903,8 +7910,8 @@ async function toggleBajaInforme(el) {
       .update({ notif_informe: valor }).eq('id', provId);
     if (error) throw error;
     showToast(valor
-      ? 'Listo: le mandamos su resumen todos los lunes'
-      : 'Listo: no le vamos a mandar más el resumen semanal');
+      ? 'Listo: te mandamos tu resumen todos los lunes'
+      : 'Listo: no te vamos a mandar más el resumen semanal');
     renderBajaInforme();
   } catch (e) {
     console.warn('[informe] no se pudo guardar la baja', e);
@@ -7940,7 +7947,7 @@ async function renderTiendaNubeSection() {
   // y cambiaba de "Conectar" a "Sincronizar" delante del proveedor.
   egSkPintar('tn-btn-area', '<div class="skeleton" style="height:41px;border-radius:10px"></div>', {
     timeout: 9000,
-    errorMsg: 'No pudimos consultar su Tienda Nube.',
+    errorMsg: 'No pudimos consultar tu Tienda Nube.',
     reintentar: renderTiendaNubeSection
   });
 
@@ -8180,7 +8187,7 @@ async function renderMercadoLibreSection() {
   // Mismo hueso que el tile de Tienda Nube: 41px de alto, radio 10.
   egSkPintar('ml-btn-area', '<div class="skeleton" style="height:41px;border-radius:10px"></div>', {
     timeout: 9000,
-    errorMsg: 'No pudimos consultar su Mercado Libre.',
+    errorMsg: 'No pudimos consultar tu Mercado Libre.',
     reintentar: renderMercadoLibreSection
   });
 
@@ -8407,6 +8414,11 @@ function renderBannerProDashboard() {
 let novedadesDB = [];
 let novFiltroActual = 'todo';
 let novCargadas = false;
+// Totales de Cotizaciones de los últimos 7 días (novedades_pulso_pedidos):
+// solo números, nunca un pedido. null = no se pudo leer, y no se pinta nada.
+let novPulso = null;
+// Por debajo de esto la tarjeta no sale: un "hubo 1 pedido" juega en contra.
+const NV_PULSO_MINIMO = 3;
 let novIO = null;
 let novRielIO = null;
 
@@ -8446,6 +8458,54 @@ function nvTextoSemana() {
   return `Semana del ${lunes.getDate()} de ${NV_MESES[lunes.getMonth()]}`;
 }
 
+// "Esta semana" solo si lo más nuevo del feed es de los últimos 7 días.
+// Antes lo decía siempre y mostraba piezas de hacía un mes y medio.
+function nvHayDeEstaSemana() {
+  const ult = novedadesDB[0];
+  if (!ult) return false;
+  const t = new Date(ult.publicado_en || ult.created_at).getTime();
+  return Number.isFinite(t) && Date.now() - t < 7 * 864e5;
+}
+
+function nvPintarEncabezado() {
+  const fresco = nvHayDeEstaSemana();
+  const sem = document.getElementById('nv-semana');
+  const tit = document.getElementById('nv-titulo');
+  const punto = document.getElementById('nv-pulso-punto');
+  if (sem) sem.textContent = fresco ? nvTextoSemana() : 'Novedades de los mayoristas';
+  if (tit) tit.innerHTML = fresco ? 'Lo que <em>entró</em> esta semana' : 'Lo último que <em>entró</em>';
+  if (punto) punto.hidden = !fresco;
+}
+
+function nvTarjetaPulso() {
+  const p = novPulso;
+  const total = p && Number(p.total);
+  if (!total || total < NV_PULSO_MINIMO) return '';
+  const rubros = Array.isArray(p.rubros) ? p.rubros : [];
+  const detalle = rubros
+    .filter(r => r && r.rubro && Number(r.n) > 0)
+    .map(r => `${nvEsc(r.rubro)} ${Number(r.n)}`)
+    .join(' · ');
+  const flecha = '<span class="nv-redondel" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>';
+  return `
+    <article class="nv-bandeja nv-nota nv-sube" id="nv-art-pulso">
+      <div class="nv-nucleo">
+        <p class="nv-rotulo">Últimos 7 días</p>
+        <h2>${total} pedidos nuevos en Cotizaciones</h2>
+        ${detalle ? `<p>${detalle}</p>` : ''}
+        <div class="nv-firma">
+          <span>Se actualiza todos los días</span>
+          <button class="nv-leer" onclick="nvAbrirPedidos()">Ver pedidos ${flecha}</button>
+        </div>
+      </div>
+    </article>`;
+}
+
+function nvAbrirPedidos() {
+  if (typeof window.abrirCotizaciones === 'function') window.abrirCotizaciones();
+  else goTo('inicio');
+}
+
 // ── Carga ────────────────────────────────────────────────────────
 async function cargarNovedades(forzar) {
   if (novCargadas && !forzar) return;
@@ -8464,6 +8524,8 @@ async function cargarNovedades(forzar) {
     </div>`).join('');
 
   try {
+    const pulsoP = sb.rpc('novedades_pulso_pedidos')
+      .then(r => (r.error ? null : r.data), () => null);
     const { data, error } = await sb
       .from('novedades')
       .select('id,tipo,titulo,bajada,cuerpo,imagen,sello,proveedor_id,rubro,minimo,descuento,fecha_evento,publicado_en,created_at')
@@ -8471,6 +8533,7 @@ async function cargarNovedades(forzar) {
       .order('created_at', { ascending: false })
       .limit(60);
     if (error) throw error;
+    novPulso = await pulsoP;
 
     novedadesDB = data || [];
 
@@ -8486,6 +8549,7 @@ async function cargarNovedades(forzar) {
     }
 
     novCargadas = true;
+    nvPintarEncabezado();
     renderNovedades();
   } catch (e) {
     console.error('[novedades] carga:', e);
@@ -8536,6 +8600,10 @@ function renderNovedades() {
   }
 
   const tarjetas = lista.map(nvTarjeta);
+  if (novFiltroActual === 'todo') {
+    const pulso = nvTarjetaPulso();
+    if (pulso) tarjetas.unshift(pulso);
+  }
 
   // La caja de publicar también va en el medio: así se entera de que existe
   // sin tener que scrollear hasta el final. Es una celda más de la grilla,

@@ -63,7 +63,7 @@
     '<header class="egi-cab">' +
       '<div class="egi-sello"><span class="egi-logos" id="egi-logos"></span><span>Proveedores verificados en toda Argentina</span></div>' +
       '<div><p class="egi-saludo" id="egi-saludo">' + e(saludo()) + '</p>' +
-      '<h1>¿Qué necesita su <span class="egi-resalta">negocio<svg class="egi-trazo" viewBox="0 0 120 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8 C 30 3, 62 2, 118 6"/></svg></span> hoy?</h1></div>' +
+      '<h1>¿Qué necesita tu <span class="egi-resalta">negocio<svg class="egi-trazo" viewBox="0 0 120 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8 C 30 3, 62 2, 118 6"/></svg></span> hoy?</h1></div>' +
       '<form class="egi-buscar" id="egi-buscar" role="search">' + svg(ICONO.buscar, 20, 2.2).replace('stroke="currentColor"', 'stroke="#006039"') +
         '<input type="search" id="egi-q" placeholder="Productos o mayoristas" aria-label="Buscar productos o mayoristas" enterkeyhint="search" autocomplete="off">' +
         '<button type="submit">Buscar</button></form>' +
@@ -75,7 +75,7 @@
     '</div></nav>' +
     '<button type="button" class="egi-cotizar egi-vidrio egi-toca egi-entra egi-e2" id="egi-cotizar">' +
       '<span class="egi-cotizar-ico">' + svg(ICONO.cotizar) + '</span>' +
-      '<span><b>Pida que le coticen</b><small>Varios mayoristas le pasan precio, mínimo y envío.</small></span>' +
+      '<span><b>Pedí que te coticen</b><small>Varios mayoristas te pasan precio, mínimo y envío.</small></span>' +
       '<span style="color:#a04c0c">' + svg(ICONO.flecha, 18, 2.4) + '</span></button>' +
     '<div id="egi-pub"></div>' +
     '<section class="egi-sec egi-entra egi-e3" id="egi-nuevos-sec" aria-label="Recién llegados" hidden>' +
@@ -87,7 +87,7 @@
     '<div id="egi-grilla"></div>' +
     '<button type="button" class="egi-publicar egi-vidrio egi-toca" id="egi-publicar">' +
       '<span>' + svg(ICONO.tienda) + '</span>' +
-      '<span><b>¿Es mayorista?</b><small>Publique gratis y llegue a miles de emprendedores.</small></span>' +
+      '<span><b>¿Sos mayorista?</b><small>Publicá gratis y llegá a miles de emprendedores.</small></span>' +
       '<span style="color:#006039">' + svg(ICONO.flecha, 18, 2.4) + '</span></button>';
 
   // Va despues de la barra de arriba (logo, avisos, Ingresar), que se queda.
@@ -108,7 +108,7 @@
   if (grilla) {
     document.getElementById("egi-grilla").replaceWith(grilla);
     var titulo = grilla.firstElementChild && grilla.firstElementChild.firstElementChild;
-    if (titulo) titulo.textContent = "Para su negocio";
+    if (titulo) titulo.textContent = "Para tu negocio";
   } else document.getElementById("egi-grilla").remove();
 
   // ── Lo que se toca ──
@@ -149,13 +149,24 @@
 
   // ── Mayoristas destacados: los 4 primeros del orden de siempre (Pro y
   // visitas, cargarProveedores) que tengan productos cargados. ──
+  // La vidriera del Inicio es lo primero que ve el que llega de un anuncio.
+  // Ahí no entra un producto sin foto ni con un precio que parece un error
+  // ($0, $10, zapatillas a $200). En el buscador se siguen viendo todos.
+  var PRECIO_VITRINA_MIN = 500;
+  function aptoVitrina(x) { return !!x.imgUrl && Number(x.precio) >= PRECIO_VITRINA_MIN; }
+
   function pintarMayoristas() {
     var lista = typeof proveedoresDB !== "undefined" ? proveedoresDB : [];
     var prods = typeof getProdLista === "function" ? getProdLista() : [];
     if (!lista.length || !prods.length) return;
-    var cuenta = {};
-    prods.forEach(function (x) { cuenta[x.provId] = (cuenta[x.provId] || 0) + 1; });
-    var top = lista.filter(function (p) { return cuenta[p.id] >= 6; }).slice(0, 4);
+    var cuenta = {}, buenos = {};
+    prods.forEach(function (x) {
+      cuenta[x.provId] = (cuenta[x.provId] || 0) + 1;
+      if (aptoVitrina(x)) buenos[x.provId] = (buenos[x.provId] || 0) + 1;
+    });
+    // Destacado = con logo y al menos 6 productos con foto y precio creíble.
+    // Antes bastaba con tener 6 productos, y el primero salía sin una sola foto.
+    var top = lista.filter(function (p) { return p.logo_url && buenos[p.id] >= 6; }).slice(0, 4);
     if (!top.length) return;
     document.getElementById("egi-may").innerHTML = top.map(function (p) {
       var av = p.logo_url
@@ -191,7 +202,7 @@
     var porProv = {}, elegidos = [];
     for (var i = 0; i < recientes.length && elegidos.length < 10; i++) {
       var p = porId[String(recientes[i].id)];
-      if (!p || !p.imgUrl) continue;
+      if (!p || !aptoVitrina(p)) continue;
       if ((porProv[p.provId] = (porProv[p.provId] || 0) + 1) > 2) continue;
       elegidos.push(p);
     }

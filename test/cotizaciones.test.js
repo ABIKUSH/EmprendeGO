@@ -565,7 +565,7 @@ const proveedor = { type: 'proveedor', name: PROV.nombre, email: 'p@b.com', prov
     const m = montar({ usuario: proveedor, feed: feedMixto, seguidos: ['Mascotas'] });
     await m.abrirFeed();
     const h = m.html();
-    contiene(h, 'No hay pedidos abiertos en sus rubros');
+    contiene(h, 'No hay pedidos abiertos en tus rubros');
     contiene(h, 'Ver todos los pedidos');
     noContiene(h, 'Todavía no hay pedidos abiertos', 'le mintio: hay pedidos, solo que en otros rubros');
   });

@@ -1617,13 +1617,13 @@
       st.notifWa = valor;
       vibrar('success');
       toast(valor
-        ? 'Listo: le avisamos cuando haya pedidos de sus rubros'
-        : 'Listo: no le vamos a mandar más avisos por WhatsApp');
+        ? 'Listo: te avisamos cuando haya pedidos de tus rubros'
+        : 'Listo: no te vamos a mandar más avisos por WhatsApp');
       render();
     } catch (e) {
       console.warn('[cotiz] baja wa', e);
       if (btn) { btn.disabled = false; btn.style.opacity = '1'; }
-      toast('No se pudo guardar. Intente de nuevo.');
+      toast('No se pudo guardar. Intentá de nuevo.');
     }
   };
 
@@ -1839,12 +1839,12 @@
   function pantallaPortada() {
     const prov = esProveedor();
     const pasos = prov
-      ? [['Mire qué se está pidiendo', 'Pedidos reales de emprendedores, con cantidad y zona.'],
-      ['Mande su precio', 'Precio por unidad, mínimo, entrega y formas de pago.'],
-      ['Lo contactan', 'Si le sirve su propuesta, el comprador le escribe.']]
-      : [['Publique su pedido', 'Qué necesita comprar, cuánto y dónde. Un minuto.'],
-      ['Reciba cotizaciones', 'Varios proveedores mayoristas le mandan su precio.'],
-      ['Elija y compre', 'Compare y contacte al que más le conviene.']];
+      ? [['Mirá qué se está pidiendo', 'Pedidos reales de emprendedores, con cantidad y zona.'],
+      ['Mandá tu precio', 'Precio por unidad, mínimo, entrega y formas de pago.'],
+      ['Te contactan', 'Si le sirve tu propuesta, el comprador te escribe.']]
+      : [['Publicá tu pedido', 'Qué necesitás comprar, cuánto y dónde. Un minuto.'],
+      ['Recibí cotizaciones', 'Varios proveedores mayoristas te mandan su precio.'],
+      ['Elegí y comprá', 'Compará y contactá al que más te conviene.']];
 
     return `<div class="cz-portada"><div class="cz-obg"></div>
       <div class="cz-onb">
@@ -1853,12 +1853,12 @@
         <span class="cz-eyebrow cz-sube" style="--d:60ms"><span class="cz-punto"></span> ${prov ? 'Demanda real · en vivo' : 'Pedidos de cotización'}</span>
 
         <h1 class="cz-h1 cz-sube" style="--d:140ms">${prov
-        ? 'Cotice lo que <em>ya le están pidiendo.</em>'
-        : 'Publique su pedido y <em>reciba cotizaciones.</em>'}</h1>
+        ? 'Cotizá lo que <em>ya te están pidiendo.</em>'
+        : 'Publicá tu pedido y <em>recibí cotizaciones.</em>'}</h1>
 
         <p class="cz-bajada cz-sube" style="--d:220ms">${prov
-        ? 'Los emprendedores publican lo que necesitan comprar. Usted manda su precio y compite por el pedido, sin salir a buscar clientes.'
-        : 'En vez de escribirle a diez proveedores uno por uno, publique una sola vez y ellos le mandan su precio, su mínimo y su tiempo de entrega.'}</p>
+        ? 'Los emprendedores publican lo que necesitan comprar. Vos mandás tu precio y competís por el pedido, sin salir a buscar clientes.'
+        : 'En vez de escribirle a diez proveedores uno por uno, publicá una sola vez y ellos te mandan su precio, su mínimo y su tiempo de entrega.'}</p>
 
         <div class="cz-pasos">
           ${pasos.map((p, i) => `<div class="cz-paso${i === 2 ? ' tres' : ''} cz-sube" style="--d:${300 + i * 70}ms">
@@ -1898,22 +1898,22 @@
     if (d && d.intento) {
       return header('Último paso', "cotizIr('publicar')") + `<div style="padding:8px 16px 32px">
         <div style="background:${SOFT};border:1px solid ${BORDE};border-radius:16px;padding:22px;text-align:center">
-          <div style="font-family:'Inter',sans-serif;font-size:1rem;font-weight:800;color:#1A1A1A;margin-bottom:8px">Su pedido está listo</div>
-          <div style="font-size:.85rem;color:#41564C;line-height:1.6;margin-bottom:14px">Solo falta la cuenta: los proveedores necesitan saber quién está pidiendo. Apenas inicie sesión se publica solo.</div>
+          <div style="font-family:'Inter',sans-serif;font-size:1rem;font-weight:800;color:#1A1A1A;margin-bottom:8px">Tu pedido está listo</div>
+          <div style="font-size:.85rem;color:#41564C;line-height:1.6;margin-bottom:14px">Solo falta la cuenta: los proveedores necesitan saber quién está pidiendo. Apenas inicies sesión se publica solo.</div>
           <div style="background:#fff;border:1px solid ${BORDE};border-radius:12px;padding:12px 14px;margin-bottom:18px;text-align:left">
-            <div style="font-size:.7rem;color:${TENUE};margin-bottom:3px">Su pedido</div>
+            <div style="font-size:.7rem;color:${TENUE};margin-bottom:3px">Tu pedido</div>
             <div style="font-family:'Inter',sans-serif;font-size:.86rem;font-weight:700;color:#1A1A1A;line-height:1.4">${esc(d.titulo)}</div>
             ${d.cantidad || d.rubro ? `<div style="font-size:.74rem;color:${GRIS};margin-top:5px">${[cantidadTexto(d), esc(d.rubro || '')].filter(Boolean).join(' · ')}</div>` : ''}
           </div>
           ${btnPrimario('Iniciar sesión y publicar', "goTo('perfil')")}
         </div>
-        <div style="font-size:.78rem;color:${GRIS};text-align:center;margin-top:14px;line-height:1.5">Lo que escribió queda guardado en este teléfono. Si vuelve, sigue ahí.</div>
+        <div style="font-size:.78rem;color:${GRIS};text-align:center;margin-top:14px;line-height:1.5">Lo que escribiste queda guardado en este teléfono. Si volvés, sigue ahí.</div>
       </div>`;
     }
     return header('Cotizaciones') + `<div style="padding:8px 16px 32px">
       <div style="background:${SOFT};border:1px solid ${BORDE};border-radius:16px;padding:22px;text-align:center">
-        <div style="font-family:'Inter',sans-serif;font-size:1rem;font-weight:800;color:#1A1A1A;margin-bottom:8px">Pida precio a varios proveedores de una sola vez</div>
-        <div style="font-size:.85rem;color:#41564C;line-height:1.6;margin-bottom:18px">Publique lo que necesita comprar y los proveedores mayoristas le mandan su precio, su mínimo y su tiempo de entrega. Usted elige a quién le contesta.</div>
+        <div style="font-family:'Inter',sans-serif;font-size:1rem;font-weight:800;color:#1A1A1A;margin-bottom:8px">Pedí precio a varios proveedores de una sola vez</div>
+        <div style="font-size:.85rem;color:#41564C;line-height:1.6;margin-bottom:18px">Publicá lo que necesitás comprar y los proveedores mayoristas te mandan su precio, su mínimo y su tiempo de entrega. Vos elegís a quién le contestás.</div>
         ${btnPrimario('Escribir mi pedido', 'cotizPedir()')}
       </div>
       <div style="font-size:.78rem;color:${GRIS};text-align:center;margin-top:14px;line-height:1.5">Para ver los pedidos de la comunidad hace falta iniciar sesión.</div>
@@ -2042,8 +2042,8 @@
         ? 'Esto lo buscan y nadie lo ofrece'
         : 'Esto lo buscan y no lo encuentran'}</h3>
         <p class="cz-dem-baj">${total.toLocaleString('es-AR')} búsquedas de este mes se fueron con las manos vacías. ${prov
-        ? 'Si vende alguno, cárguelo en su catálogo.'
-        : 'Toque uno para pedir cotización.'}</p>
+        ? 'Si vendés alguno, cargalo en tu catálogo.'
+        : 'Tocá uno para pedir cotización.'}</p>
         <div class="cz-dem-chips">${lista.map(chip).join('')}</div>
       </div></div>
     </div>`;
@@ -2089,7 +2089,7 @@
       // Sin rubros elegidos la barra es una oferta, no un estado. Con dos o
       // tres rubros en todo el feed no hay nada que recortar y solo estorba.
       if (rubrosDelFeed().length < 4) return '';
-      return armar('Reciba solo los rubros que le interesan.',
+      return armar('Recibí solo los rubros que te interesan.',
         `<button type="button" class="cz-seg-btn fuerte" onclick="cotizIr('seguidos')">Elegir rubros</button>`);
     }
 
@@ -2143,7 +2143,7 @@
           ${rubros.map(r => `<button type="button" class="cz-chip-prod" data-r="${esc(r)}"
             aria-pressed="${sel.indexOf(r) >= 0}"
             onclick="cotizSegChip('${jsArg(r)}')">${esc(r)}${propios.indexOf(r) >= 0
-        ? '<span class="cz-seg-suyo">su rubro</span>' : ''}</button>`).join('')}
+        ? '<span class="cz-seg-suyo">tu rubro</span>' : ''}</button>`).join('')}
         </div>
 
         ${bloqueBajaWa()}
@@ -2157,7 +2157,7 @@
   }
 
   function textoSegCuenta(sel) {
-    if (!sel.length) return 'Sin ninguno elegido va a seguir viendo todos los pedidos.';
+    if (!sel.length) return 'Sin ninguno elegido vas a seguir viendo todos los pedidos.';
     return 'Siguiendo ' + sel.length + (sel.length === 1 ? ' rubro' : ' rubros') +
       ' de ' + SEG_TOPE + ' posibles.';
   }
@@ -2181,7 +2181,7 @@
     if (i >= 0) st.segEdit.splice(i, 1);
     else {
       if (st.segEdit.length >= SEG_TOPE) {
-        toast('Puede seguir hasta ' + SEG_TOPE + ' rubros. Para ver más, siga todos.');
+        toast('Podés seguir hasta ' + SEG_TOPE + ' rubros. Para ver más, seguí todos.');
         return;
       }
       st.segEdit.push(r);
@@ -2207,13 +2207,13 @@
     if (btn) { btn.disabled = false; btn.style.opacity = '1'; }
     if (!ok) {
       if (btn) btn.textContent = 'Guardar';
-      toast('No se pudo guardar. Intente de nuevo.');
+      toast('No se pudo guardar. Intentá de nuevo.');
       return;
     }
     vibrar('success');
     toast(st.seguidos
-      ? 'Listo: su feed muestra solo esos rubros'
-      : 'Listo: va a ver todos los pedidos');
+      ? 'Listo: tu feed muestra solo esos rubros'
+      : 'Listo: vas a ver todos los pedidos');
     st.vista = 'feed';
     st.rubro = 'Todos';
     render();
@@ -2247,16 +2247,16 @@
     const cuerpo = !lista.length
       ? (vacioPorFiltro
         ? vacioBox(
-          'No hay pedidos abiertos en sus rubros',
-          'Hay ' + st.feed.length + (st.feed.length === 1 ? ' pedido abierto en otros rubros' : ' pedidos abiertos en otros rubros') + '. Puede verlos todos o cambiar los rubros que sigue.',
+          'No hay pedidos abiertos en tus rubros',
+          'Hay ' + st.feed.length + (st.feed.length === 1 ? ' pedido abierto en otros rubros' : ' pedidos abiertos en otros rubros') + '. Podés verlos todos o cambiar los rubros que seguís.',
           btnPrimario('Ver todos los pedidos', 'cotizVerTodos()'))
         : vacioBox(
           st.rubro === 'Todos' ? 'Todavía no hay pedidos abiertos' : 'No hay pedidos en ' + st.rubro,
           st.rubro === 'Todos'
             ? (esProveedor()
               ? 'Cuando un emprendedor publique lo que necesita comprar, va a aparecer acá.'
-              : 'Sea el primero: publique lo que necesita comprar y reciba precios de varios proveedores.')
-            : 'Pruebe con otra categoría o mire todos los pedidos.',
+              : 'Sé el primero: publicá lo que necesitás comprar y recibí precios de varios proveedores.')
+            : 'Probá con otra categoría o mirá todos los pedidos.',
           esProveedor() ? '' : btnPrimario('Pedir una cotización', 'cotizPedir()')))
       // La animacion de entrada va en un envoltorio y no en .cz-bandeja: una
       // animacion con fill-mode forwards deja fijado transform:none y le gana
@@ -2273,8 +2273,8 @@
     const cierre = hayCierre
       ? `<div class="cz-ancho" style="padding:6px 16px 140px">
           <div style="background:${SOFT};border:1px solid ${BORDE};border-radius:16px;padding:20px 18px;text-align:center">
-            <div style="font-size:.95rem;font-weight:800;color:#1A1A1A;margin-bottom:6px;line-height:1.35">¿Necesita comprar algo que no ve acá?</div>
-            <div style="font-size:.83rem;color:#41564C;line-height:1.55;margin-bottom:16px">Publique su pedido y los proveedores mayoristas le mandan su precio, su mínimo y su tiempo de entrega. Gratis.</div>
+            <div style="font-size:.95rem;font-weight:800;color:#1A1A1A;margin-bottom:6px;line-height:1.35">¿Necesitás comprar algo que no ves acá?</div>
+            <div style="font-size:.83rem;color:#41564C;line-height:1.55;margin-bottom:16px">Publicá tu pedido y los proveedores mayoristas te mandan su precio, su mínimo y su tiempo de entrega. Gratis.</div>
             ${btnPrimario('Pedir una cotización', 'cotizPedir()')}
           </div>
         </div>`
@@ -2429,7 +2429,7 @@
     if (!st.misPedidos.length) {
       return header('Mis pedidos', "cotizIr('feed')") + vacioBox(
         'Todavía no pidió ninguna cotización',
-        'Publique lo que necesita comprar y reciba precios de varios proveedores mayoristas sin escribirle a uno por uno.',
+        'Publicá lo que necesitás comprar y recibí precios de varios proveedores mayoristas sin escribirle a uno por uno.',
         btnPrimario('Pedir una cotización', 'cotizPedir()'));
     }
 
@@ -2479,8 +2479,8 @@
     const p = st.misPedidos.find(x => String(x.id) === String(id));
     const n = p?.respuestas || 0;
     const aviso = n > 0
-      ? `Va a borrar este pedido y las ${n} ${n === 1 ? 'cotización que recibió' : 'cotizaciones que recibió'}. No se puede deshacer.`
-      : 'Va a borrar este pedido. No se puede deshacer.';
+      ? `Vas a borrar este pedido y las ${n} ${n === 1 ? 'cotización que recibiste' : 'cotizaciones que recibiste'}. No se puede deshacer.`
+      : 'Vas a borrar este pedido. No se puede deshacer.';
     if (!confirm(aviso)) return;
     try {
       const { error } = await sb.from('solicitudes').delete().eq('id', id);
@@ -2502,7 +2502,7 @@
     if (!enviadas.length) {
       return header('Mis cotizaciones', "cotizIr('feed')") + vacioBox(
         'Todavía no cotizó ningún pedido',
-        'Mire los pedidos abiertos y mande su precio. El comprador compara y contacta al que le sirve.',
+        'Mirá los pedidos abiertos y mandá tu precio. El comprador compara y contacta al que le sirve.',
         btnPrimario('Ver pedidos abiertos', "cotizIr('feed')"));
     }
 
@@ -2553,14 +2553,14 @@
 
     const sol = st.feed.find(s => String(s.id) === String(solId));
     const esB = esPedidoB(sol);
-    const cosa = esB ? 'su respuesta' : 'su cotización';
+    const cosa = esB ? 'tu respuesta' : 'tu cotización';
 
     // Se aclara que puede volver a mandarla: sin eso, "no se puede deshacer"
     // suena a que pierde el pedido para siempre y nadie toca el boton.
     // Es verdad mientras el pedido siga abierto — es lo que exige la policy
     // cot_insert, que pide estado='abierta' y cierra_at > now().
-    if (!confirm('Va a retirar ' + cosa + '. El comprador deja de verla.\n\n' +
-      'No se puede deshacer, pero puede volver a responder mientras el pedido siga abierto.')) return;
+    if (!confirm('Vas a retirar ' + cosa + '. El comprador deja de verla.\n\n' +
+      'No se puede deshacer, pero podés volver a responder mientras el pedido siga abierto.')) return;
 
     try {
       const { error } = await sb.from('cotizaciones').delete()
@@ -2575,7 +2575,7 @@
       render();
     } catch (e) {
       console.warn('[cotiz] retirar', e);
-      toast('No se pudo retirar. Intente de nuevo.');
+      toast('No se pudo retirar. Intentá de nuevo.');
     }
   };
 
@@ -2614,15 +2614,15 @@
 
     return header('¿Qué está buscando?', "cotizIr('feed')") + `
       <div class="cz-bif cz-ancho">
-        <p class="cz-bif-intro">Elija según lo que necesite. Cada opción le hace preguntas distintas para conseguirle mejores respuestas.</p>
+        <p class="cz-bif-intro">Elegí según lo que necesites. Cada opción te hace preguntas distintas para conseguirte mejores respuestas.</p>
         ${opcion("cotizIr('publicar')", ICO.caja,
       'Un producto puntual, en cantidad',
-      'Necesita algo concreto y quiere saber cuánto sale.',
+      'Necesitás algo concreto y querés saber cuánto sale.',
       'Por ejemplo: 50 juegos de sábanas de 2 plazas')}
         ${opcion("cotizIr('publicarB')", ICO.local,
       'Un proveedor que me abastezca',
-      'Tiene un negocio y necesita quien le reponga varios productos.',
-      'Por ejemplo: una blanquería que le reponga todos los meses')}
+      'Tenés un negocio y necesitás quien te reponga varios productos.',
+      'Por ejemplo: una blanquería que te reponga todos los meses')}
       </div>`;
   }
 
@@ -2711,15 +2711,15 @@
       <div class="cz-form">
 
         <div class="cz-paso-b">
-          ${cab(1, '¿Qué quiere vender?')}
-          <p class="cz-paso-ayuda">Escríbalo como se le ocurra. No hace falta que sepa cómo se llama el rubro.</p>
+          ${cab(1, '¿Qué querés vender?')}
+          <p class="cz-paso-ayuda">Escribilo como se te ocurra. No hace falta que sepas cómo se llama el rubro.</p>
           <input id="cz-b-texto" maxlength="80" value="${esc(b.texto)}" oninput="cotizBTexto()"
             placeholder="ej: blanquería, ropa de bebé, bazar" style="${INPUT_CSS}">
         </div>
 
         <div id="cz-b-paso2" class="cz-paso-b" style="display:none">
-          ${cab(2, '¿Cuáles de estos vende?')}
-          <p class="cz-paso-ayuda" id="cz-b-ayuda2">Toque los que le sirvan. Si falta alguno, agréguelo.</p>
+          ${cab(2, '¿Cuáles de estos vendés?')}
+          <p class="cz-paso-ayuda" id="cz-b-ayuda2">Tocá los que te sirvan. Si falta alguno, agregalo.</p>
           <div id="cz-b-chips" class="cz-chips-prod"></div>
           <div class="cz-sumar">
             <input id="cz-b-propio" maxlength="40" placeholder="Otro producto que venda"
@@ -2737,15 +2737,15 @@
         </div>
 
         <div id="cz-b-paso4" class="cz-paso-b" style="display:none">
-          ${cab(4, '¿Cuánto piensa invertir en la primera compra?')}
+          ${cab(4, '¿Cuánto pensás invertir en la primera compra?')}
           <div id="cz-b-inv" class="cz-chips-prod">
             ${INVERSIONES.map(([v, t]) => `<button type="button" class="cz-chip-prod" data-v="${v}" aria-pressed="false" onclick="cotizBInversion('${v}')">${esc(t)}</button>`).join('')}
           </div>
-          <p class="cz-paso-ayuda" style="margin:10px 0 0">Sirve para mostrarle solo proveedores con un mínimo de compra que usted pueda cubrir. No se le muestra a nadie más.</p>
+          <p class="cz-paso-ayuda" style="margin:10px 0 0">Sirve para mostrarte solo proveedores con un mínimo de compra que puedas cubrir. No se le muestra a nadie más.</p>
         </div>
 
         <div id="cz-b-paso5" class="cz-paso-b" style="display:none">
-          ${cab(5, '¿Dónde está su negocio?')}
+          ${cab(5, '¿Dónde está tu negocio?')}
           <select id="cz-b-prov" onchange="cotizBProvincia()" style="${INPUT_CSS}">
             <option value="">Elegir provincia</option>
             ${provs.map(r => `<option value="${esc(r)}"${b.provincia === r ? ' selected' : ''}>${esc(r)}</option>`).join('')}
@@ -2757,8 +2757,8 @@
         <div class="cz-barra cz-vidrio">
           <div id="cz-error" style="display:none;background:#FEF2F2;border:1px solid #FECACA;color:#B91C1C;border-radius:10px;padding:10px 12px;font-size:.8rem;margin-bottom:12px"></div>
           ${btnPrimario('Buscar quién me abastezca', 'cotizPublicarB(this)')}
-          <div class="cz-barra-nota">Los proveedores ven su nombre, no su teléfono. Usted elige a quién le escribe.</div>
-          <div class="cz-barra-nota">Buscar proveedor no lo compromete a nada.</div>
+          <div class="cz-barra-nota">Los proveedores ven tu nombre, no tu teléfono. Vos elegís a quién le escribís.</div>
+          <div class="cz-barra-nota">Buscar proveedor no te compromete a nada.</div>
         </div>
       </div>`;
   }
@@ -2789,8 +2789,8 @@
     const ayuda = $('cz-b-ayuda2');
     if (ayuda) {
       ayuda.textContent = b.sugeridos.length
-        ? 'Toque los que le sirvan. Si falta alguno, agréguelo.'
-        : 'No encontramos productos de ese rubro. Escriba abajo los que vende.';
+        ? 'Tocá los que te sirvan. Si falta alguno, agregalo.'
+        : 'No encontramos productos de ese rubro. Escribí abajo los que vendés.';
     }
 
     // Los pasos 3, 4 y 5 se encadenan: cada uno espera al anterior. Los tres
@@ -2974,14 +2974,14 @@
 
     if (!n) {
       caja.innerHTML = `<div class="cz-vivo-fila">${ICO.lupaChica}
-        <span class="cz-vivo-txt">Todavía no hay proveedores de <b>${esc(rubro)}</b> aprobados. Su pedido queda publicado 14 días y lo usamos para salir a buscarlos.</span>
+        <span class="cz-vivo-txt">Todavía no hay proveedores de <b>${esc(rubro)}</b> aprobados. Tu pedido queda publicado 14 días y lo usamos para salir a buscarlos.</span>
       </div>`;
     } else {
       caja.innerHTML = `<div class="cz-vivo-fila">${ICO.lupaChica}
-          <span class="cz-vivo-txt"><b>${n} ${n === 1 ? 'proveedor' : 'proveedores'}</b> de ${esc(rubro)} pueden ver su pedido${enProv ? `, <b>${enProv}</b> en ${esc(b.provincia)}` : ''}.</span>
+          <span class="cz-vivo-txt"><b>${n} ${n === 1 ? 'proveedor' : 'proveedores'}</b> de ${esc(rubro)} pueden ver tu pedido${enProv ? `, <b>${enProv}</b> en ${esc(b.provincia)}` : ''}.</span>
         </div>
         ${dentro !== null ? `<div class="cz-vivo-fila">${ICO.chequeRedondo}
-          <span class="cz-vivo-txt"><b>${dentro}</b> ${dentro === 1 ? 'trabaja' : 'trabajan'} con un mínimo de compra que entra en lo que piensa invertir.</span>
+          <span class="cz-vivo-txt"><b>${dentro}</b> ${dentro === 1 ? 'trabaja' : 'trabajan'} con un mínimo de compra que entra en lo que pensás invertir.</span>
         </div>` : ''}`;
     }
     caja.style.display = 'block';
@@ -2992,11 +2992,11 @@
     const err = $('cz-error');
     const fallar = m => { if (err) { err.textContent = m; err.style.display = 'block'; } vibrar('error'); };
 
-    if (b.texto.trim().length < 3) return fallar('Escriba qué quiere vender.');
-    if (!b.elegidos.length) return fallar('Elija o agregue al menos un producto que quiera vender.');
+    if (b.texto.trim().length < 3) return fallar('Escribí qué querés vender.');
+    if (!b.elegidos.length) return fallar('Elegí o agregá al menos un producto que quieras vender.');
     if (!b.yaVende) return fallar('Díganos si ya está vendiendo o recién arranca.');
-    if (!b.inversion) return fallar('Elija cuánto piensa invertir en la primera compra.');
-    if (!b.provincia) return fallar('Elija dónde está su negocio.');
+    if (!b.inversion) return fallar('Elegí cuánto pensás invertir en la primera compra.');
+    if (!b.provincia) return fallar('Elegí dónde está tu negocio.');
     if (err) err.style.display = 'none';
 
     // Ultimo intento antes de 'Otro': el texto libre y, si no, los productos
@@ -3096,7 +3096,7 @@
           <span style="font-size:.72rem;color:${TENUE}">Mínimo de compra</span>
           <span style="font-size:.88rem;font-weight:800;color:${fuera ? '#92400E' : '#1A1A1A'}">${esc(p.pedido_minimo || 'Consultar')}</span>
         </div>
-        ${fuera ? `<div class="cz-aviso-ambar">${ICO.alerta}<span>Su mínimo está por encima de lo que indicó que pensaba invertir.</span></div>` : ''}
+        ${fuera ? `<div class="cz-aviso-ambar">${ICO.alerta}<span>Su mínimo está por encima de lo que indicaste que pensabas invertir.</span></div>` : ''}
         <div style="display:flex;gap:8px">
           ${wa}
           ${btnSec('Ver perfil', `cotizVerPerfil('${jsArg(p.id)}')`)}
@@ -3105,17 +3105,17 @@
     };
 
     const n = c ? c.n : null;
-    const bajada = n === null ? 'Ya está publicado. Le avisamos apenas alguien le responda.'
-      : n === 0 ? 'Todavía no hay proveedores de ' + esc(r.rubro) + ' aprobados. Su pedido queda abierto 14 días y lo usamos para salir a buscarlos.'
-        : 'Su pedido ya lo pueden ver ' + n + ' ' + (n === 1 ? 'proveedor' : 'proveedores') + ' de ' + esc(r.rubro) + '.';
+    const bajada = n === null ? 'Ya está publicado. Te avisamos apenas alguien te responda.'
+      : n === 0 ? 'Todavía no hay proveedores de ' + esc(r.rubro) + ' aprobados. Tu pedido queda abierto 14 días y lo usamos para salir a buscarlos.'
+        : 'Tu pedido ya lo pueden ver ' + n + ' ' + (n === 1 ? 'proveedor' : 'proveedores') + ' de ' + esc(r.rubro) + '.';
 
-    return header('Su pedido está publicado', "cotizIr('feed')") + `
+    return header('Tu pedido está publicado', "cotizIr('feed')") + `
       <div class="cz-ancho" style="padding:22px 16px 40px">
         <div style="text-align:center;margin-bottom:22px">
           <div class="cz-ok-redondel" aria-hidden="true">${ICO.chequeRedondo}</div>
-          <h2 class="cz-ok-tit">Buscamos quién le abastezca ${esc(r.rubro)}</h2>
+          <h2 class="cz-ok-tit">Buscamos quién te abastezca ${esc(r.rubro)}</h2>
           <p class="cz-ok-baj">${bajada}</p>
-          <p class="cz-ok-repetir">No hace falta que lo vuelva a publicar.</p>
+          <p class="cz-ok-repetir">No hace falta que lo vuelvas a publicar.</p>
         </div>
 
         ${lista.length ? `
@@ -3124,8 +3124,8 @@
             <span style="font-size:.7rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:${TENUE}">Mientras tanto</span>
             <span style="height:1px;flex:1;background:${BORDE}"></span>
           </div>
-          <div style="font-size:.95rem;font-weight:800;color:#1A1A1A;margin-bottom:4px">Estos ya venden lo que busca</div>
-          <div style="font-size:.82rem;color:${GRIS};line-height:1.5;margin-bottom:14px">Puede escribirles ahora mismo, sin esperar a que le respondan el pedido.</div>
+          <div style="font-size:.95rem;font-weight:800;color:#1A1A1A;margin-bottom:4px">Estos ya venden lo que buscás</div>
+          <div style="font-size:.82rem;color:${GRIS};line-height:1.5;margin-bottom:14px">Podés escribirles ahora mismo, sin esperar a que te respondan el pedido.</div>
           ${lista.map(tarjeta).join('')}
         ` : ''}
 
@@ -3152,7 +3152,7 @@
     const msg = `Hola! Soy ${currentUser?.name || ''} de EmprendeGO.\n` +
       `Estoy buscando un proveedor de ${r.rubro}${que ? ' (' + que + ')' : ''}.` +
       extra +
-      '\n¿Me pasa lista de precios y su mínimo de compra?';
+      '\n¿Me pasás lista de precios y tu mínimo de compra?';
     try { registrarContactoWA(provId, p); } catch (e) { }
     try { abrirWA(p.whatsapp, msg); } catch (e) { toast('WhatsApp no disponible'); }
   };
@@ -3178,7 +3178,7 @@
   // Solo se lee cuando el select esta a la vista, o sea cuando no se detecto
   // nada o la persona toco "cambiar". La pista del caso automatico se fue con
   // el select: ahora eso lo dice el propio cartel "Rubro detectado: X".
-  const PISTA_RUBRO = 'Es lo que hace que su pedido le llegue a los proveedores de ese rubro.';
+  const PISTA_RUBRO = 'Es lo que hace que tu pedido le llegue a los proveedores de ese rubro.';
 
   /* ---------------- TITULO DEMASIADO VAGO ----------------
      Una sola palabra generica ("textil", "ropa", "perfumes") no es un pedido:
@@ -3189,7 +3189,7 @@
      Se AVISA, no se bloquea. Poner un muro mas en el unico formulario que
      tiene la seccion es la forma mas rapida de quedarse sin pedidos: ya se
      pierde gente de sobra en el login. */
-  const AVISO_TITULO_VAGO = 'Con una sola palabra el proveedor no sabe qué cotizar. Agregue material, modelo, color o medida.';
+  const AVISO_TITULO_VAGO = 'Con una sola palabra el proveedor no sabe qué cotizar. Agregá material, modelo, color o medida.';
 
   function tituloVago(t) {
     const limpio = String(t || '').trim().replace(/\s+/g, ' ');
@@ -3357,7 +3357,7 @@
     const txt = $('cz-cant-absurdo-txt');
     if (txt) {
       txt.textContent = 'Eso da ' + total.toLocaleString('es-AR') + ' unidades. ' +
-        'Si es correcto, siga adelante. Si se le fue un cero, corríjalo ahora: ' +
+        'Si es correcto, seguí adelante. Si se te fue un cero, corregilo ahora: ' +
         'un pedido de esa magnitud puede espantar a los proveedores en vez de atraerlos.';
     }
     el.style.display = 'flex';
@@ -3390,7 +3390,7 @@
 
   window.cotizFotoElegir = function () {
     if (!currentUser) {
-      toast('Para adjuntar una foto primero inicie sesión. Puede publicar el pedido sin foto.');
+      toast('Para adjuntar una foto primero iniciá sesión. Podés publicar el pedido sin foto.');
       return;
     }
     const inp = $('cz-foto-input');
@@ -3400,7 +3400,7 @@
   window.cotizFotoCambio = async function (input) {
     const file = input && input.files && input.files[0];
     if (!file) return;
-    if (!/^image\//.test(file.type)) { toast('Elija una imagen'); input.value = ''; return; }
+    if (!/^image\//.test(file.type)) { toast('Elegí una imagen'); input.value = ''; return; }
 
     const tit = $('cz-foto-tit');
     if (tit) tit.textContent = 'Subiendo la foto...';
@@ -3409,7 +3409,7 @@
       vibrar('success');
     } catch (e) {
       console.warn('[cotiz] foto', e);
-      toast('No se pudo subir la foto. Puede publicar el pedido sin ella.');
+      toast('No se pudo subir la foto. Podés publicar el pedido sin ella.');
     }
     input.value = '';   // permite volver a elegir el mismo archivo
     pintarFoto();
@@ -3449,13 +3449,13 @@
       fila.classList.add('puesta');
       if (caja) caja.innerHTML = `<img src="${esc(st.foto)}" alt="">`;
       if (tit) tit.textContent = 'Foto adjuntada';
-      if (sub) sub.textContent = 'Los proveedores la ven junto con su pedido.';
+      if (sub) sub.textContent = 'Los proveedores la ven junto con tu pedido.';
       if (quitar) quitar.style.display = 'flex';
     } else {
       fila.classList.remove('puesta');
       if (caja) caja.innerHTML = ICO.camara;
       if (tit) tit.textContent = 'Adjuntar una foto (opcional)';
-      if (sub) sub.textContent = 'No hace falta que sepa el nombre técnico. Escríbalo como pueda o mande una foto.';
+      if (sub) sub.textContent = 'No hace falta que sepas el nombre técnico. Escribilo como puedas o mandá una foto.';
       if (quitar) quitar.style.display = 'none';
     }
   }
@@ -3509,10 +3509,10 @@
   // enfocar y el mensaje, o null si esta todo bien.
   function validarPedido(d) {
     const titulo = String(d.titulo || '').trim();
-    if (titulo.length < 3) return { campo: 'cz-titulo', msg: 'Escriba qué necesita comprar (mínimo 3 caracteres).' };
+    if (titulo.length < 3) return { campo: 'cz-titulo', msg: 'Escribí qué necesitás comprar (mínimo 3 caracteres).' };
     if (titulo.length > 160) return { campo: 'cz-titulo', msg: 'El título es muy largo (máximo 160 caracteres).' };
-    if (!d.rubro) return { campo: 'cz-rubro', msg: 'Elija el rubro: es lo que hace que su pedido le llegue a los proveedores correctos.' };
-    if (!d.provincia) return { campo: 'cz-prov', msg: 'Elija dónde necesita la mercadería.' };
+    if (!d.rubro) return { campo: 'cz-rubro', msg: 'Elegí el rubro: es lo que hace que tu pedido le llegue a los proveedores correctos.' };
+    if (!d.provincia) return { campo: 'cz-prov', msg: 'Elegí dónde necesitás la mercadería.' };
     return null;
   }
 
@@ -3549,7 +3549,7 @@
     // proveedor puede cotizar. Se muestra como referencia y lo escribe ella.
     const pistaTitulo = pre.termino
       ? `Buscó <b>“${esc(pre.termino)}”</b>. Escríbalo completo: qué producto, de qué material o modelo, color y medida.`
-      : 'Cuanto más preciso, mejor le cotizan. “Remeras” no alcanza; “remeras de algodón blancas talle M” sí.';
+      : 'Cuanto más preciso, mejor te cotizan. “Remeras” no alcanza; “remeras de algodón blancas talle M” sí.';
 
     // Si volvio al formulario, ya no esta "en el medio de publicar": estaba
     // por publicar y se arrepintio, o vino a corregir algo. Se baja la bandera
@@ -3563,17 +3563,17 @@
     const cabecera = currentUser
       ? `<div style="display:flex;align-items:center;gap:10px;background:${SOFT};border:1px solid ${BORDE};border-radius:12px;padding:11px 13px;margin-bottom:20px">
           ${avatar(currentUser?.name, currentUser?.picture, 34)}
-          <div style="font-size:.78rem;color:#41564C;line-height:1.45">Su pedido se publica a nombre de <b style="color:#1A1A1A">${esc(currentUser?.name || '')}</b>. Los proveedores ven su nombre, no su teléfono.</div>
+          <div style="font-size:.78rem;color:#41564C;line-height:1.45">Tu pedido se publica a nombre de <b style="color:#1A1A1A">${esc(currentUser?.name || '')}</b>. Los proveedores ven tu nombre, no tu teléfono.</div>
         </div>`
       : `<div style="background:${SOFT};border:1px solid ${BORDE};border-radius:12px;padding:11px 13px;margin-bottom:20px">
-          <div style="font-size:.78rem;color:#41564C;line-height:1.45">Escriba lo que necesita. Al publicar le vamos a pedir que inicie sesión: los proveedores necesitan saber quién está pidiendo. <b style="color:#1A1A1A">No se pierde nada de lo que escriba.</b></div>
+          <div style="font-size:.78rem;color:#41564C;line-height:1.45">Escribí lo que necesitás. Al publicar te vamos a pedir que inicies sesión: los proveedores necesitan saber quién está pidiendo. <b style="color:#1A1A1A">No se pierde nada de lo que escribas.</b></div>
         </div>`;
 
     return header('Pedir una cotización', currentUser ? "cotizIr('feed')" : 'closeCotiz()') + `
       <div class="cz-form">
         ${cabecera}
 
-        ${campo('¿Qué necesita comprar?', `<input id="cz-titulo" maxlength="160" value="${esc(pre.titulo || '')}" oninput="cotizAutoRubro()" placeholder="ej: 500 pares de medias deportivas blancas" style="${INPUT_CSS}">`, pistaTitulo)}
+        ${campo('¿Qué necesitás comprar?', `<input id="cz-titulo" maxlength="160" value="${esc(pre.titulo || '')}" oninput="cotizAutoRubro()" placeholder="ej: 500 pares de medias deportivas blancas" style="${INPUT_CSS}">`, pistaTitulo)}
         <div id="cz-titulo-aviso" style="${tituloVago(pre.titulo) ? '' : 'display:none;'}background:#FFFBEB;border:1px solid #FDE68A;color:#92400E;border-radius:10px;padding:9px 12px;font-size:.76rem;line-height:1.45;margin:-10px 0 16px">${AVISO_TITULO_VAGO}</div>
 
         <div style="margin-bottom:16px">
@@ -3594,7 +3594,7 @@
             <span id="cz-foto-caja" class="cz-foto-caja" aria-hidden="true">${ICO.camara}</span>
             <span style="flex:1;min-width:0">
               <span id="cz-foto-tit" class="cz-foto-tit" style="display:block">Adjuntar una foto (opcional)</span>
-              <span id="cz-foto-sub" class="cz-foto-sub" style="display:block">No hace falta que sepa el nombre técnico. Escríbalo como pueda o mande una foto.</span>
+              <span id="cz-foto-sub" class="cz-foto-sub" style="display:block">No hace falta que sepas el nombre técnico. Escribilo como puedas o mandá una foto.</span>
             </span>
           </button>
           <button type="button" id="cz-foto-quitar" class="cz-foto-quitar" aria-label="Quitar la foto"
@@ -3604,7 +3604,7 @@
           onchange="cotizFotoCambio(this)" tabindex="-1" aria-hidden="true">
 
         <div style="margin:16px 0">
-          <label style="display:block;font-size:.82rem;font-weight:700;color:#1A1A1A;margin-bottom:8px">¿Qué cantidad necesita?</label>
+          <label style="display:block;font-size:.82rem;font-weight:700;color:#1A1A1A;margin-bottom:8px">¿Qué cantidad necesitás?</label>
           <div id="cz-cant-chips" class="cz-cant">
             ${[...CANT_ATAJOS.map(v => [v, v]), ['otra', 'Otra cantidad'], ['minimo', 'La que ustedes manejen']]
         .map(([modo, txt]) => `<button type="button" class="cz-cant-chip" data-modo="${modo}" aria-pressed="false" onclick="cotizCantModo('${modo}')">${esc(txt)}</button>`).join('')}
@@ -3616,24 +3616,24 @@
               </div>
               <select id="cz-unidad" aria-label="Unidad de medida" onchange="cotizUnidadCambio()" style="${INPUT_CSS};flex:1;min-width:0">${UNIDADES.map(u => `<option value="${u}"${uPlural(pre) === u ? ' selected' : ''}>${u}</option>`).join('')}</select>
             </div>
-            <div style="font-size:.72rem;color:${TENUE};margin-top:5px">Metros, rollos, pares, kilos... La unidad cambia por completo el precio que le van a pasar.</div>
+            <div style="font-size:.72rem;color:${TENUE};margin-top:5px">Metros, rollos, pares, kilos... La unidad cambia por completo el precio que te van a pasar.</div>
           </div>
-          <div id="cz-cant-nota" class="cz-cant-nota" style="display:none">Cada proveedor le va a responder con su cantidad mínima y el precio a esa cantidad. Usted compara y elige.</div>
+          <div id="cz-cant-nota" class="cz-cant-nota" style="display:none">Cada proveedor te va a responder con su cantidad mínima y el precio a esa cantidad. Vos comparás y elegís.</div>
           <div id="cz-cant-absurdo" class="cz-aviso-ambar" style="display:none">${ICO.alerta}<span id="cz-cant-absurdo-txt"></span></div>
         </div>
 
-        ${campo('¿Dónde lo necesita?', `<select id="cz-prov" style="${INPUT_CSS}"><option value="">Elegir provincia</option>${provs.map(r => `<option value="${esc(r)}"${pre.provincia === r ? ' selected' : ''}>${esc(r)}</option>`).join('')}</select>`)}
+        ${campo('¿Dónde lo necesitás?', `<select id="cz-prov" style="${INPUT_CSS}"><option value="">Elegir provincia</option>${provs.map(r => `<option value="${esc(r)}"${pre.provincia === r ? ' selected' : ''}>${esc(r)}</option>`).join('')}</select>`)}
         ${campo('Detalles (opcional)', `<textarea id="cz-detalles" rows="3" maxlength="600" placeholder="Colores, talles, material, packaging, plazo..." style="${INPUT_CSS};resize:vertical">${esc(pre.detalles || '')}</textarea>`)}
-        ${campo(`Presupuesto máximo por ${uSingular(pre)} (opcional)`, `<input id="cz-presup" inputmode="decimal" value="${esc(pre.presupuesto || '')}" placeholder="$ por ${uSingular(pre)}" style="${INPUT_CSS}">`, 'Ayuda a que le coticen en serio. Si lo deja vacío, no se muestra.')}
+        ${campo(`Presupuesto máximo por ${uSingular(pre)} (opcional)`, `<input id="cz-presup" inputmode="decimal" value="${esc(pre.presupuesto || '')}" placeholder="$ por ${uSingular(pre)}" style="${INPUT_CSS}">`, 'Ayuda a que te coticen en serio. Si lo dejás vacío, no se muestra.')}
 
-        <div style="font-size:.74rem;color:${TENUE};line-height:1.5;margin-bottom:4px">El pedido queda abierto 14 días. Puede cerrarlo cuando quiera.</div>
+        <div style="font-size:.74rem;color:${TENUE};line-height:1.5;margin-bottom:4px">El pedido queda abierto 14 días. Podés cerrarlo cuando quieras.</div>
 
         <div class="cz-barra cz-vidrio">
           <div id="cz-error" style="${errPend ? '' : 'display:none;'}background:#FEF2F2;border:1px solid #FECACA;color:#B91C1C;border-radius:10px;padding:10px 12px;font-size:.8rem;margin-bottom:12px">${errPend ? esc(errPend) : ''}</div>
           ${btnPrimario('Publicar pedido', 'cotizPublicar(this)')}
-          <button type="button" class="cz-link" onclick="cotizRecomendame()" style="display:none">¿No sabe bien qué pedir? Recomendame</button>
-          <div class="cz-barra-nota">Los proveedores ven su nombre, no su teléfono. Usted elige a quién le escribe.</div>
-          <div class="cz-barra-nota">Pedir precio no lo compromete a nada.</div>
+          <button type="button" class="cz-link" onclick="cotizRecomendame()" style="display:none">¿No sabés bien qué pedir? Recomendame</button>
+          <div class="cz-barra-nota">Los proveedores ven tu nombre, no tu teléfono. Vos elegís a quién le escribís.</div>
+          <div class="cz-barra-nota">Pedir precio no te compromete a nada.</div>
         </div>
       </div>`;
   }
@@ -3786,14 +3786,14 @@
       if (e && e.czMigracion) {
         return {
           ok: false,
-          mensaje: 'Esta función todavía no está habilitada en el servidor. Pruebe con "Un producto puntual, en cantidad".'
+          mensaje: 'Esta función todavía no está habilitada en el servidor. Probá con "Un producto puntual, en cantidad".'
         };
       }
       return {
         ok: false,
         mensaje: esAviso && e?.message
           ? e.message
-          : 'No se pudo publicar. Revise su conexión e intente de nuevo.'
+          : 'No se pudo publicar. Revisá tu conexión e intentá de nuevo.'
       };
     }
   }
@@ -3957,20 +3957,20 @@
     let titular, bajada;
 
     if (c.contando) {
-      titular = 'Su pedido está publicado';
+      titular = 'Tu pedido está publicado';
       bajada = 'Estamos viendo a cuántos proveedores del rubro les llega.';
     } else if (c.n === null) {
       // No se pudo contar. Se dice lo que SI se sabe con certeza.
-      titular = 'Su pedido está publicado';
+      titular = 'Tu pedido está publicado';
       bajada = 'Ya aparece en el listado de pedidos abiertos, donde lo ven los proveedores mayoristas.';
     } else if (c.n === 0) {
       // Cero no se disfraza. Pero tampoco se lo deja como un fracaso: el
       // pedido igual queda publicado y sirve para salir a buscar ese rubro.
-      titular = 'Su pedido está publicado';
+      titular = 'Tu pedido está publicado';
       bajada = 'Todavía no hay proveedores de ' + rubro + ' aprobados en EmprendeGO. ' +
-        'Su pedido queda abierto 14 días y lo usamos para salir a buscarlos.';
+        'Tu pedido queda abierto 14 días y lo usamos para salir a buscarlos.';
     } else {
-      titular = 'Su pedido ya lo pueden ver ' + c.n + ' ' +
+      titular = 'Tu pedido ya lo pueden ver ' + c.n + ' ' +
         (c.n === 1 ? 'proveedor' : 'proveedores') + ' de ' + rubro;
       bajada = c.enProv > 0
         ? c.enProv + (c.enProv === 1 ? ' está' : ' están') + ' en ' + esc(c.provincia) + '.'
@@ -3989,13 +3989,13 @@
         <h2 class="cz-ok-tit">${titular}</h2>
         <p class="cz-ok-baj">${bajada}</p>
 
-        <p class="cz-ok-repetir">No hace falta que lo vuelva a publicar. Le avisamos apenas alguien le cotice.</p>
+        <p class="cz-ok-repetir">No hace falta que lo vuelvas a publicar. Te avisamos apenas alguien te cotice.</p>
 
         <div style="text-align:left;background:${SOFT};border:1px solid ${BORDE};border-radius:16px;padding:16px;margin:20px 0">
           <div style="font-size:.8rem;font-weight:800;color:${VERDE_OSC};margin-bottom:11px">¿Qué pasa ahora?</div>
-          ${paso(1, 'Los proveedores del rubro ven su pedido en el listado y le mandan su precio, su mínimo y su tiempo de entrega.')}
-          ${paso(2, 'Usted compara las cotizaciones que reciba y elige la que más le convenga.')}
-          ${paso(3, 'Le escribe por WhatsApp solo al que usted elija. Su teléfono no se comparte antes.')}
+          ${paso(1, 'Los proveedores del rubro ven tu pedido en el listado y te mandan su precio, su mínimo y su tiempo de entrega.')}
+          ${paso(2, 'Comparás las cotizaciones que recibas y elegís la que más te convenga.')}
+          ${paso(3, 'Le escribís por WhatsApp solo al que elijas. Tu teléfono no se comparte antes.')}
         </div>
 
         ${btnPrimario('Ver mis pedidos', "cotizIr('mis')")}
@@ -4176,16 +4176,16 @@
      asi que la frase de abajo tambien cambia. */
   function textoAvisoCotiz(nuevas, pedidos, ultimo, soloB) {
     const queComparar = soloB
-      ? 'Compare cuánto le cubre cada uno, su mínimo y su envío, y contacte al que le sirva.'
-      : 'Compare precio, mínimo y entrega, y contacte al que le sirva.';
+      ? 'Compará cuánto te cubre cada uno, su mínimo y su envío, y contactá al que te sirva.'
+      : 'Compará precio, mínimo y entrega, y contactá al que te sirva.';
     return {
-      rotulo: soloB ? 'Le respondieron' : 'Le cotizaron',
+      rotulo: soloB ? 'Te respondieron' : 'Te cotizaron',
       titulo: soloB
         ? (nuevas === 1 ? 'respuesta nueva' : 'respuestas nuevas')
         : (nuevas === 1 ? 'cotización nueva' : 'cotizaciones nuevas'),
       detalle: pedidos === 1 && ultimo
-        ? `En su pedido “${esc(ultimo.titulo)}”. ${queComparar}`
-        : `En ${pedidos} de sus pedidos. ${queComparar}`
+        ? `En tu pedido “${esc(ultimo.titulo)}”. ${queComparar}`
+        : `En ${pedidos} de tus pedidos. ${queComparar}`
     };
   }
 
@@ -4304,11 +4304,11 @@
     }
 
     const cuerpo = !lista.length
-      ? vacioBox(tipoB ? 'Todavía no le respondieron' : 'Todavía no le cotizaron',
+      ? vacioBox(tipoB ? 'Todavía no te respondieron' : 'Todavía no te cotizaron',
         vigente(p)
           ? (tipoB
-            ? 'Apenas un proveedor le diga qué puede abastecerle, lo va a ver acá, ordenado por cuánto le cubre.'
-            : 'Apenas un proveedor responda, lo va a ver acá. Los pedidos con cantidad y rubro cargados reciben más respuestas.')
+            ? 'Apenas un proveedor te diga qué puede abastecerte, lo vas a ver acá, ordenado por cuánto te cubre.'
+            : 'Apenas un proveedor responda, lo vas a ver acá. Los pedidos con cantidad y rubro cargados reciben más respuestas.')
           : 'Este pedido está cerrado.')
       : `<div style="padding:2px 16px 30px">
           ${tipoB ? `<div style="font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:${TENUE};margin:2px 2px 12px">Ordenados por cobertura</div>` : ''}
@@ -4392,7 +4392,7 @@
             <div style="font-size:.82rem;font-weight:700;color:#1A1A1A;line-height:1.3">${esc(c.envio || 'Consultar')}</div>
           </div>
         </div>
-        ${fuera ? `<div class="cz-aviso-ambar">${ICO.alerta}<span>Su mínimo está por encima de lo que usted indicó que pensaba invertir. Igual puede consultarle.</span></div>` : ''}`
+        ${fuera ? `<div class="cz-aviso-ambar">${ICO.alerta}<span>Su mínimo está por encima de lo que indicaste que pensabas invertir. Igual podés consultarle.</span></div>` : ''}`
       : `<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:11px">
           <div style="background:#FAFBFA;border-radius:10px;padding:10px 12px">
             <div style="font-size:.68rem;color:${TENUE};margin-bottom:2px">Por ${uSingular(sol)}</div>
@@ -4640,8 +4640,8 @@
       </button>
 
       <div style="font-size:.64rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#F97316;margin-bottom:10px">Cerrar pedido</div>
-      <div id="cz-cierre-tit" style="font-family:'Inter',sans-serif;font-size:1.05rem;font-weight:800;color:#1A1A1A;line-height:1.3;margin-bottom:5px">¿A quién le compró?</div>
-      <div style="font-size:.81rem;color:${GRIS};line-height:1.5;margin-bottom:16px">Su calificación es lo único que tienen los demás compradores para saber con quién conviene trabajar.</div>
+      <div id="cz-cierre-tit" style="font-family:'Inter',sans-serif;font-size:1.05rem;font-weight:800;color:#1A1A1A;line-height:1.3;margin-bottom:5px">¿A quién le compraste?</div>
+      <div style="font-size:.81rem;color:${GRIS};line-height:1.5;margin-bottom:16px">Tu calificación es lo único que tienen los demás compradores para saber con quién conviene trabajar.</div>
 
       <div style="max-height:44vh;overflow-y:auto;margin:0 -2px 4px;padding:0 2px">
         ${c.candidatos.map(fila).join('')}
@@ -4672,17 +4672,17 @@
       </button>
 
       <div style="text-align:center;padding-top:14px">
-        <div style="font-size:.64rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#F97316;margin-bottom:11px">Su calificación</div>
-        <div id="cz-cierre-tit" style="font-family:'Inter',sans-serif;font-size:1.02rem;font-weight:800;color:#1A1A1A;line-height:1.35;margin-bottom:3px">¿Cómo le fue con ${esc(p.nombre || 'este proveedor')}?</div>
+        <div style="font-size:.64rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#F97316;margin-bottom:11px">Tu calificación</div>
+        <div id="cz-cierre-tit" style="font-family:'Inter',sans-serif;font-size:1.02rem;font-weight:800;color:#1A1A1A;line-height:1.35;margin-bottom:3px">¿Cómo te fue con ${esc(p.nombre || 'este proveedor')}?</div>
         <div style="font-size:.79rem;color:${TENUE};margin-bottom:14px">Precio, cumplimiento y trato.</div>
 
         <div style="display:flex;justify-content:center;gap:2px;margin-bottom:6px">${estrellas}</div>
-        <div style="font-size:.82rem;font-weight:800;color:${n ? VERDE : TENUE};min-height:20px;margin-bottom:15px">${n ? esc(ESTRELLA_TXT[n]) : 'Toque para calificar'}</div>
+        <div style="font-size:.82rem;font-weight:800;color:${n ? VERDE : TENUE};min-height:20px;margin-bottom:15px">${n ? esc(ESTRELLA_TXT[n]) : 'Tocá para calificar'}</div>
       </div>
 
       <textarea id="cz-cierre-texto" rows="3" maxlength="500"
         oninput="cotizCierreTexto(this.value)"
-        placeholder="Si quiere, cuente cómo fue (opcional)"
+        placeholder="Si querés, contá cómo fue (opcional)"
         style="width:100%;padding:11px 13px;border:1.5px solid #E2E6E4;border-radius:11px;font-size:.86rem;font-family:inherit;outline:none;background:#fff;box-sizing:border-box;resize:none;line-height:1.5;margin-bottom:13px">${esc(c.comentario)}</textarea>
 
       <button onclick="cotizCierreEnviar()" ${c.guardando ? 'disabled' : ''}
@@ -4742,7 +4742,7 @@
   window.cotizCierreEnviar = async function () {
     const c = st.cierre;
     if (!c || c.guardando) return;
-    if (!c.estrellas) { toast('Elija de 1 a 5 estrellas'); return; }
+    if (!c.estrellas) { toast('Elegí de 1 a 5 estrellas'); return; }
 
     c.guardando = true; pintarCierre();
 
@@ -4833,8 +4833,8 @@
       </div>
 
       <div class="cz-form">
-        <label style="display:block;font-size:.82rem;font-weight:700;color:#1A1A1A;margin-bottom:4px">¿Cuáles puede abastecer?</label>
-        <p class="cz-paso-ayuda">Marque los productos que tenga disponibles. Puede responder aunque no los cubra todos.</p>
+        <label style="display:block;font-size:.82rem;font-weight:700;color:#1A1A1A;margin-bottom:4px">¿Cuáles podés abastecer?</label>
+        <p class="cz-paso-ayuda">Marcá los productos que tengas disponibles. Podés responder aunque no los cubras todos.</p>
 
         <div id="cz-remito-lista">
           ${productos.length
@@ -4843,13 +4843,13 @@
               <span class="cz-check-caja" aria-hidden="true">${ICO.ok}</span>
               <span style="flex:1;min-width:0">${esc(nom)}</span>
             </button>`).join('')
-        : `<div style="font-size:.83rem;color:${GRIS};line-height:1.55;padding:4px 0 12px">Este pedido no trae una lista de productos. Cuéntele en la nota qué le puede ofrecer.</div>`}
+        : `<div style="font-size:.83rem;color:${GRIS};line-height:1.55;padding:4px 0 12px">Este pedido no trae una lista de productos. Contale en la nota qué le podés ofrecer.</div>`}
         </div>
 
         ${productos.length ? `<div id="cz-remito-cob" class="cz-vivo-caja" style="margin:14px 0 18px"></div>` : ''}
 
-        ${campo('Su mínimo de compra', `<input id="cz-b-minimo" maxlength="60" placeholder="ej: $50.000" style="${INPUT_CSS}">`,
-          'El comprador dijo cuánto piensa invertir. Si su mínimo entra, su respuesta aparece más arriba.')}
+        ${campo('Tu mínimo de compra', `<input id="cz-b-minimo" maxlength="60" placeholder="ej: $50.000" style="${INPUT_CSS}">`,
+          'El comprador dijo cuánto piensa invertir. Si tu mínimo entra, tu respuesta aparece más arriba.')}
 
         ${campo('Condiciones de envío', `<div id="cz-b-envio" style="display:flex;gap:7px;flex-wrap:wrap">
           ${ENVIOS.map(e => `<button type="button" class="cz-chip-prod" data-v="${esc(e)}" aria-pressed="false" onclick="cotizRemitoEnvio('${jsArg(e)}')">${esc(e)}</button>`).join('')}
@@ -4860,7 +4860,7 @@
         <div class="cz-barra cz-vidrio">
           <div id="cz-error" style="display:none;background:#FEF2F2;border:1px solid #FECACA;color:#B91C1C;border-radius:10px;padding:10px 12px;font-size:.8rem;margin-bottom:12px"></div>
           ${btnPrimario('Enviar respuesta', 'cotizEnviarB(this)')}
-          <div class="cz-barra-nota">El comprador ve su respuesta junto con la de otros proveedores, ordenadas por cuánto cubre cada uno.</div>
+          <div class="cz-barra-nota">El comprador ve tu respuesta junto con la de otros proveedores, ordenadas por cuánto cubre cada uno.</div>
         </div>
       </div>`;
   }
@@ -4887,12 +4887,12 @@
     // El empujon: cuando falta poco se lo dice, en vez de dejarlo en el 60%
     // sin que se entere de que el de al lado va a marcar los cinco.
     const empuje = !total || n === total ? ''
-      : n === 0 ? 'Marque al menos uno para poder responder.'
-        : total - n === 1 ? 'Le falta uno solo para cubrir el pedido entero.'
-          : `Si también vende ${total - n} más, cubre el pedido entero.`;
+      : n === 0 ? 'Marcá al menos uno para poder responder.'
+        : total - n === 1 ? 'Te falta uno solo para cubrir el pedido entero.'
+          : `Si también vendés ${total - n} más, cubre el pedido entero.`;
     caja.innerHTML = `<div class="cz-cob${n === total && total ? ' completa' : ''}" style="margin:0">
         <div class="cz-cob-fila">
-          <span class="cz-cob-n">Su cobertura: ${n} de ${total}</span>
+          <span class="cz-cob-n">Tu cobertura: ${n} de ${total}</span>
         </div>
         <div class="cz-cob-barra"><div class="cz-cob-relleno" style="width:${pct}%"></div></div>
       </div>
@@ -4924,9 +4924,9 @@
 
     const productos = productosDe(s);
     if (productos.length && !st.remito.cubre.length) {
-      return fallar('Marque al menos un producto que pueda abastecer.');
+      return fallar('Marcá al menos un producto que puedas abastecer.');
     }
-    if (!currentUser?.proveedorId) return fallar('Su cuenta de proveedor todavía no está aprobada.');
+    if (!currentUser?.proveedorId) return fallar('Tu cuenta de proveedor todavía no está aprobada.');
     if (err) err.style.display = 'none';
 
     const fila = {
@@ -4967,7 +4967,7 @@
       const dup = String(e?.code || '') === '23505';
       fallar(dup ? 'Ya respondió este pedido.'
         : esColumnaFaltante(e) ? 'Esta función todavía no está habilitada en el servidor.'
-          : 'No se pudo enviar. Revise su conexión e intente de nuevo.');
+          : 'No se pudo enviar. Revisá tu conexión e intentá de nuevo.');
     }
   };
 
@@ -5005,7 +5005,7 @@
         <div class="cz-barra cz-vidrio">
           <div id="cz-error" style="display:none;background:#FEF2F2;border:1px solid #FECACA;color:#B91C1C;border-radius:10px;padding:10px 12px;font-size:.8rem;margin-bottom:12px"></div>
           ${btnPrimario('Enviar cotización', 'cotizEnviar(this)')}
-          <div class="cz-barra-nota">El comprador ve su cotización junto con las de otros proveedores. Si le sirve, lo contacta.</div>
+          <div class="cz-barra-nota">El comprador ve tu cotización junto con las de otros proveedores. Si le sirve, te contacta.</div>
         </div>
       </div>`;
   }
@@ -5052,8 +5052,8 @@
     if (!s) return;
 
     const precio = parsearMonto($('cz-precio')?.value);
-    if (!precio) return mostrarErr(`Ponga un precio por ${uSingular(s)} válido.`);
-    if (!currentUser?.proveedorId) return mostrarErr('Su cuenta de proveedor todavía no está aprobada.');
+    if (!precio) return mostrarErr(`Poné un precio por ${uSingular(s)} válido.`);
+    if (!currentUser?.proveedorId) return mostrarErr('Tu cuenta de proveedor todavía no está aprobada.');
     if (err) err.style.display = 'none';
 
     const fila = {
@@ -5092,7 +5092,7 @@
       console.warn('[cotiz] enviar', e);
       if (btn) { btn.disabled = false; btn.textContent = 'Enviar cotización'; btn.style.opacity = '1'; }
       const dup = String(e?.code || '') === '23505';
-      mostrarErr(dup ? 'Ya cotizó este pedido.' : 'No se pudo enviar. Revise su conexión e intente de nuevo.');
+      mostrarErr(dup ? 'Ya cotizaste este pedido.' : 'No se pudo enviar. Revisá tu conexión e intentá de nuevo.');
     }
   };
 
@@ -5228,7 +5228,7 @@
       <div style="background:#fff;border-radius:20px;padding:20px 18px;text-align:center;
           box-shadow:inset 0 1px 1px rgba(255,255,255,.6)">
         <div style="font-family:'Inter',sans-serif;font-size:.95rem;font-weight:800;color:#1A1A1A;margin-bottom:7px;line-height:1.35">Todavía nadie tiene “${seguro}” publicado</div>
-        <div style="font-size:.84rem;color:#41564C;line-height:1.55;margin-bottom:16px">Pida que le coticen: los proveedores mayoristas le mandan su precio, su mínimo y su tiempo de entrega.</div>
+        <div style="font-size:.84rem;color:#41564C;line-height:1.55;margin-bottom:16px">Pedí que te coticen: los proveedores mayoristas te mandan su precio, su mínimo y su tiempo de entrega.</div>
         ${btnCta('Pedir cotización', `cotizPedirPara('${paraJs}')`)}
       </div>
     </div>`;

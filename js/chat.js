@@ -109,8 +109,8 @@
   };
 
   var RAPIDAS = {
-    comprador: ['¿Tiene stock?', '¿Cuál es el mínimo de compra?', '¿Hace envíos al interior?', '¿Qué formas de pago acepta?'],
-    proveedor: ['Sí, tenemos stock.', 'Le paso la lista de precios.', '¿Cuántas unidades necesita?', '¿A qué localidad sería el envío?']
+    comprador: ['¿Tenés stock?', '¿Cuál es el mínimo de compra?', '¿Hacés envíos al interior?', '¿Qué formas de pago aceptás?'],
+    proveedor: ['Sí, tenemos stock.', 'Te paso la lista de precios.', '¿Cuántas unidades necesitás?', '¿A qué localidad sería el envío?']
   };
 
   /* ---------------- estado ---------------- */
@@ -150,7 +150,7 @@
       '<div id="cx-ficha-wrap"></div>' +
       '<div class="cx-msgs" id="cx-msgs" role="log" aria-live="polite"></div>' +
       '<div class="cx-rapidas" id="cx-rapidas"></div>' +
-      '<div class="cx-barra"><div class="cx-inp"><textarea id="chat-inp" rows="1" maxlength="2000" placeholder="Escriba su mensaje" aria-label="Mensaje"></textarea></div>' +
+      '<div class="cx-barra"><div class="cx-inp"><textarea id="chat-inp" rows="1" maxlength="2000" placeholder="Escribí tu mensaje" aria-label="Mensaje"></textarea></div>' +
       '<button class="cx-env" id="cx-env" aria-label="Enviar">' + SVG.enviar + '</button></div>' +
       '</div>';
     $('cx-atras').addEventListener('click', volver);
@@ -236,7 +236,7 @@
     var c = S.conv, html = '', diaPrevio = null;
     if (!c.msgs.length) {
       html = '<div class="cx-vacio">' + (c.rol === 'comprador'
-        ? 'Escríbale a ' + esc(c.nombreOtro) + '. Le avisamos que tiene un mensaje suyo.'
+        ? 'Escribile a ' + esc(c.nombreOtro) + '. Le avisamos que tiene un mensaje tuyo.'
         : 'Todavía no hay mensajes en esta conversación.') + '</div>';
     }
     c.msgs.forEach(function (m) {
@@ -303,7 +303,7 @@
       .order('created_at', { ascending: true }).limit(1000);
     if (S.conv !== c) return; // se cerro mientras cargaba
     if (r.error) {
-      if (primeraVez) $('cx-msgs').innerHTML = '<div class="cx-vacio">No pudimos abrir esta conversación. Revise su conexión e intente de nuevo.</div>';
+      if (primeraVez) $('cx-msgs').innerHTML = '<div class="cx-vacio">No pudimos abrir esta conversación. Revisá tu conexión e intentá de nuevo.</div>';
       return;
     }
     var pendientes = c.msgs.filter(function (m) { return !m.id; });
@@ -619,8 +619,8 @@
       if (aviso) {
         var n = S.provEsperando;
         aviso.innerHTML = '<span class="cx-num nar" style="width:34px;height:34px;border-radius:50%;font-size:.85rem">' + n + '</span><div><div class="t">' +
-          (n === 1 ? '1 comprador espera su respuesta' : n + ' compradores esperan su respuesta') + '</div><div class="st">' +
-          (S.provMasViejo ? 'El más antiguo le escribió ' + esc(hace(S.provMasViejo).toLowerCase()) : '') + '</div></div>';
+          (n === 1 ? '1 comprador espera tu respuesta' : n + ' compradores esperan tu respuesta') + '</div><div class="st">' +
+          (S.provMasViejo ? 'El más antiguo te escribió ' + esc(hace(S.provMasViejo).toLowerCase()) : '') + '</div></div>';
       }
     } else if (aviso) aviso.remove();
   }
@@ -645,14 +645,14 @@
     el.style.padding = '0';
     var u = usuario(), db = cliente();
     if (!u) {
-      el.innerHTML = '<div class="cx-lista-vacia"><b>Inicie sesión para ver sus mensajes</b>Ahí va a encontrar sus conversaciones con los proveedores.<br><button class="cx-btn" onclick="goTo(\'perfil\')">Iniciar sesión</button></div>';
+      el.innerHTML = '<div class="cx-lista-vacia"><b>Iniciá sesión para ver tus mensajes</b>Ahí vas a encontrar tus conversaciones con los proveedores.<br><button class="cx-btn" onclick="goTo(\'perfil\')">Iniciar sesión</button></div>';
       return;
     }
-    if (!el.querySelector('.cx-lista')) el.innerHTML = '<div class="cx-lista-vacia">Cargando sus conversaciones...</div>';
+    if (!el.querySelector('.cx-lista')) el.innerHTML = '<div class="cx-lista-vacia">Cargando tus conversaciones...</div>';
     var r = await db.from('mensajes')
       .select('proveedor_id,de_tipo,texto,leido,created_at,producto_id')
       .eq('usuario_email', u.email).order('created_at', { ascending: false }).limit(500);
-    if (r.error) { el.innerHTML = '<div class="cx-lista-vacia"><b>No pudimos cargar sus mensajes</b><button class="cx-btn" id="cx-reint">Reintentar</button></div>'; $('cx-reint').onclick = cargarListaComprador; return; }
+    if (r.error) { el.innerHTML = '<div class="cx-lista-vacia"><b>No pudimos cargar tus mensajes</b><button class="cx-btn" id="cx-reint">Reintentar</button></div>'; $('cx-reint').onclick = cargarListaComprador; return; }
     var mapa = {}, orden = [];
     (r.data || []).forEach(function (m) {
       var k = String(m.proveedor_id);
@@ -661,7 +661,7 @@
       if (!mapa[k].productoId && m.producto_id) mapa[k].productoId = m.producto_id;
     });
     if (!orden.length) {
-      el.innerHTML = '<div class="cx-lista-vacia"><b>Todavía no tiene conversaciones</b>Cuando le escriba a un proveedor, la conversación va a aparecer acá.<br><button class="cx-btn" onclick="goTo(\'buscar\')">Buscar proveedores</button></div>';
+      el.innerHTML = '<div class="cx-lista-vacia"><b>Todavía no tenés conversaciones</b>Cuando le escribas a un proveedor, la conversación va a aparecer acá.<br><button class="cx-btn" onclick="goTo(\'buscar\')">Buscar proveedores</button></div>';
       return;
     }
     var provs = {}, faltan = [];
@@ -736,10 +736,10 @@
   async function cargarBandeja() {
     var el = $('cx-bandeja'); if (!el) return;
     var u = usuario(), db = cliente();
-    if (!u || !u.proveedorId) { el.innerHTML = '<div class="cx-lista-vacia"><b>Inicie sesión con su cuenta de proveedor</b></div>'; return; }
-    if (!el.querySelector('.cx-lista')) el.innerHTML = '<div class="cx-lista-vacia">Cargando sus mensajes...</div>';
+    if (!u || !u.proveedorId) { el.innerHTML = '<div class="cx-lista-vacia"><b>Iniciá sesión con tu cuenta de proveedor</b></div>'; return; }
+    if (!el.querySelector('.cx-lista')) el.innerHTML = '<div class="cx-lista-vacia">Cargando tus mensajes...</div>';
     var convs = await traerConvsProveedor();
-    if (!convs) { el.innerHTML = '<div class="cx-lista-vacia"><b>No pudimos cargar sus mensajes</b><button class="cx-btn" id="cx-reint-b">Reintentar</button></div>'; $('cx-reint-b').onclick = cargarBandeja; return; }
+    if (!convs) { el.innerHTML = '<div class="cx-lista-vacia"><b>No pudimos cargar tus mensajes</b><button class="cx-btn" id="cx-reint-b">Reintentar</button></div>'; $('cx-reint-b').onclick = cargarBandeja; return; }
     S.convsProveedor = convs;
     var prods = {}, ids = convs.map(function (c) { return c.productoId; }).filter(Boolean);
     if (ids.length) { try { var rp = await db.from('productos').select('id,nombre').in('id', ids); (rp.data || []).forEach(function (p) { prods[p.id] = p.nombre; }); } catch (e) { } }
@@ -750,8 +750,8 @@
     var tabs = '<div class="cx-tabs"><button type="button" class="cx-tab' + (S.pestanaBandeja === 'sin' ? ' on' : '') + '" data-t="sin">Sin responder' + (sin.length ? '<span class="cx-tab-n">' + sin.length + '</span>' : '') + '</button>' +
       '<button type="button" class="cx-tab' + (S.pestanaBandeja === 'todas' ? ' on' : '') + '" data-t="todas">Todas</button></div>';
     var cuerpo;
-    if (!convs.length) cuerpo = '<div class="cx-lista-vacia"><b>Todavía no tiene mensajes</b>Cuando un comprador le escriba desde EmprendeGO, lo va a ver acá.</div>';
-    else if (!lista.length) cuerpo = '<div class="cx-lista-vacia"><b>Respondió todo</b>No tiene compradores esperando respuesta.</div>';
+    if (!convs.length) cuerpo = '<div class="cx-lista-vacia"><b>Todavía no tenés mensajes</b>Cuando un comprador te escriba desde EmprendeGO, lo vas a ver acá.</div>';
+    else if (!lista.length) cuerpo = '<div class="cx-lista-vacia"><b>Respondiste todo</b>No tenés compradores esperando respuesta.</div>';
     else cuerpo = '<div class="cx-lista">' + lista.map(function (c) {
       var nombre = c.nombre || 'Comprador', ult = c.ultimo;
       var prev = esc(String(ult.texto || '').replace(/\s+/g, ' ').slice(0, 80));
@@ -759,7 +759,7 @@
       return '<div class="cx-conv" data-email="' + esc(c.email) + '" role="button" tabindex="0">' +
         '<div class="cx-av" style="background:' + colorDe(nombre) + '">' + esc(iniciales(nombre)) + '</div><div class="cx-meta">' +
         '<div class="cx-l1"><span class="cx-nom">' + esc(nombre) + '</span>' + lado + '</div>' +
-        '<div class="cx-l2"><span class="cx-prev">' + (c.esperando ? '<b>' + prev + '</b>' : 'Usted: ' + prev) + '</span>' + (c.noLeidos ? '<span class="cx-num nar">' + c.noLeidos + '</span>' : '') + '</div>' +
+        '<div class="cx-l2"><span class="cx-prev">' + (c.esperando ? '<b>' + prev + '</b>' : 'Vos: ' + prev) + '</span>' + (c.noLeidos ? '<span class="cx-num nar">' + c.noLeidos + '</span>' : '') + '</div>' +
         (c.productoId && prods[c.productoId] ? '<div class="cx-prod">' + esc(prods[c.productoId]) + '</div>' : '') +
         '</div></div>';
     }).join('') + '</div>';
@@ -788,11 +788,11 @@
   async function abrirChatDirectoNuevo(id, productoId) {
     var u = usuario();
     if (!u) {
-      toast('Inicie sesión para escribirle a este proveedor');
+      toast('Iniciá sesión para escribirle a este proveedor');
       if (window.goTo) window.goTo('perfil');
       return;
     }
-    if (u.proveedorId && String(u.proveedorId) === String(id)) { toast('Este es su propio perfil'); return; }
+    if (u.proveedorId && String(u.proveedorId) === String(id)) { toast('Este es tu propio perfil'); return; }
     var p = null;
     try { p = (proveedoresDB || []).find(function (x) { return String(x.id) === String(id); }); } catch (e) { }
     if (!p) {
@@ -881,7 +881,7 @@
     setInterval(vigilarSesion, 2000);
     // Llego por el link del aviso y no tiene sesion: que inicie y despues va.
     if (irMensajes) setTimeout(function () {
-      if (irMensajes && !usuario()) { toast('Inicie sesión para ver sus mensajes'); if (window.goTo) window.goTo('perfil'); }
+      if (irMensajes && !usuario()) { toast('Iniciá sesión para ver tus mensajes'); if (window.goTo) window.goTo('perfil'); }
     }, 4000);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar);

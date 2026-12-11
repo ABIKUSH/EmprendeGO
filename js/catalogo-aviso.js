@@ -181,18 +181,18 @@
         '<button type="button" class="ca-x" data-ca="cerrar" aria-label="Cerrar"></button>' +
         '<p class="ca-pastilla"><span class="ca-punto"></span>Para los que revenden</p>' +
         '<div class="ca-fila">' +
-          '<h2 id="ca-titulo">' + (momento === 'contacto' ? 'Ya tiene proveedor.' : 'Su tienda, en un link.') +
-            '<br><span class="ca-tenue">' + (momento === 'contacto' ? 'Ahora muestre lo que vende.' : 'Sus clientes le piden por WhatsApp.') + '</span></h2>' +
+          '<h2 id="ca-titulo">' + (momento === 'contacto' ? 'Ya tenés proveedor.' : 'Tu tienda, en un link.') +
+            '<br><span class="ca-tenue">' + (momento === 'contacto' ? 'Ahora mostrá lo que vendés.' : 'Tus clientes te piden por WhatsApp.') + '</span></h2>' +
           '<div class="ca-escena" aria-hidden="true"><div class="ca-celular"><div class="ca-isla"></div><div class="ca-pantalla">' +
-            '<div class="ca-cab"><span class="ca-av">SN</span><b>Su Negocio</b></div>' +
+            '<div class="ca-cab"><span class="ca-av">SN</span><b>Tu Negocio</b></div>' +
             '<div class="ca-url">Buscar en el catálogo</div>' +
             '<div class="ca-grilla">' + tarjetas() + '</div>' +
           '</div></div></div>' +
         '</div>' +
         '<ul class="ca-claves">' +
-          '<li><span class="ca-tilde"></span>Su catálogo en un link, con fotos y precios</li>' +
-          '<li><span class="ca-tilde"></span>Sus clientes le piden por WhatsApp</li>' +
-          '<li><span class="ca-tilde"></span>Sube todos sus productos de una vez desde un Excel</li>' +
+          '<li><span class="ca-tilde"></span>Tu catálogo en un link, con fotos y precios</li>' +
+          '<li><span class="ca-tilde"></span>Tus clientes te piden por WhatsApp</li>' +
+          '<li><span class="ca-tilde"></span>Subí todos tus productos de una vez desde un Excel</li>' +
         '</ul>' +
         '<div class="ca-precio"><b>$15.000</b><span>por mes · los primeros 7 días, gratis</span></div>' +
         '<button type="button" class="ca-cta" data-ca="armar">Armar mi catálogo<span class="ca-flecha"></span></button>' +
