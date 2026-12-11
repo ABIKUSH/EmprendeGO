@@ -772,10 +772,10 @@ const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
     </div>
     <div class="filtros-row" style="padding-top:0">
       <select class="filtro-sel" id="fil-orden" onchange="filterProvs()" style="width:100%">
-        <option value="">&#8597; Ordenar por...</option>
+        <option value="">Ordenar por</option>
         <option value="rating">Mejor puntuados</option>
         <option value="minimo">Menor pedido mínimo</option>
-        <option value="nuevo">🆕 Más recientes</option>
+        <option value="nuevo">Más recientes</option>
       </select>
     </div>
     <div id="buscar-aviso-prov"></div>
@@ -2533,7 +2533,7 @@ const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
 <script src="js/cotizaciones.js?v=20261211-vos"></script>
 <script src="js/catalogo-aviso.js?v=20261211-vos"></script>
 <script src="js/chat.js?v=20261211-vos"></script>
-<script src="js/embebido.js?v=20261211-vos"></script>
+<script src="js/embebido.js?v=20261211-bus2"></script>
 <script>
 // Matar cualquier service worker viejo y sus cachés (quedaban sirviendo app.js viejo).
 // La app no usa SW para funcionar; esto evita que los navegadores queden pegados a código viejo.

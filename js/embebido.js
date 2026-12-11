@@ -64,7 +64,19 @@
     if (llave === "viejo") localStorage.removeItem("eg_inicio_nuevo");
     inicioNuevo = inicioNuevo || localStorage.getItem("eg_inicio_nuevo") === "1";
   } catch (e) { }
-  ["unificada/tienda-proveedor.css", "unificada/estilo-app.css", "unificada/panel.css?v=20261210-2"].concat(inicioNuevo ? ["unificada/inicio.css?v=20261210-1"] : []).forEach(function (h) {
+  // BUSCAR NUEVO VA CON LLAVE mientras el founder lo prueba (2026-12-11):
+  // emprendego.com.ar/?diseno=nuevo lo prende en ese navegador, ?diseno=viejo
+  // lo apaga. No se usa ?buscar= porque ya es el deep-link que abre Buscar con
+  // un texto. Para prenderlo para todos: BUSCAR_PARA_TODOS = true.
+  var BUSCAR_PARA_TODOS = false;
+  var buscarNuevo = false;
+  try {
+    var llaveDiseno = new URLSearchParams(location.search).get("diseno");
+    if (llaveDiseno === "nuevo") localStorage.setItem("eg_buscar_nuevo", "1");
+    if (llaveDiseno === "viejo") localStorage.removeItem("eg_buscar_nuevo");
+    buscarNuevo = inicioNuevo && (BUSCAR_PARA_TODOS || localStorage.getItem("eg_buscar_nuevo") === "1");
+  } catch (e) { buscarNuevo = false; }
+  ["unificada/tienda-proveedor.css", "unificada/estilo-app.css", "unificada/panel.css?v=20261210-2"].concat(inicioNuevo ? ["unificada/inicio.css?v=20261210-1"] : []).concat(buscarNuevo ? ["unificada/buscar.css?v=20261211-1"] : []).forEach(function (h) {
     var l = document.createElement("link"); l.rel = "stylesheet"; l.href = h; document.head.appendChild(l);
   });
 
@@ -130,6 +142,9 @@
 
   window.addEventListener("load", function () {
     cargar("unificada/tienda-proveedor.js").then(function () { return cargar("unificada/estilo-app.js?v=20261211-vos"); }).then(function () {
+      // Buscar con la cara nueva: solo con la llave ?diseno=nuevo (ver BUSCAR_PARA_TODOS).
+      return buscarNuevo ? cargar("unificada/buscar.js?v=20261211-1") : null;
+    }).then(function () {
       var go = window.goTo;
       if (go) window.goTo = function (s) { var r = go.apply(this, arguments); avisar({ eg: "pantalla", cual: s }); return r; };
       var co = window.abrirCotizaciones;
